@@ -3,17 +3,27 @@ import globals from 'globals';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
+import tseslint from 'typescript-eslint';
 import { configs as airbnb } from 'eslint-config-airbnb-extended/legacy';
+
+const tsFiles = ['**/*.{ts,tsx}'];
 
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
 
     // The same rule sets the old .eslintrc.json extended, in the same order:
     // airbnb, eslint:recommended, plugin:react/recommended and
-    // plugin:prettier/recommended.
+    // plugin:prettier/recommended. Airbnb's TypeScript configs swap its rules
+    // for their typescript-eslint versions in .ts and .tsx files.
     ...airbnb.react.recommended,
+    ...airbnb.react.typescript,
     js.configs.recommended,
     react.configs.flat.recommended,
+    // typescript-eslint's strictest rule set, using type information.
+    ...tseslint.configs.strictTypeChecked.map((config) => ({
+        ...config,
+        files: tsFiles,
+    })),
     // Rules of Hooks plus the React 19 / React Compiler checks.
     {
         plugins: { 'react-hooks': reactHooks },
@@ -22,12 +32,10 @@ export default [
     prettierRecommended,
 
     {
-        files: ['**/*.{js,jsx}'],
+        files: ['**/*.{js,jsx,ts,tsx}'],
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module',
-            // The Airbnb configs set an older ecmaVersion here.
-            parserOptions: { ecmaVersion: 'latest' },
             globals: {
                 ...globals.browser,
             },
@@ -38,8 +46,8 @@ export default [
         rules: {
             'react/react-in-jsx-scope': 'off',
             'react/jsx-filename-extension': [
-                1,
-                { extensions: ['.js', '.jsx'] },
+                'error',
+                { extensions: ['.jsx', '.tsx'] },
             ],
             // React 19 ignores defaultProps on function components, so
             // optional props get their defaults as function parameters.
@@ -63,7 +71,43 @@ export default [
     },
 
     {
-        files: ['**/__test__/**', 'src/setupTests.js'],
+        files: tsFiles,
+        languageOptions: {
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+            },
+        },
+        rules: {
+            // TypeScript checks props, so PropTypes aren't needed.
+            'react/prop-types': 'off',
+            // Optional props are typed as possibly undefined, so they don't
+            // need a default. typescript-eslint flags `= undefined` defaults.
+            'react/require-default-props': 'off',
+            // Numbers read fine in template strings, like `${radius}vh`.
+            '@typescript-eslint/restrict-template-expressions': [
+                'error',
+                { allowNumber: true },
+            ],
+            // Imports leave out .ts and .tsx, like they left out .js and .jsx.
+            'import/extensions': [
+                'error',
+                'ignorePackages',
+                { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' },
+            ],
+        },
+    },
+
+    {
+        files: ['**/*.{js,jsx}'],
+        languageOptions: {
+            // The Airbnb configs set an older ecmaVersion here.
+            parserOptions: { ecmaVersion: 'latest' },
+        },
+    },
+
+    {
+        files: ['**/__test__/**', 'src/setupTests.ts'],
         languageOptions: {
             globals: {
                 ...globals.vitest,
@@ -78,7 +122,7 @@ export default [
     },
 
     {
-        files: ['vite.config.js', 'eslint.config.js'],
+        files: ['vite.config.ts', 'eslint.config.js'],
         languageOptions: {
             globals: {
                 ...globals.node,
@@ -89,16 +133,21 @@ export default [
                 'error',
                 { devDependencies: true },
             ],
+        },
+    },
+
+    {
+        files: ['eslint.config.js'],
+        rules: {
             // These packages only expose ES module entry points, which the
             // import plugin's resolver can't follow.
             'import/no-unresolved': [
                 'error',
                 {
                     ignore: [
-                        '^vite$',
-                        '^@vitejs/plugin-react$',
                         '^eslint-plugin-prettier/recommended$',
                         '^eslint-config-airbnb-extended/legacy$',
+                        '^typescript-eslint$',
                     ],
                 },
             ],

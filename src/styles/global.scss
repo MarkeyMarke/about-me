@@ -1,0 +1,13 @@
+// Styles for the whole page, rather than for one component. Everything else
+// lives in a CSS module next to the component it styles.
+@use 'reset';
+
+html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+}
