@@ -64,8 +64,8 @@
     }
 }
 
-.offcanvas {
-    .offcanvas-header {
+.side-drawer {
+    .side-drawer-header {
         background-color: colors.$panel-background;
         border-bottom: 1px solid colors.$button-active;
 
@@ -74,7 +74,7 @@
         }
     }
 
-    .offcanvas-body {
+    .side-drawer-body {
         background-color: colors.$panel-background;
         padding: 0;
 

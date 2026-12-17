@@ -48,21 +48,6 @@ describe('NavBar', () => {
     test('render narrow device nav', () => {
         useIsDeviceNarrower.mockReturnValue(true);
 
-        // Mocking so that OffCanvas bootstrap doesnt crash the tests
-        Object.defineProperty(window, 'matchMedia', {
-            writable: true,
-            value: vi.fn().mockImplementation((query) => ({
-                matches: false,
-                media: query,
-                onchange: null,
-                addListener: vi.fn(), // Deprecated
-                removeListener: vi.fn(), // Deprecated
-                addEventListener: vi.fn(),
-                removeEventListener: vi.fn(),
-                dispatchEvent: vi.fn(),
-            })),
-        });
-
         render(<NavBar scrollSpyIndex={1} />);
 
         const nav = screen.getByRole('navigation');
@@ -78,23 +63,8 @@ describe('NavBar', () => {
         ).toHaveAttribute('data-icon', 'bars');
     });
 
-    test('open offcanvas content', async () => {
+    test('open side menu content', async () => {
         useIsDeviceNarrower.mockReturnValue(true);
-
-        // Mocking so that OffCanvas bootstrap doesnt crash the tests
-        Object.defineProperty(window, 'matchMedia', {
-            writable: true,
-            value: vi.fn().mockImplementation((query) => ({
-                matches: false,
-                media: query,
-                onchange: null,
-                addListener: vi.fn(), // Deprecated
-                removeListener: vi.fn(), // Deprecated
-                addEventListener: vi.fn(),
-                removeEventListener: vi.fn(),
-                dispatchEvent: vi.fn(),
-            })),
-        });
 
         render(<NavBar scrollSpyIndex={1} />);
 
