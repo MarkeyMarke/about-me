@@ -8,11 +8,7 @@ const propTypes = {
     selected: PropTypes.bool.isRequired,
 };
 
-const defaultProps = {
-    className: undefined,
-};
-
-function TabPanel({ children, id, className, selected }) {
+function TabPanel({ children, id, className = undefined, selected }) {
     if (!selected) {
         return null;
     }
@@ -32,5 +28,4 @@ function TabPanel({ children, id, className, selected }) {
 }
 
 TabPanel.propTypes = propTypes;
-TabPanel.defaultProps = defaultProps;
 export default TabPanel;

@@ -6,11 +6,7 @@ const propTypes = {
     title: PropTypes.string,
 };
 
-const defaultProps = {
-    title: '',
-};
-
-function Paragraph({ children, title }) {
+function Paragraph({ children, title = '' }) {
     return (
         <>
             {title && <h1 className="paragraph-title">{title}</h1>}
@@ -22,5 +18,4 @@ function Paragraph({ children, title }) {
 }
 
 Paragraph.propTypes = propTypes;
-Paragraph.defaultProps = defaultProps;
 export default Paragraph;

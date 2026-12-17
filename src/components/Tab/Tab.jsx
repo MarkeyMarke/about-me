@@ -9,11 +9,7 @@ const propTypes = {
     className: PropTypes.string,
 };
 
-const defaultProps = {
-    className: undefined,
-};
-
-function Tab({ label, onClick, selected, id, className }) {
+function Tab({ label, onClick, selected, id, className = undefined }) {
     const tabClassName = cn('tab', className);
     const handleClick = (e) => {
         onClick(e, id);
@@ -35,5 +31,4 @@ function Tab({ label, onClick, selected, id, className }) {
 }
 
 Tab.propTypes = propTypes;
-Tab.defaultProps = defaultProps;
 export default Tab;

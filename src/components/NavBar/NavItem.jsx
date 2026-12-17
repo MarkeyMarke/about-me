@@ -11,12 +11,13 @@ const propTypes = {
     onClick: PropTypes.func,
 };
 
-const defaultProps = {
-    onClick: undefined,
-    inView: false,
-};
-
-function NavItem({ label, scrollSpyId, icon, inView, onClick }) {
+function NavItem({
+    label,
+    scrollSpyId,
+    icon,
+    inView = false,
+    onClick = undefined,
+}) {
     const classNames = cn({
         'navigation-item': true,
         'scrollspy-active': inView,
@@ -31,5 +32,4 @@ function NavItem({ label, scrollSpyId, icon, inView, onClick }) {
 }
 
 NavItem.propTypes = propTypes;
-NavItem.defaultProps = defaultProps;
 export default NavItem;

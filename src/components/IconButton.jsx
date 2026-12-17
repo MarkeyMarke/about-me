@@ -9,12 +9,7 @@ const propTypes = {
     ariaLabel: PropTypes.string.isRequired,
 };
 
-const defaultProps = {
-    href: '',
-    onClick: undefined,
-};
-
-function IconButton({ icon, href, onClick, ariaLabel }) {
+function IconButton({ icon, href = '', onClick = undefined, ariaLabel }) {
     const className = 'icon-button';
 
     if (href) {
@@ -45,5 +40,4 @@ function IconButton({ icon, href, onClick, ariaLabel }) {
 }
 
 IconButton.propTypes = propTypes;
-IconButton.defaultProps = defaultProps;
 export default IconButton;

@@ -18,11 +18,7 @@ const propTypes = {
     className: PropTypes.string,
 };
 
-const defaultProps = {
-    className: undefined,
-};
-
-function Tabs({ tabData, className }) {
+function Tabs({ tabData, className = undefined }) {
     const [selectedTab, setSelectedTab] = useState(tabData[0].id);
 
     const tabsClassName = cn('tabs', className);
@@ -60,5 +56,4 @@ function Tabs({ tabData, className }) {
 }
 
 Tabs.propTypes = propTypes;
-Tabs.defaultProps = defaultProps;
 export default Tabs;

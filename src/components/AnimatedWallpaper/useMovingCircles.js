@@ -26,19 +26,12 @@ const changePosition = (event) => {
 
 function useMovingCircles(containerRef) {
     useEffect(() => {
-        containerRef.current.addEventListener(
-            'animationend',
-            changePosition,
-            true,
-        );
+        const container = containerRef.current;
+        container.addEventListener('animationend', changePosition, true);
         return () => {
-            containerRef.current.removeEventListener(
-                'animationend',
-                changePosition,
-                true,
-            );
+            container.removeEventListener('animationend', changePosition, true);
         };
-    }, []);
+    }, [containerRef]);
 }
 
 export default useMovingCircles;

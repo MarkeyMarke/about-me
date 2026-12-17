@@ -1,4 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+    useEffect,
+    useEffectEvent,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
 import cn from 'classnames';
@@ -12,22 +18,28 @@ export const SIDE_DRAWER_TRANSITION_MS = 300;
  * It closes on Escape, a backdrop click, or the close button, keeps focus
  * inside while open, and gives focus back to the opener when it closes.
  */
-function SideDrawer({ show, onHide, children }) {
+function SideDrawer({ show, onHide, children = null }) {
     const [isMounted, setIsMounted] = useState(show);
     const [isVisible, setIsVisible] = useState(false);
     const drawerRef = useRef(null);
-    const onHideRef = useRef(onHide);
-    onHideRef.current = onHide;
+    // Always calls the latest onHide, without re-running the effect below.
+    const hide = useEffectEvent(() => onHide());
 
-    // On show, mount first. On hide, remove "show" and unmount after the
-    // slide-out transition.
+    // On show, mount first. On hide, remove "show" right away. Setting state
+    // while rendering, instead of in an effect, saves an extra render.
+    if (show && !isMounted) {
+        setIsMounted(true);
+    }
+    if (!show && isVisible) {
+        setIsVisible(false);
+    }
+
+    // On hide, unmount after the slide-out transition.
     useEffect(() => {
         if (show) {
-            setIsMounted(true);
             return undefined;
         }
 
-        setIsVisible(false);
         const timeout = setTimeout(
             () => setIsMounted(false),
             SIDE_DRAWER_TRANSITION_MS,
@@ -43,6 +55,9 @@ function SideDrawer({ show, onHide, children }) {
             // before "show" is added.
             // eslint-disable-next-line no-unused-expressions
             drawerRef.current?.offsetWidth;
+            // This has to run after the layout read above, so it can't move
+            // out of the effect.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setIsVisible(true);
         }
     }, [show, isMounted, isVisible]);
@@ -72,7 +87,7 @@ function SideDrawer({ show, onHide, children }) {
 
         const handleKeyDown = (event) => {
             if (event.key === 'Escape') {
-                onHideRef.current();
+                hide();
             }
         };
 
@@ -143,10 +158,6 @@ SideDrawer.propTypes = {
     show: PropTypes.bool.isRequired,
     onHide: PropTypes.func.isRequired,
     children: PropTypes.node,
-};
-
-SideDrawer.defaultProps = {
-    children: null,
 };
 
 export default SideDrawer;

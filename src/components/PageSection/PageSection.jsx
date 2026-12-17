@@ -10,11 +10,13 @@ const propTypes = {
     className: PropTypes.string,
 };
 
-const defaultProps = {
-    className: '',
-};
-
-function PageSection({ children, title, scrollSpyId, sectionRef, className }) {
+function PageSection({
+    children,
+    title,
+    scrollSpyId,
+    sectionRef,
+    className = '',
+}) {
     const sectionClassName = cn({
         'page-section': true,
         [className]: !!className,
@@ -29,5 +31,4 @@ function PageSection({ children, title, scrollSpyId, sectionRef, className }) {
 }
 
 PageSection.propTypes = propTypes;
-PageSection.defaultProps = defaultProps;
 export default PageSection;

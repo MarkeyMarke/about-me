@@ -8,11 +8,7 @@ const propTypes = {
     subText: PropTypes.string,
 };
 
-const defaultProps = {
-    subText: '',
-};
-
-function ImageLink({ href, image, imageAltText, subText }) {
+function ImageLink({ href, image, imageAltText, subText = '' }) {
     return (
         <div className="image-link-container">
             <div className="image-link-border">
@@ -27,5 +23,4 @@ function ImageLink({ href, image, imageAltText, subText }) {
 }
 
 ImageLink.propTypes = propTypes;
-ImageLink.defaultProps = defaultProps;
 export default ImageLink;

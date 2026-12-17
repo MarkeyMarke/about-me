@@ -9,11 +9,7 @@ const propTypes = {
     spawnDelay: PropTypes.number,
 };
 
-const defaultProps = {
-    spawnDelay: 0,
-};
-
-function MovingCircle({ spawnDelay }) {
+function MovingCircle({ spawnDelay = 0 }) {
     return (
         <div
             className="wallpaper-circle"
@@ -28,5 +24,4 @@ function MovingCircle({ spawnDelay }) {
 }
 
 MovingCircle.propTypes = propTypes;
-MovingCircle.defaultProps = defaultProps;
 export default MovingCircle;
