@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import cn from 'classnames';
 import { useState } from 'react';
-import Tab from './Tab';
-import TabPanel from './TabPanel';
+import { Tab } from './Tab';
+import { TabPanel } from './TabPanel';
 import styles from './__styles__/Tabs.module.scss';
 
 export interface TabItem {
@@ -19,7 +19,7 @@ interface TabsProps {
     className?: string;
 }
 
-function Tabs({ tabData, className }: TabsProps) {
+export function Tabs({ tabData, className }: TabsProps) {
     const [selectedTab, setSelectedTab] = useState(tabData[0].id);
 
     const tabsClassName = cn(styles.tabs, className);
@@ -55,5 +55,3 @@ function Tabs({ tabData, className }: TabsProps) {
         </>
     );
 }
-
-export default Tabs;

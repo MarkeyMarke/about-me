@@ -1,3 +1,1 @@
-import PageSection from './PageSection';
-
-export default PageSection;
+export { PageSection } from './PageSection';

@@ -10,7 +10,7 @@ interface PageSectionProps {
     className?: string;
 }
 
-function PageSection({
+export function PageSection({
     children,
     title,
     scrollSpyId,
@@ -28,5 +28,3 @@ function PageSection({
         </section>
     );
 }
-
-export default PageSection;

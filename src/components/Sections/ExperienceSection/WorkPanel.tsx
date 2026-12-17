@@ -1,8 +1,8 @@
 import veevaSystemsLogo from '../../../images/veevaSystemsLogo.jpg';
 import peerConnections from '../../../images/peerConnectionsLogo.png';
-import WorkPanelSection from './WorkPanelSection';
+import { WorkPanelSection } from './WorkPanelSection';
 
-function WorkPanel() {
+export function WorkPanel() {
     return (
         <>
             <WorkPanelSection
@@ -39,5 +39,3 @@ function WorkPanel() {
         </>
     );
 }
-
-export default WorkPanel;

@@ -1,6 +1,6 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import getStringHashCode from '../../../services/getStringHashCode';
+import { getStringHashCode } from '../../../services/getStringHashCode';
 import styles from './__styles__/SkillsPanel.module.scss';
 
 interface SkillsPanelSectionProps {
@@ -9,7 +9,7 @@ interface SkillsPanelSectionProps {
     listItems: string[];
 }
 
-function SkillsPanelSection({
+export function SkillsPanelSection({
     titleIcon,
     titleLabel,
     listItems,
@@ -31,5 +31,3 @@ function SkillsPanelSection({
         </section>
     );
 }
-
-export default SkillsPanelSection;

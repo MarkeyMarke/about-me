@@ -1,4 +1,4 @@
-import getRandomNumber from '../../services/getRandomNumber';
+import { getRandomNumber } from '../../services/getRandomNumber';
 
 const CIRCLE_HEX_COLORS = [
     '#c6e3fd',

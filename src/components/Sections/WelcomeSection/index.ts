@@ -1,3 +1,1 @@
-import WelcomeSection from './WelcomeSection';
-
-export default WelcomeSection;
+export { WelcomeSection } from './WelcomeSection';

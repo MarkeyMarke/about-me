@@ -56,6 +56,9 @@ export default [
                 { functions: 'defaultArguments' },
             ],
             'prefer-arrow-callback': 'error',
+            // Every export is named, including from index barrel files.
+            'import/no-default-export': 'error',
+            'import/prefer-default-export': 'off',
             'prettier/prettier': [
                 'error',
                 {
@@ -133,6 +136,8 @@ export default [
                 'error',
                 { devDependencies: true },
             ],
+            // Vite and ESLint read their config from a default export.
+            'import/no-default-export': 'off',
         },
     },
 

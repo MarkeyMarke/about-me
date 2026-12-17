@@ -1,3 +1,1 @@
-import AnimatedWallpaper from './AnimatedWallpaper';
-
-export default AnimatedWallpaper;
+export { AnimatedWallpaper } from './AnimatedWallpaper';

@@ -6,7 +6,7 @@ interface ParagraphProps {
     title?: string;
 }
 
-function Paragraph({ children, title = '' }: ParagraphProps) {
+export function Paragraph({ children, title = '' }: ParagraphProps) {
     return (
         <>
             {title && <h1 className={styles.paragraphTitle}>{title}</h1>}
@@ -16,5 +16,3 @@ function Paragraph({ children, title = '' }: ParagraphProps) {
         </>
     );
 }
-
-export default Paragraph;

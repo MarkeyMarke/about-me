@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import GameCard from '../GameCard';
+import { GameCard } from '../GameCard';
 
 describe('GameCard', () => {
     const props = {

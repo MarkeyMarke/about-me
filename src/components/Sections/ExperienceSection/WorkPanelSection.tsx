@@ -1,5 +1,5 @@
-import ImageLink from '../../ImageLink';
-import getStringHashCode from '../../../services/getStringHashCode';
+import { ImageLink } from '../../ImageLink';
+import { getStringHashCode } from '../../../services/getStringHashCode';
 import styles from './__styles__/WorkPanel.module.scss';
 
 interface WorkPanelSectionProps {
@@ -14,7 +14,7 @@ interface WorkPanelSectionProps {
     listItems: string[];
 }
 
-function WorkPanelSection({
+export function WorkPanelSection({
     image,
     imageAltText,
     titleLabel,
@@ -48,5 +48,3 @@ function WorkPanelSection({
         </section>
     );
 }
-
-export default WorkPanelSection;

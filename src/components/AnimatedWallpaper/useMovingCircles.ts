@@ -27,7 +27,7 @@ const changePosition = (event: AnimationEvent) => {
     });
 };
 
-function useMovingCircles(containerRef: RefObject<HTMLElement | null>) {
+export function useMovingCircles(containerRef: RefObject<HTMLElement | null>) {
     useEffect(() => {
         const container = containerRef.current;
         if (!container) {
@@ -39,5 +39,3 @@ function useMovingCircles(containerRef: RefObject<HTMLElement | null>) {
         };
     }, [containerRef]);
 }
-
-export default useMovingCircles;

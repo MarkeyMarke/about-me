@@ -9,7 +9,7 @@ interface TabPanelProps {
     selected: boolean;
 }
 
-function TabPanel({ children, id, className, selected }: TabPanelProps) {
+export function TabPanel({ children, id, className, selected }: TabPanelProps) {
     if (!selected) {
         return null;
     }
@@ -27,5 +27,3 @@ function TabPanel({ children, id, className, selected }: TabPanelProps) {
         </div>
     );
 }
-
-export default TabPanel;

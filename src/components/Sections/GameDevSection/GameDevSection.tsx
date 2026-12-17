@@ -1,20 +1,20 @@
 import type { Ref } from 'react';
-import PageSection from '../../PageSection';
-import sectionData from '../../../constants/sectionData';
-import ImageLink from '../../ImageLink';
+import { PageSection } from '../../PageSection';
+import { sectionData } from '../../../constants/sectionData';
+import { ImageLink } from '../../ImageLink';
 import unityLogo from '../../../images/unityLogo.png';
 import styles from './__styles__/GameDevSection.module.scss';
-import Paragraph from '../../Paragraph';
-import InlineLink from '../../InlineLink';
-import GameGrid from '../../GameGrid';
-import FAVORITE_GAMES from '../../../constants/favoriteGames';
+import { Paragraph } from '../../Paragraph';
+import { InlineLink } from '../../InlineLink';
+import { GameGrid } from '../../GameGrid';
+import { FAVORITE_GAMES } from '../../../constants/favoriteGames';
 
 const unityHref = 'https://unity.com/';
 interface GameDevSectionProps {
     sectionRef: Ref<HTMLElement>;
 }
 
-function GameDevSection({ sectionRef }: GameDevSectionProps) {
+export function GameDevSection({ sectionRef }: GameDevSectionProps) {
     const shootyLink = (
         <InlineLink
             linkText="Steam"
@@ -62,5 +62,3 @@ function GameDevSection({ sectionRef }: GameDevSectionProps) {
         </PageSection>
     );
 }
-
-export default GameDevSection;

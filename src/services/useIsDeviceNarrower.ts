@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 
-function useIsDeviceNarrower(widthInPX: number): boolean {
+export function useIsDeviceNarrower(widthInPX: number): boolean {
     const [size, setSize] = useState(0);
     useLayoutEffect(() => {
         function updateSize() {
@@ -18,5 +18,3 @@ function useIsDeviceNarrower(widthInPX: number): boolean {
     }, []);
     return size <= widthInPX;
 }
-
-export default useIsDeviceNarrower;

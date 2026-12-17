@@ -5,7 +5,7 @@ interface InlineLinkProps {
     linkText: string;
 }
 
-function InlineLink({ href, linkText }: InlineLinkProps) {
+export function InlineLink({ href, linkText }: InlineLinkProps) {
     return (
         <a
             href={href}
@@ -17,5 +17,3 @@ function InlineLink({ href, linkText }: InlineLinkProps) {
         </a>
     );
 }
-
-export default InlineLink;

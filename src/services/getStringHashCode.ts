@@ -1,5 +1,5 @@
 // Taken from https://stackoverflow.com/questions/7616461/generate-a-hash-from-string-in-javascript
-function getStringHashCode(str: string): number {
+export function getStringHashCode(str: string): number {
     return str.split('').reduce(
         (prevHash, currVal) =>
             // eslint-disable-next-line no-bitwise
@@ -7,5 +7,3 @@ function getStringHashCode(str: string): number {
         0,
     );
 }
-
-export default getStringHashCode;

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import SideDrawer, { SIDE_DRAWER_TRANSITION_MS } from '../SideDrawer';
+import { SideDrawer, SIDE_DRAWER_TRANSITION_MS } from '../SideDrawer';
 import styles from '../__styles__/SideDrawer.module.scss';
 
 // CSS module classes are typed as possibly missing, but these exist.

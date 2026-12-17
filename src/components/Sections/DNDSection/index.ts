@@ -1,3 +1,1 @@
-import DNDSection from './DNDSection';
-
-export default DNDSection;
+export { DNDSection } from './DNDSection';

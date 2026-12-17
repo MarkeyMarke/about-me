@@ -2,10 +2,10 @@ import cn from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 import { faDiceD20 } from '@fortawesome/free-solid-svg-icons/faDiceD20';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import getRandomNumber from '../../../services/getRandomNumber';
+import { getRandomNumber } from '../../../services/getRandomNumber';
 import styles from './__styles__/DiceRoller.module.scss';
 
-function DiceRoller() {
+export function DiceRoller() {
     const diceRef = useRef<SVGSVGElement>(null);
     const [diceText, setDiceText] = useState('20');
     const [isRolling, setIsRolling] = useState(false);
@@ -55,5 +55,3 @@ function DiceRoller() {
         </button>
     );
 }
-
-export default DiceRoller;

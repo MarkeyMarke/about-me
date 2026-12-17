@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import InlineLink from '../InlineLink';
+import { InlineLink } from '../InlineLink';
 
 describe('InlineLink', () => {
     test('render content', () => {

@@ -2,8 +2,8 @@ import { faJava } from '@fortawesome/free-brands-svg-icons/faJava';
 import { faJs } from '@fortawesome/free-brands-svg-icons/faJs';
 import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
 import { faLanguage } from '@fortawesome/free-solid-svg-icons/faLanguage';
-import SkillsPanelSection from './SkillsPanelSection';
-import useIsDeviceNarrower from '../../../services/useIsDeviceNarrower';
+import { SkillsPanelSection } from './SkillsPanelSection';
+import { useIsDeviceNarrower } from '../../../services/useIsDeviceNarrower';
 import {
     NAV_WIDTH_PX,
     MAIN_PAGE_HORIZONTAL_PADDING_PX,
@@ -78,7 +78,7 @@ const localizationSkillsSection = (
     />
 );
 
-function SkillsPanel() {
+export function SkillsPanel() {
     const isOneColumn = useIsDeviceNarrower(DOUBLE_COLUMN_VIEWPORT_PX);
 
     if (isOneColumn) {
@@ -109,5 +109,3 @@ function SkillsPanel() {
         </div>
     );
 }
-
-export default SkillsPanel;

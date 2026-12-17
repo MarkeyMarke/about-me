@@ -1,4 +1,5 @@
-import FAVORITE_GAMES, {
+import {
+    FAVORITE_GAMES,
     getSteamCoverSrcSet,
     getSteamCoverUrl,
     getSteamStoreUrl,

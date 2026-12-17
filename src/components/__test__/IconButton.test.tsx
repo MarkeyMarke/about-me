@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { faDiceD20 } from '@fortawesome/free-solid-svg-icons/faDiceD20';
 import userEvent from '@testing-library/user-event';
-import IconButton from '../IconButton';
+import { IconButton } from '../IconButton';
 
 describe('IconButton', () => {
     test('render link', () => {

@@ -11,7 +11,7 @@ interface ImageLinkProps {
     className?: string;
 }
 
-function ImageLink({
+export function ImageLink({
     href,
     image,
     imageAltText,
@@ -30,5 +30,3 @@ function ImageLink({
         </div>
     );
 }
-
-export default ImageLink;

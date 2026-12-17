@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import GameGrid from '../GameGrid';
+import { GameGrid } from '../GameGrid';
 
 describe('GameGrid', () => {
     const games = [

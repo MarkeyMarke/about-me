@@ -28,7 +28,7 @@ interface SideDrawerProps {
  * It closes on Escape, a backdrop click, or the close button, keeps focus
  * inside while open, and gives focus back to the opener when it closes.
  */
-function SideDrawer({
+export function SideDrawer({
     show,
     onHide,
     children = null,
@@ -187,5 +187,3 @@ function SideDrawer({
         document.body,
     );
 }
-
-export default SideDrawer;

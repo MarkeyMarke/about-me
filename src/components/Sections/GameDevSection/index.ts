@@ -1,3 +1,1 @@
-import GameDevSection from './GameDevSection';
-
-export default GameDevSection;
+export { GameDevSection } from './GameDevSection';

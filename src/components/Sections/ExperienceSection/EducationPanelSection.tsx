@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import ImageLink from '../../ImageLink';
+import { ImageLink } from '../../ImageLink';
 import styles from './__styles__/EducationPanel.module.scss';
 
 export interface EducationDescriptionItem {
@@ -18,7 +18,7 @@ interface EducationPanelSectionProps {
     descriptionItems: EducationDescriptionItem[];
 }
 
-function EducationPanelSection({
+export function EducationPanelSection({
     image,
     imageAltText,
     titleText,
@@ -46,5 +46,3 @@ function EducationPanelSection({
         </section>
     );
 }
-
-export default EducationPanelSection;

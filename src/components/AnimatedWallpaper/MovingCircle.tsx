@@ -9,7 +9,7 @@ interface MovingCircleProps {
     spawnDelay?: number;
 }
 
-function MovingCircle({ spawnDelay = 0 }: MovingCircleProps) {
+export function MovingCircle({ spawnDelay = 0 }: MovingCircleProps) {
     return (
         <div
             className={styles.wallpaperCircle}
@@ -22,5 +22,3 @@ function MovingCircle({ spawnDelay = 0 }: MovingCircleProps) {
         />
     );
 }
-
-export default MovingCircle;

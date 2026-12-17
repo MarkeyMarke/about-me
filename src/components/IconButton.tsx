@@ -10,7 +10,12 @@ interface IconButtonProps {
     ariaLabel: string;
 }
 
-function IconButton({ icon, href = '', onClick, ariaLabel }: IconButtonProps) {
+export function IconButton({
+    icon,
+    href = '',
+    onClick,
+    ariaLabel,
+}: IconButtonProps) {
     const className = styles.iconButton;
 
     if (href) {
@@ -39,5 +44,3 @@ function IconButton({ icon, href = '', onClick, ariaLabel }: IconButtonProps) {
         </button>
     );
 }
-
-export default IconButton;

@@ -1,17 +1,17 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { Scrollspy } from '@makotot/ghostui';
-import NavBar from './NavBar';
-import WelcomeSection from './Sections/WelcomeSection';
-import ExperienceSection from './Sections/ExperienceSection';
-import DNDSection from './Sections/DNDSection';
-import GameDevSection from './Sections/GameDevSection';
-import AnimatedWallpaper from './AnimatedWallpaper';
+import { NavBar } from './NavBar';
+import { WelcomeSection } from './Sections/WelcomeSection';
+import { ExperienceSection } from './Sections/ExperienceSection';
+import { DNDSection } from './Sections/DNDSection';
+import { GameDevSection } from './Sections/GameDevSection';
+import { AnimatedWallpaper } from './AnimatedWallpaper';
 // Loaded after the components' styles, like the old App.scss, so the cascade
 // stays the same.
 import '../styles/global.scss';
 import styles from './__styles__/App.module.scss';
 
-function App() {
+export function App() {
     const welcomeRef = useRef<HTMLElement>(null);
     const expRef = useRef<HTMLElement>(null);
     const dndRef = useRef<HTMLElement>(null);
@@ -58,5 +58,3 @@ function App() {
         </div>
     );
 }
-
-export default App;

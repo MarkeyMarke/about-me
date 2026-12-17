@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import useIsDeviceNarrower from '../../../services/useIsDeviceNarrower';
-import NavBar from '../NavBar';
+import { useIsDeviceNarrower } from '../../../services/useIsDeviceNarrower';
+import { NavBar } from '../NavBar';
 import styles from '../__styles__/NavBar.module.scss';
 
 // CSS module classes are typed as possibly missing, but this one exists.

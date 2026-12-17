@@ -1,4 +1,4 @@
-import GameCard, { type GameCardProps } from './GameCard';
+import { GameCard, type GameCardProps } from './GameCard';
 import styles from './__styles__/GameGrid.module.scss';
 
 export interface Game extends GameCardProps {
@@ -9,7 +9,7 @@ interface GameGridProps {
     games: readonly Game[];
 }
 
-function GameGrid({ games }: GameGridProps) {
+export function GameGrid({ games }: GameGridProps) {
     return (
         <ul className={styles.gameGrid}>
             {games.map(({ id, title, href, imageSrc, imageSrcSet }) => (
@@ -25,5 +25,3 @@ function GameGrid({ games }: GameGridProps) {
         </ul>
     );
 }
-
-export default GameGrid;

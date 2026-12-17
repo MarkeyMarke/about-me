@@ -1,14 +1,14 @@
 import type { Ref } from 'react';
-import PageSection from '../../PageSection';
-import sectionData from '../../../constants/sectionData';
-import DiceRoller from './DiceRoller';
+import { PageSection } from '../../PageSection';
+import { sectionData } from '../../../constants/sectionData';
+import { DiceRoller } from './DiceRoller';
 import styles from './__styles__/DNDSection.module.scss';
-import ImageLink from '../../ImageLink';
+import { ImageLink } from '../../ImageLink';
 import foundryLogo from '../../../images/foundryLogo.png';
 import dndBeyond from '../../../images/dndBeyondLogo.png';
 import forgeLogo from '../../../images/forgeLogo.png';
-import Paragraph from '../../Paragraph';
-import InlineLink from '../../InlineLink';
+import { Paragraph } from '../../Paragraph';
+import { InlineLink } from '../../InlineLink';
 
 const foundryHref = 'https://foundryvtt.com/';
 const forgeHref = 'https://forge-vtt.com/';
@@ -18,7 +18,7 @@ interface DNDSectionProps {
     sectionRef: Ref<HTMLElement>;
 }
 
-function DNDSection({ sectionRef }: DNDSectionProps) {
+export function DNDSection({ sectionRef }: DNDSectionProps) {
     const foundryVTTLink = (
         <InlineLink href={foundryHref} linkText="Foundry VTT" />
     );
@@ -93,5 +93,3 @@ function DNDSection({ sectionRef }: DNDSectionProps) {
         </PageSection>
     );
 }
-
-export default DNDSection;

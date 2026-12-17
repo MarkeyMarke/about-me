@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import useMovingCircles from './useMovingCircles';
-import MovingCircle from './MovingCircle';
+import { useMovingCircles } from './useMovingCircles';
+import { MovingCircle } from './MovingCircle';
 import styles from './__styles__/AnimatedWallpaper.module.scss';
 
-function AnimatedWallpaper() {
+export function AnimatedWallpaper() {
     const containerRef = useRef<HTMLDivElement>(null);
     useMovingCircles(containerRef);
     return (
@@ -14,5 +14,3 @@ function AnimatedWallpaper() {
         </div>
     );
 }
-
-export default AnimatedWallpaper;

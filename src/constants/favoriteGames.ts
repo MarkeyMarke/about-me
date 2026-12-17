@@ -18,7 +18,7 @@ const getSteamCoverSrcSet = (steamAppId: number) =>
     To add a game, find its app ID in the Steam store URL
     (store.steampowered.com/app/<steamAppId>/...) and add a line below.
 */
-const FAVORITE_GAMES = [
+export const FAVORITE_GAMES = [
     {
         id: 'GoT',
         title: "Ghost of Tsushima Director's Cut",
@@ -67,4 +67,3 @@ const FAVORITE_GAMES = [
 }));
 
 export { getSteamStoreUrl, getSteamCoverUrl, getSteamCoverSrcSet };
-export default FAVORITE_GAMES;

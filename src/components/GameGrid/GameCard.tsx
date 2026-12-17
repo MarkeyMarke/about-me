@@ -7,7 +7,12 @@ export interface GameCardProps {
     imageSrcSet: string;
 }
 
-function GameCard({ title, href, imageSrc, imageSrcSet }: GameCardProps) {
+export function GameCard({
+    title,
+    href,
+    imageSrc,
+    imageSrcSet,
+}: GameCardProps) {
     return (
         <a
             className={styles.gameCard}
@@ -29,5 +34,3 @@ function GameCard({ title, href, imageSrc, imageSrcSet }: GameCardProps) {
         </a>
     );
 }
-
-export default GameCard;

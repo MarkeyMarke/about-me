@@ -10,7 +10,7 @@ interface TabProps {
     className?: string;
 }
 
-function Tab({ label, onClick, selected, id, className }: TabProps) {
+export function Tab({ label, onClick, selected, id, className }: TabProps) {
     const tabClassName = cn(styles.tab, className);
     const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
         onClick(e, id);
@@ -30,5 +30,3 @@ function Tab({ label, onClick, selected, id, className }: TabProps) {
         </button>
     );
 }
-
-export default Tab;

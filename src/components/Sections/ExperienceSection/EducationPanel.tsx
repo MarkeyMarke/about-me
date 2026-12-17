@@ -1,4 +1,5 @@
-import EducationPanelSection, {
+import {
+    EducationPanelSection,
     type EducationDescriptionItem,
 } from './EducationPanelSection';
 import mhsLogo from '../../../images/mhsLogo.jpg';
@@ -70,7 +71,7 @@ const mhsDescLabel = (
     </span>
 );
 
-function EducationPanel() {
+export function EducationPanel() {
     return (
         <>
             <EducationPanelSection
@@ -92,5 +93,3 @@ function EducationPanel() {
         </>
     );
 }
-
-export default EducationPanel;

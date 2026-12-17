@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import ImageLink from '../ImageLink';
+import { ImageLink } from '../ImageLink';
 import sjsuLogo from '../../images/sjsuLogo.png';
 
 describe('ImageLink', () => {

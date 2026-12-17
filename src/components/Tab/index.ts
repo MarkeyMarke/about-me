@@ -1,4 +1,1 @@
-import Tabs from './Tabs';
-
-export type { TabItem } from './Tabs';
-export default Tabs;
+export { Tabs, type TabItem } from './Tabs';

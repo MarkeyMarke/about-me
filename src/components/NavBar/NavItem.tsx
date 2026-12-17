@@ -15,7 +15,7 @@ interface NavItemProps {
     onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-function NavItem({
+export function NavItem({
     label,
     scrollSpyId,
     icon,
@@ -33,5 +33,3 @@ function NavItem({
         </a>
     );
 }
-
-export default NavItem;
