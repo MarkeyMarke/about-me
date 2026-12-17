@@ -1,40 +1,26 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment } from 'react';
 import { ImageLink } from '../../ImageLink';
+import type { Education } from '../../../constants/education';
 import styles from './__styles__/EducationPanel.module.scss';
 
-export interface EducationDescriptionItem {
-    id: string;
-    term: string;
-    description: string;
-}
-
 interface EducationPanelSectionProps {
-    /** The school logo's URL */
-    image: string;
-    imageAltText: string;
-    titleText: string;
-    href: string;
-    descriptionLabel: ReactNode;
-    descriptionItems: EducationDescriptionItem[];
+    school: Education;
 }
 
-export function EducationPanelSection({
-    image,
-    imageAltText,
-    titleText,
-    href,
-    descriptionLabel,
-    descriptionItems,
-}: EducationPanelSectionProps) {
+export function EducationPanelSection({ school }: EducationPanelSectionProps) {
+    const { name, href, logo, logoAltText, summary, honors } = school;
+
     return (
         <section className={styles.educationPanelSection}>
-            <ImageLink href={href} image={image} imageAltText={imageAltText} />
+            <ImageLink href={href} image={logo} imageAltText={logoAltText} />
             <div className={styles.educationPanelSchoolDetails}>
-                <h1>{titleText}</h1>
+                <h1>{name}</h1>
                 <div className={styles.educationPanelSchoolDescription}>
-                    {descriptionLabel}
+                    <span>
+                        <i>{summary}</i>
+                    </span>
                     <dl>
-                        {descriptionItems.map(({ term, description, id }) => (
+                        {honors.map(({ term, description, id }) => (
                             <Fragment key={id}>
                                 <dt>{term}</dt>
                                 <dd>{description}</dd>

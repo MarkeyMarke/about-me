@@ -1,45 +1,31 @@
 import { ImageLink } from '../../ImageLink';
 import { getStringHashCode } from '../../../services/getStringHashCode';
+import type { WorkExperience } from '../../../constants/workExperience';
 import styles from './__styles__/WorkPanel.module.scss';
 
 interface WorkPanelSectionProps {
-    /** The company logo's URL */
-    image: string;
-    imageAltText: string;
-    titleLabel: string;
-    href: string;
-    companyRole: string;
-    date: string;
-    companyDescription: string;
-    listItems: string[];
+    job: WorkExperience;
 }
 
-export function WorkPanelSection({
-    image,
-    imageAltText,
-    titleLabel,
-    href,
-    companyRole,
-    date,
-    companyDescription,
-    listItems,
-}: WorkPanelSectionProps) {
+export function WorkPanelSection({ job }: WorkPanelSectionProps) {
+    const { company, href, logo, logoAltText, description, role, dates } = job;
+
     return (
         <section className={styles.workPanelSection}>
-            <ImageLink href={href} image={image} imageAltText={imageAltText} />
+            <ImageLink href={href} image={logo} imageAltText={logoAltText} />
             <div className={styles.workPanelCompanyDetails}>
-                <h1>{titleLabel}</h1>
-                <p>{companyDescription}</p>
+                <h1>{company}</h1>
+                <p>{description}</p>
                 <div className={styles.workPanelCompanyRoleDetails}>
                     <span>
-                        <strong>{companyRole}</strong>
+                        <strong>{role}</strong>
                     </span>
-                    <span>{date}</span>
+                    <span>{dates}</span>
                     <ul>
-                        {listItems.map((listItem) => (
+                        {job.highlights.map((highlight) => (
                             // Technically the contents are unique already, but we shouldn't use display values as keys
-                            <li key={getStringHashCode(listItem)}>
-                                {listItem}
+                            <li key={getStringHashCode(highlight)}>
+                                {highlight}
                             </li>
                         ))}
                     </ul>
