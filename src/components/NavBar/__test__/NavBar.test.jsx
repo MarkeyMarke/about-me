@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import useIsDeviceNarrower from '../../../services/useIsDeviceNarrower';
 import NavBar from '../NavBar';
 
-jest.mock('../../../services/useIsDeviceNarrower');
+vi.mock('../../../services/useIsDeviceNarrower');
 
 describe('NavBar', () => {
     beforeEach(() => {});
@@ -48,18 +48,18 @@ describe('NavBar', () => {
     test('render narrow device nav', () => {
         useIsDeviceNarrower.mockReturnValue(true);
 
-        // Mocking so that OffCanvas bootstrap doesnt crash jest
+        // Mocking so that OffCanvas bootstrap doesnt crash the tests
         Object.defineProperty(window, 'matchMedia', {
             writable: true,
-            value: jest.fn().mockImplementation((query) => ({
+            value: vi.fn().mockImplementation((query) => ({
                 matches: false,
                 media: query,
                 onchange: null,
-                addListener: jest.fn(), // Deprecated
-                removeListener: jest.fn(), // Deprecated
-                addEventListener: jest.fn(),
-                removeEventListener: jest.fn(),
-                dispatchEvent: jest.fn(),
+                addListener: vi.fn(), // Deprecated
+                removeListener: vi.fn(), // Deprecated
+                addEventListener: vi.fn(),
+                removeEventListener: vi.fn(),
+                dispatchEvent: vi.fn(),
             })),
         });
 
@@ -81,18 +81,18 @@ describe('NavBar', () => {
     test('open offcanvas content', async () => {
         useIsDeviceNarrower.mockReturnValue(true);
 
-        // Mocking so that OffCanvas bootstrap doesnt crash jest
+        // Mocking so that OffCanvas bootstrap doesnt crash the tests
         Object.defineProperty(window, 'matchMedia', {
             writable: true,
-            value: jest.fn().mockImplementation((query) => ({
+            value: vi.fn().mockImplementation((query) => ({
                 matches: false,
                 media: query,
                 onchange: null,
-                addListener: jest.fn(), // Deprecated
-                removeListener: jest.fn(), // Deprecated
-                addEventListener: jest.fn(),
-                removeEventListener: jest.fn(),
-                dispatchEvent: jest.fn(),
+                addListener: vi.fn(), // Deprecated
+                removeListener: vi.fn(), // Deprecated
+                addEventListener: vi.fn(),
+                removeEventListener: vi.fn(),
+                dispatchEvent: vi.fn(),
             })),
         });
 

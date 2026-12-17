@@ -20,7 +20,7 @@ describe('IconButton', () => {
     });
 
     test('render button', async () => {
-        const callback = jest.fn();
+        const callback = vi.fn();
         render(
             <IconButton
                 onClick={callback}
@@ -36,7 +36,7 @@ describe('IconButton', () => {
     });
 
     test('trigger button onClick', () => {
-        const callback = jest.fn();
+        const callback = vi.fn();
         render(
             <IconButton
                 onClick={callback}

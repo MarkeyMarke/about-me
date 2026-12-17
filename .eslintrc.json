@@ -1,8 +1,7 @@
 {
     "env": {
         "browser": true,
-        "es2021": true,
-        "jest": true
+        "es2021": true
     },
     "extends": [
         "airbnb",
@@ -18,11 +17,18 @@
         "react"
     ],
     "rules": {
-       "react/react-in-jsx-scope": "off",
-       "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx"] }],
-       "prefer-arrow-callback": "error",
-       "prettier/prettier":
-        [
+        "react/react-in-jsx-scope": "off",
+        "react/jsx-filename-extension": [
+            1,
+            {
+                "extensions": [
+                    ".js",
+                    ".jsx"
+                ]
+            }
+        ],
+        "prefer-arrow-callback": "error",
+        "prettier/prettier": [
             "error",
             {
                 "tabWidth": 4,
@@ -33,6 +39,55 @@
                 "printWidth": 80,
                 "endOfLine": "auto"
             }
-       ]
-    }
+        ]
+    },
+    "overrides": [
+        {
+            "files": [
+                "**/__test__/**",
+                "src/setupTests.js"
+            ],
+            "globals": {
+                "vi": "readonly",
+                "describe": "readonly",
+                "test": "readonly",
+                "it": "readonly",
+                "expect": "readonly",
+                "beforeEach": "readonly",
+                "afterEach": "readonly",
+                "beforeAll": "readonly",
+                "afterAll": "readonly"
+            },
+            "rules": {
+                "import/no-extraneous-dependencies": [
+                    "error",
+                    {
+                        "devDependencies": true
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "vite.config.js"
+            ],
+            "rules": {
+                "import/no-extraneous-dependencies": [
+                    "error",
+                    {
+                        "devDependencies": true
+                    }
+                ],
+                "import/no-unresolved": [
+                    "error",
+                    {
+                        "ignore": [
+                            "^vite$",
+                            "^@vitejs/plugin-react$"
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
 }

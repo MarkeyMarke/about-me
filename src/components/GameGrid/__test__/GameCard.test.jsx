@@ -34,8 +34,9 @@ describe('GameCard', () => {
     test('render cover image', () => {
         renderCard();
 
-        // alt="" keeps the decorative cover out of the link's accessible name
-        const image = screen.getByRole('img', { hidden: true });
+        // alt="" keeps the decorative cover out of the link's accessible name,
+        // so the image is exposed with the presentation role instead of img
+        const image = screen.getByRole('presentation');
         expect(image).toHaveAttribute('src', props.imageSrc);
         expect(image).toHaveAttribute('srcset', props.imageSrcSet);
         expect(image).toHaveAttribute('alt', '');
