@@ -1,17 +1,8 @@
-const STEAM_STORE_BASE_URL = 'https://store.steampowered.com/app';
-const STEAM_CDN_BASE_URL = 'https://cdn.cloudflare.steamstatic.com/steam/apps';
-
-const getSteamStoreUrl = (steamAppId: number) =>
-    `${STEAM_STORE_BASE_URL}/${steamAppId}/`;
-
-// Steam serves library_600x900 at 300x450; the _2x file is the full 600x900
-const getSteamCoverUrl = (steamAppId: number) =>
-    `${STEAM_CDN_BASE_URL}/${steamAppId}/library_600x900.jpg`;
-
-const getSteamCoverSrcSet = (steamAppId: number) =>
-    `${getSteamCoverUrl(
-        steamAppId,
-    )} 1x, ${STEAM_CDN_BASE_URL}/${steamAppId}/library_600x900_2x.jpg 2x`;
+import {
+    getSteamCoverSrcSet,
+    getSteamCoverUrl,
+    getSteamStoreUrl,
+} from '../services/steam';
 
 /*
     Favorite games, in display order.
@@ -65,5 +56,3 @@ export const FAVORITE_GAMES = [
     imageSrc: getSteamCoverUrl(game.steamAppId),
     imageSrcSet: getSteamCoverSrcSet(game.steamAppId),
 }));
-
-export { getSteamStoreUrl, getSteamCoverUrl, getSteamCoverSrcSet };

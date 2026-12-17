@@ -1,23 +1,11 @@
+import { FAVORITE_GAMES } from '../favoriteGames';
 import {
-    FAVORITE_GAMES,
     getSteamCoverSrcSet,
     getSteamCoverUrl,
     getSteamStoreUrl,
-} from '../favoriteGames';
+} from '../../services/steam';
 
 describe('favoriteGames', () => {
-    test('build Steam URLs from an app ID', () => {
-        expect(getSteamStoreUrl(1245620)).toBe(
-            'https://store.steampowered.com/app/1245620/',
-        );
-        expect(getSteamCoverUrl(1245620)).toBe(
-            'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg',
-        );
-        expect(getSteamCoverSrcSet(1245620)).toBe(
-            'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg 1x, https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900_2x.jpg 2x',
-        );
-    });
-
     test('every game has a unique id and app ID', () => {
         const ids = FAVORITE_GAMES.map(({ id }) => id);
         const appIds = FAVORITE_GAMES.map(({ steamAppId }) => steamAppId);

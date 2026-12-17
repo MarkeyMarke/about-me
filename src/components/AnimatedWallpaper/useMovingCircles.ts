@@ -1,9 +1,5 @@
 import { useEffect, type RefObject } from 'react';
-import {
-    getRandomColor,
-    getRandomRadius,
-    getRandomCoords,
-} from './circleUtils';
+import { getRandomColor, getRandomRadius, getRandomCoords } from './utils';
 
 const changePosition = (event: AnimationEvent) => {
     const circle = event.target;
