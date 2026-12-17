@@ -9,12 +9,15 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "test": "vitest",
+    "preview": "npm run build && vite preview",
+    "fresh": "npm ci",
+    "check": "npm run typecheck && npm run lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc -b",
     "lint": "eslint src vite.config.ts eslint.config.js",
-    "predeploy": "npm run build",
+    "build": "tsc -b && vite build",
+    "predeploy": "npm run check && npm test && npm run build",
     "deploy": "gh-pages -d build"
   },
   "dependencies": {

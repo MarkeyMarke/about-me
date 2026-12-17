@@ -2,12 +2,41 @@
 
 I started this project to showcase my skills from the years of experience I've culminated from school and work. Please feel free to reach out to me for any questions or feedback!
 
-## Tools Used For This Project
+## Getting Started
 
-- [Vite](https://vite.dev/) is the dev server and build tool for this project (it was originally bootstrapped with Create React App)
-- [Vitest](https://vitest.dev/) runs the unit tests
-- [Sass](https://sass-lang.com/install/) is a CSS extension that adds better and more powerful syntax
-- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) is a testing library that focuses on getting away from implementation details and highlighting accessibility
-- [ESLint](https://eslint.org/) is a linter that encourages the newest ECMAScript best practices
-- [Prettier](https://prettier.io/) is a code formatter that supports most file extensions
-- [GH-Pages](https://www.npmjs.com/package/gh-pages) is a package that lets you deploy your React app to Github Pages
+The site needs Node.js 26 (the exact version is in `.nvmrc`). With [nvm-windows](https://github.com/coreybutler/nvm-windows) or [nvm](https://github.com/nvm-sh/nvm):
+
+```
+nvm install 26.15.0
+nvm use 26.15.0
+npm run fresh
+npm start
+```
+
+## Scripts
+
+| Command              | What it does                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `npm start`          | Runs the site at http://localhost:3000 with live reload while you edit                                            |
+| `npm run preview`    | Builds the site, then serves that production build at http://localhost:3000 for a last look before deploying     |
+| `npm run fresh`      | Deletes `node_modules` and reinstalls exactly the versions in `package-lock.json`                                 |
+| `npm run check`      | Type-checks with TypeScript, then lints with ESLint                                                               |
+| `npm test`           | Runs the unit tests once                                                                                          |
+| `npm run test:watch` | Runs the unit tests and re-runs them as files change                                                              |
+| `npm run deploy`     | Runs `check` and the tests, builds, then publishes to GitHub Pages. It stops before publishing if anything fails. |
+
+`npm run build`, `npm run typecheck` and `npm run lint` are also available on their own.
+
+## Tech Stack
+
+- [React 19](https://react.dev/) for the UI
+- [TypeScript](https://www.typescriptlang.org/) in strict mode, so props and data are checked as you write them (also with `noUncheckedIndexedAccess`)
+- [Vite](https://vite.dev/) is the dev server and build tool (the site was originally bootstrapped with Create React App)
+- [Sass](https://sass-lang.com/) with [CSS modules](https://github.com/css-modules/css-modules): each component has a `*.module.scss` file in its `__styles__` folder, and its class names are scoped to that component. Shared colors, fonts and sizes live in the partials in `src/constants`, and page-wide styles are in `src/styles/global.scss`
+- [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for unit tests, which focus on what the user sees and on accessibility rather than implementation details
+- [ESLint 9](https://eslint.org/) with the Airbnb style rules ([eslint-config-airbnb-extended](https://github.com/NishargShah/eslint-config-airbnb-extended)), [typescript-eslint](https://typescript-eslint.io/)'s strict type-checked rules, and the React Hooks rules for React 19
+- [Prettier](https://prettier.io/) for formatting, run through ESLint
+- [Font Awesome](https://fontawesome.com/) for icons
+- [gh-pages](https://www.npmjs.com/package/gh-pages) to publish the build to GitHub Pages
+
+Every dependency is pinned to an exact version, and `.npmrc` keeps new installs pinned too (`save-exact`) and refuses to install on an unsupported Node version (`engine-strict`).
