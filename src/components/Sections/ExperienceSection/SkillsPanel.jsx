@@ -1,6 +1,7 @@
 import { faJava } from '@fortawesome/free-brands-svg-icons/faJava';
 import { faJs } from '@fortawesome/free-brands-svg-icons/faJs';
 import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
+import { faLanguage } from '@fortawesome/free-solid-svg-icons/faLanguage';
 import SkillsPanelSection from './SkillsPanelSection';
 import useIsDeviceNarrower from '../../../services/useIsDeviceNarrower';
 import {
@@ -64,6 +65,19 @@ const cSharpSkillsSection = (
     />
 );
 
+const localizationSkillsSection = (
+    <SkillsPanelSection
+        titleIcon={faLanguage}
+        titleLabel="Localization"
+        listItems={[
+            'Applying IANA Time Zone Database (tzdb) updates to keep time zone data current',
+            'Handling time zone rule changes, such as new zones and daylight saving time shifts',
+            'Formatting dates, times, numbers and currencies using CLDR locale data',
+            'Implementing locale-aware UI based on Unicode CLDR standards and specifications',
+        ]}
+    />
+);
+
 function SkillsPanel() {
     const isOneColumn = useIsDeviceNarrower(DOUBLE_COLUMN_VIEWPORT_PX);
 
@@ -74,6 +88,7 @@ function SkillsPanel() {
                 {htmlSkillsSection}
                 {javaSkillsSection}
                 {cSharpSkillsSection}
+                {localizationSkillsSection}
             </>
         );
     }
@@ -85,6 +100,7 @@ function SkillsPanel() {
             <div className={columnClassName}>
                 {jsSkillsSection}
                 {cSharpSkillsSection}
+                {localizationSkillsSection}
             </div>
             <div className={columnClassName}>
                 {htmlSkillsSection}
