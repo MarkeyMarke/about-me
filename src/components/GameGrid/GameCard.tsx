@@ -1,3 +1,4 @@
+import type { FocusEventHandler, KeyboardEventHandler } from 'react';
 import styles from './__styles__/GameCard.module.scss';
 
 export interface GameCardProps {
@@ -7,12 +8,22 @@ export interface GameCardProps {
     imageSrcSet: string;
 }
 
+interface GameCardLinkProps extends GameCardProps {
+    /** Set by GameGrid, which lets only one card be a Tab stop */
+    tabIndex?: number;
+    onKeyDown?: KeyboardEventHandler<HTMLAnchorElement>;
+    onFocus?: FocusEventHandler<HTMLAnchorElement>;
+}
+
 export function GameCard({
     title,
     href,
     imageSrc,
     imageSrcSet,
-}: GameCardProps) {
+    tabIndex,
+    onKeyDown,
+    onFocus,
+}: GameCardLinkProps) {
     return (
         <a
             className={styles.gameCard}
@@ -20,6 +31,9 @@ export function GameCard({
             rel="noopener noreferrer"
             target="_blank"
             aria-label={`${title} on Steam (opens in a new tab)`}
+            tabIndex={tabIndex}
+            onKeyDown={onKeyDown}
+            onFocus={onFocus}
         >
             <img
                 className={styles.gameCardImage}
