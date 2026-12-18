@@ -27,7 +27,7 @@
         display: flex;
         align-items: flex-end;
         padding: 12px;
-        background-color: rgba(20, 32, 70, 0.8);
+        background-color: colors.$game-card-overlay;
         opacity: 0;
         transition: opacity 0.2s ease;
     }
