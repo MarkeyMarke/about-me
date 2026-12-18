@@ -68,7 +68,7 @@
 
         &:hover,
         &:focus {
-            background-color: colors.$hover-background;
+            background-color: colors.$nav-hover-background;
         }
 
         @include pressed.pressed;
