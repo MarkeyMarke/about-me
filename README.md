@@ -9,9 +9,11 @@ The site needs Node.js 26 (the exact version is in `.nvmrc`). With [nvm-windows]
 ```
 nvm install 26.15.0
 nvm use 26.15.0
-npm run fresh
+npm ci
 npm start
 ```
+
+`npm ci` installs exactly the versions in `package-lock.json`, replacing anything already in `node_modules`. Run it again whenever the lock file changes.
 
 ## Scripts
 
@@ -19,7 +21,6 @@ npm start
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `npm start`          | Runs the site at http://localhost:3000 with live reload while you edit                                            |
 | `npm run preview`    | Builds the site, then serves that production build at http://localhost:3000 for a last look before deploying      |
-| `npm run fresh`      | Deletes `node_modules` and reinstalls exactly the versions in `package-lock.json`                                 |
 | `npm run check`      | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier       |
 | `npm run format`     | Formats the SCSS files with Prettier                                                                              |
 | `npm test`           | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                               |
