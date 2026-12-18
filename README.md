@@ -17,16 +17,18 @@ npm start
 
 ## Scripts
 
-| Command              | What it does                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `npm start`          | Runs the site at http://localhost:3000 with live reload while you edit                                            |
-| `npm run preview`    | Builds the site, then serves that production build at http://localhost:3000 for a last look before deploying      |
-| `npm run check`      | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier       |
-| `npm run format`     | Formats the SCSS files with Prettier                                                                              |
-| `npm test`           | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                               |
-| `npm run test:watch` | Runs the unit tests and re-runs them as files change                                                              |
-
-`npm run build`, `npm run typecheck`, `npm run lint` and `npm run format:check` are also available on their own.
+| Command                | What it does                                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                      |
+| `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging  |
+| `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier |
+| `npm run typecheck`    | Type-checks with TypeScript only                                                                            |
+| `npm run lint`         | Lints with ESLint only, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files          |
+| `npm run format:check` | Checks that the SCSS files are formatted with Prettier, without changing them                               |
+| `npm run format`       | Formats the SCSS files with Prettier                                                                        |
+| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                         |
+| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                        |
+| `npm run build`        | Type-checks, then builds the production site into `build/`                                                  |
 
 ## Continuous Integration and deployment
 
