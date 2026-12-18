@@ -24,13 +24,14 @@ npm start
 | `npm run format`     | Formats the SCSS files with Prettier                                                                              |
 | `npm test`           | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                               |
 | `npm run test:watch` | Runs the unit tests and re-runs them as files change                                                              |
-| `npm run deploy`     | Runs `check` and the tests, builds, then publishes to GitHub Pages. It stops before publishing if anything fails. |
 
 `npm run build`, `npm run typecheck`, `npm run lint` and `npm run format:check` are also available on their own.
 
-## Continuous Integration
+## Continuous Integration and deployment
 
-Every pull request, and every push to `main`, runs the same checks as `npm run deploy` on GitHub Actions: type-check, lint, tests (with the 90% coverage threshold) and the production build. The workflow is in `.github/workflows/ci.yml`.
+Every pull request, and every push to `main`, runs the checks on GitHub Actions: type-check, lint, tests (with the 90% coverage threshold) and the production build. The workflow is in `.github/workflows/ci.yml`.
+
+Merging into `main` deploys the site: once the checks pass on `main`, the workflow publishes that build to GitHub Pages at https://www.markcasapao.dev. Nothing is published if a check fails. To redeploy without a new commit, run the CI workflow on `main` from the repository's Actions tab.
 
 ## Tech Stack
 
@@ -42,6 +43,6 @@ Every pull request, and every push to `main`, runs the same checks as `npm run d
 - [ESLint 9](https://eslint.org/) with the Airbnb style rules ([eslint-config-airbnb-extended](https://github.com/NishargShah/eslint-config-airbnb-extended)), [typescript-eslint](https://typescript-eslint.io/)'s strict type-checked rules, and the React Hooks rules for React 19
 - [Prettier](https://prettier.io/) for formatting, with its settings in `.prettierrc.json`. For `.ts`, `.tsx` and `.js` files it runs as an ESLint rule, so `eslint --fix` formats them. SCSS files are checked by `npm run format:check` and formatted by `npm run format`. Both are part of `npm run check`, so badly formatted files fail it. JSON and Markdown files are not checked
 - [Font Awesome](https://fontawesome.com/) for icons
-- [gh-pages](https://www.npmjs.com/package/gh-pages) to publish the build to GitHub Pages
+- [GitHub Pages](https://pages.github.com/), deployed from GitHub Actions
 
 Every dependency is pinned to an exact version, and `.npmrc` keeps new installs pinned too (`save-exact`) and refuses to install on an unsupported Node version (`engine-strict`).
