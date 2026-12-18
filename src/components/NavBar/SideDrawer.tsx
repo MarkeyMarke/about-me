@@ -8,6 +8,8 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import cn from 'classnames';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import styles from './__styles__/SideDrawer.module.scss';
 
 // Matches the slide transition in SideDrawer.module.scss
@@ -184,7 +186,9 @@ export function SideDrawer({
                         className={styles.sideDrawerClose}
                         aria-label={`Close ${label.toLowerCase()}`}
                         onClick={onHide}
-                    />
+                    >
+                        <FontAwesomeIcon icon={faXmark} />
+                    </button>
                 </div>
                 <div className={cn(styles.sideDrawerBody, bodyClassName)}>
                     {children}
