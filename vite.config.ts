@@ -19,6 +19,9 @@ const hashClassName = (className: string, filePath: string) =>
 
 export default defineConfig(({ command }) => ({
     plugins: [react()],
+    // Relative file paths in the build, so the same build works at the site's
+    // root and in a PR preview's subfolder (/pr-preview/pr-N/).
+    base: './',
     server: {
         port: 3000,
     },
@@ -26,7 +29,7 @@ export default defineConfig(({ command }) => ({
         port: 3000,
     },
     build: {
-        // Keep CRA's output folder so the gh-pages deploy script still works.
+        // CRA's output folder, which the deploy workflows publish.
         outDir: 'build',
     },
     css: {

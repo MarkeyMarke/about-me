@@ -18,9 +18,7 @@
     "lint": "eslint src vite.config.ts eslint.config.js",
     "format:check": "prettier --check \"src/**/*.scss\"",
     "format": "prettier --write \"src/**/*.scss\"",
-    "build": "tsc -b && vite build",
-    "predeploy": "npm run check && npm test && npm run build",
-    "deploy": "gh-pages -d build"
+    "build": "tsc -b && vite build"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "6.5.1",
@@ -52,7 +50,6 @@
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
-    "gh-pages": "6.3.0",
     "globals": "17.15.0",
     "jsdom": "31.3.0",
     "prettier": "3.10.3",
