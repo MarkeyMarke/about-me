@@ -1,6 +1,7 @@
 # Runs the checks on every pull request and on pushes to main: type-check,
 # lint, tests and the production build. A push to main (a merged pull
-# request) then deploys that build to GitHub Pages.
+# request) then publishes that build to the gh-pages branch, which GitHub
+# Pages serves. PR previews are in preview.yml.
 name: CI
 
 on:
@@ -46,24 +47,39 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Save the build for GitHub Pages
+      - name: Save the build for the deploy job
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          name: site
           path: build
+          if-no-files-found: error
+          retention-days: 1
 
   deploy:
     name: Deploy to GitHub Pages
     needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # Pushes the build to the gh-pages branch, which GitHub Pages serves.
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Get the build from the checks job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: build
+
+      - name: Publish to the gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: build
+          branch: gh-pages
+          # Keep the PR previews, and rebase instead of force-pushing, so a
+          # deploy never wipes a preview that is being published.
+          clean-exclude: pr-preview/
+          force: false

@@ -1,0 +1,51 @@
+# Publishes each pull request's build as a preview at
+# https://www.markcasapao.dev/pr-preview/pr-<number>/ and comments the link on
+# the PR. The preview is updated on every push and removed when the PR closes.
+name: PR preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+# One run at a time per PR, so the preview and its comment stay in step.
+concurrency: preview-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  deployments: read
+
+jobs:
+  preview:
+    name: Deploy PR preview
+    # Pull requests from forks can't write to this repository.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node from .nvmrc
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install exact dependencies
+        if: github.event.action != 'closed'
+        run: npm ci
+
+      - name: Build
+        if: github.event.action != 'closed'
+        run: npm run build
+
+      # Deploys on open, reopen and push, and removes the preview on close.
+      - name: Publish or remove the preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: build
+          preview-branch: gh-pages
+          pages-base-url: www.markcasapao.dev
+          wait-for-pages-deployment: true
+          qr-code: false
