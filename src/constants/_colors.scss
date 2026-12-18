@@ -26,6 +26,9 @@ $white: #ffffff;
 // Hovered or focused, a control turns deep navy: far enough from each
 // resting blue to notice, and white text on it still reads easily
 $hover-background: #16244a;
+// The nav, the menu button and the menu's close X sit on the lighter panel
+// blue, so their hover is a lighter navy
+$nav-hover-background: #2b4685;
 // Behind a game's title when its card is hovered or focused
 $game-card-overlay: rgba($hover-background, 0.85);
 
