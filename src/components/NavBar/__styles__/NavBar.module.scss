@@ -3,6 +3,7 @@
 @use 'src/constants/zIndex' as zIndex;
 @use 'src/constants/deviceDimensions' as dimensions;
 @use 'src/constants/focus';
+@use 'src/constants/pressed';
 
 .desktop-nav {
     padding: 20px 0;
@@ -60,14 +61,16 @@
 
         @include focus.ring(-4px, 6px);
 
-        &:hover,
-        &:focus,
+        // The section on screen
         &.scrollspy-active {
             background-color: colors.$button-selected;
         }
 
-        &:active {
-            background-color: colors.$button-active;
+        &:hover,
+        &:focus {
+            background-color: colors.$hover-background;
         }
+
+        @include pressed.pressed;
     }
 }

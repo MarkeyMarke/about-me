@@ -1,5 +1,6 @@
 @use 'src/constants/colors' as colors;
 @use 'src/constants/focus';
+@use 'src/constants/pressed';
 
 .icon-button {
     background-color: colors.$button-default;
@@ -19,12 +20,10 @@
 
     &:hover,
     &:focus {
-        background-color: colors.$button-selected;
+        background-color: colors.$hover-background;
         // Keeps the reset's blue link hover color off the icon
         color: colors.$white;
     }
 
-    &:active {
-        background-color: colors.$button-active;
-    }
+    @include pressed.pressed;
 }

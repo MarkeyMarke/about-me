@@ -8,6 +8,9 @@
     overflow: hidden;
     outline: none;
     background-color: colors.$panel-title-background;
+    // Room for the lift and glow when keyboard focus scrolls a card into
+    // view, so its top or bottom is not cut off
+    scroll-margin: 16px;
     box-shadow: 0 3px 8px rgba(colors.$black, 0.35);
     transition:
         transform 0.2s ease,
@@ -57,6 +60,20 @@
         box-shadow:
             0 0 0 3px colors.$inline-link,
             0 12px 24px rgba(colors.$black, 0.5);
+    }
+
+    // Pressed: the card sinks back a little, with the soft blue pressed look
+    &:active {
+        transform: translateY(-2px);
+
+        .game-card-overlay {
+            transition: none;
+            background-color: colors.$game-card-overlay-pressed;
+        }
+
+        .game-card-title {
+            color: colors.$pressed-foreground;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

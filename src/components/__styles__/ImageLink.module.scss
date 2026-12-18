@@ -1,5 +1,6 @@
 @use 'src/constants/colors' as colors;
 @use 'src/constants/fonts' as fonts;
+@use 'src/constants/pressed';
 
 .image-link-container {
     display: flex;
@@ -48,8 +49,8 @@
                 opacity: 0.6;
             }
 
-            &:active {
-                opacity: 0.8;
+            @include pressed.pressed {
+                opacity: 0.9;
             }
         }
 

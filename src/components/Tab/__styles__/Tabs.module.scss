@@ -2,9 +2,9 @@
 @use 'src/constants/fonts' as fonts;
 @use 'src/constants/deviceDimensions' as dimensions;
 @use 'src/constants/focus';
+@use 'src/constants/pressed';
 
 $selected-tab-color: colors.$white;
-$active-tab-color: colors.$white;
 
 .tabs {
     .tab {
@@ -30,10 +30,13 @@ $active-tab-color: colors.$white;
             border-bottom: 3px solid $selected-tab-color;
         }
 
-        &:active {
-            color: $active-tab-color;
-            border-bottom: 3px solid $active-tab-color;
-            background-color: colors.$button-selected;
+        &:hover,
+        &:focus {
+            background-color: colors.$hover-background;
+        }
+
+        @include pressed.pressed {
+            border-bottom-color: colors.$pressed-background;
         }
 
         &:first-of-type {

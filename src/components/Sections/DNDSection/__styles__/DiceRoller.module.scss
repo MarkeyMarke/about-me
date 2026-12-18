@@ -18,10 +18,31 @@
 
     &:focus,
     &:hover {
-        background-color: colors.$button-active;
+        background-color: colors.$hover-background;
+
+        // The die lightens so it stands out on the navy
+        .dice {
+            color: colors.$panel-background;
+        }
 
         span {
             font-size: 60px;
+        }
+    }
+
+    // Pressed: the die turns white and its number dark blue, outlined in
+    // white so it reads over the die's edges too
+    &:active {
+        transition: none;
+
+        .dice {
+            color: colors.$dice-pressed;
+        }
+
+        span {
+            color: colors.$pressed-foreground;
+            -webkit-text-stroke: 8px colors.$dice-pressed;
+            paint-order: stroke fill;
         }
     }
 
@@ -48,6 +69,7 @@
         animation-timing-function: ease-in-out;
         animation-play-state: paused;
         color: colors.$dice;
+        transition: color 0.5s;
     }
 }
 
