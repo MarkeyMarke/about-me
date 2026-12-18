@@ -1,0 +1,1 @@
+export { AnimatedWallpaper } from './AnimatedWallpaper';

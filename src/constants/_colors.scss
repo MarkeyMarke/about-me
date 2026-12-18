@@ -1,18 +1,37 @@
-$button-default: #8ea7df;
-$button-active: #425fa3;
-$button-selected: #4f6db4;
+// White text on each background meets WCAG AA contrast (4.5:1).
+$button-active: #364d85;
+$button-selected: #415b99;
 
 $website-background: #e8e8e8;
 
-$panel-background: #6e89cb;
-$panel-title-background: #4f6db4;
-$panel-paragraph-background: #4f6db4;
-$panel-tab-panel-background: #8ea7df;
-$panel-tab-panel-section-background: #4f6db4;
+$panel-background: #4b6cbe;
+$panel-title-background: #415b99;
+$panel-paragraph-background: #415b99;
+$panel-tab-panel-background: #2f4a85;
+$panel-tab-panel-section-background: #415b99;
+
+// Icon buttons match the tab container
+$button-default: $panel-tab-panel-background;
 
 $inline-link: #d6fdff;
-$inline-link-selected: #86b9bc;
-$inline-link-active: #689598;
+// A faint underline marks inline links at rest
+$inline-link-underline: rgba($inline-link, 0.5);
+
+$quote-background: #3d599c;
+$dice: #1a2d59;
 
 $black: #000000;
 $white: #ffffff;
+
+// Hovered or focused, a control turns deep navy: far enough from each
+// resting blue to notice, and white text on it still reads easily
+$hover-background: #16244a;
+// Behind a game's title when its card is hovered or focused
+$game-card-overlay: rgba($hover-background, 0.85);
+
+// While pressed, a control turns soft blue with navy on top
+$pressed-background: #8aa4e6;
+$pressed-foreground: $hover-background;
+// The die turns white when pressed, and its number navy
+$dice-pressed: $white;
+$game-card-overlay-pressed: rgba($pressed-background, 0.85);

@@ -1,0 +1,150 @@
+import js from '@eslint/js';
+import globals from 'globals';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
+import prettierRecommended from 'eslint-plugin-prettier/recommended';
+import tseslint from 'typescript-eslint';
+import { configs as airbnb } from 'eslint-config-airbnb-extended/legacy';
+
+const tsFiles = ['**/*.{ts,tsx}'];
+
+export default [
+    { ignores: ['build/**', 'node_modules/**'] },
+
+    // The same rule sets the old .eslintrc.json extended, in the same order:
+    // airbnb, eslint:recommended, plugin:react/recommended and
+    // plugin:prettier/recommended. Airbnb's TypeScript configs swap its rules
+    // for their typescript-eslint versions in .ts and .tsx files.
+    ...airbnb.react.recommended,
+    ...airbnb.react.typescript,
+    js.configs.recommended,
+    react.configs.flat.recommended,
+    // typescript-eslint's strictest rule set, using type information.
+    ...tseslint.configs.strictTypeChecked.map((config) => ({
+        ...config,
+        files: tsFiles,
+    })),
+    // Rules of Hooks plus the React 19 / React Compiler checks.
+    {
+        plugins: { 'react-hooks': reactHooks },
+        rules: reactHooks.configs['recommended-latest'].rules,
+    },
+    prettierRecommended,
+
+    {
+        files: ['**/*.{js,jsx,ts,tsx}'],
+        languageOptions: {
+            ecmaVersion: 'latest',
+            sourceType: 'module',
+            globals: {
+                ...globals.browser,
+            },
+        },
+        settings: {
+            react: { version: 'detect' },
+        },
+        rules: {
+            'react/react-in-jsx-scope': 'off',
+            'react/jsx-filename-extension': [
+                'error',
+                { extensions: ['.jsx', '.tsx'] },
+            ],
+            // React 19 ignores defaultProps on function components, so
+            // optional props get their defaults as function parameters.
+            'react/require-default-props': [
+                'error',
+                { functions: 'defaultArguments' },
+            ],
+            'prefer-arrow-callback': 'error',
+            // Every export is named, including from index barrel files.
+            'import/no-default-export': 'error',
+            'import/prefer-default-export': 'off',
+        },
+    },
+
+    {
+        files: tsFiles,
+        languageOptions: {
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+            },
+        },
+        rules: {
+            // TypeScript checks props, so PropTypes aren't needed.
+            'react/prop-types': 'off',
+            // Optional props are typed as possibly undefined, so they don't
+            // need a default. typescript-eslint flags `= undefined` defaults.
+            'react/require-default-props': 'off',
+            // Numbers read fine in template strings, like `${radius}vh`.
+            '@typescript-eslint/restrict-template-expressions': [
+                'error',
+                { allowNumber: true },
+            ],
+            // Imports leave out .ts and .tsx, like they left out .js and .jsx.
+            'import/extensions': [
+                'error',
+                'ignorePackages',
+                { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' },
+            ],
+        },
+    },
+
+    {
+        files: ['**/*.{js,jsx}'],
+        languageOptions: {
+            // The Airbnb configs set an older ecmaVersion here.
+            parserOptions: { ecmaVersion: 'latest' },
+        },
+    },
+
+    {
+        files: ['**/__test__/**', 'src/setupTests.ts'],
+        languageOptions: {
+            globals: {
+                ...globals.vitest,
+            },
+        },
+        rules: {
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+        },
+    },
+
+    {
+        files: ['vite.config.ts', 'eslint.config.js'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
+            },
+        },
+        rules: {
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+            // Vite and ESLint read their config from a default export.
+            'import/no-default-export': 'off',
+        },
+    },
+
+    {
+        files: ['eslint.config.js'],
+        rules: {
+            // These packages only expose ES module entry points, which the
+            // import plugin's resolver can't follow.
+            'import/no-unresolved': [
+                'error',
+                {
+                    ignore: [
+                        '^eslint-plugin-prettier/recommended$',
+                        '^eslint-config-airbnb-extended/legacy$',
+                        '^typescript-eslint$',
+                    ],
+                },
+            ],
+        },
+    },
+];

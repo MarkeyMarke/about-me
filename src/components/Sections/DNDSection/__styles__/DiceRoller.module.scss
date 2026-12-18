@@ -1,0 +1,83 @@
+@use 'src/constants/colors' as colors;
+@use 'src/constants/focus';
+
+.dice-roller-button {
+    padding: 0;
+    display: flex;
+    padding: 20px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: colors.$button-selected;
+    border: none;
+    outline: none;
+    transition: background-color 0.5s;
+
+    @include focus.ring;
+
+    &:focus,
+    &:hover {
+        background-color: colors.$hover-background;
+
+        // The die lightens so it stands out on the navy
+        .dice {
+            color: colors.$panel-background;
+        }
+
+        span {
+            font-size: 60px;
+        }
+    }
+
+    // Pressed: the die turns white and its number dark blue, outlined in
+    // white so it reads over the die's edges too
+    &:active {
+        transition: none;
+
+        .dice {
+            color: colors.$dice-pressed;
+        }
+
+        span {
+            color: colors.$pressed-foreground;
+            -webkit-text-stroke: 8px colors.$dice-pressed;
+            paint-order: stroke fill;
+        }
+    }
+
+    span {
+        position: absolute;
+        font-size: 50px;
+        transition:
+            opacity 0.2s,
+            font-size 0.2s;
+        opacity: 1;
+        color: colors.$white;
+        z-index: 100;
+
+        &.rolling {
+            opacity: 0;
+        }
+    }
+
+    .dice {
+        font-size: 150px;
+        animation-name: spin;
+        animation-duration: 0.2s;
+        animation-iteration-count: 1;
+        animation-timing-function: ease-in-out;
+        animation-play-state: paused;
+        color: colors.$dice;
+        transition: color 0.5s;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
