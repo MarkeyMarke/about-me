@@ -40,6 +40,13 @@ jobs:
         if: github.event.action != 'closed'
         run: npm run build
 
+      # The custom domain is set by the CNAME file at the root of gh-pages.
+      # A copy inside a preview does nothing, and would be left behind when
+      # the preview is removed.
+      - name: Leave the CNAME file out of the preview
+        if: github.event.action != 'closed'
+        run: rm -f build/CNAME
+
       # Deploys on open, reopen and push, and removes the preview on close.
       - name: Publish or remove the preview
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
