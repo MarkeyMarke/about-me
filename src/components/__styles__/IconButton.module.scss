@@ -20,6 +20,8 @@
     &:hover,
     &:focus {
         background-color: colors.$button-selected;
+        // Keeps the reset's blue link hover color off the icon
+        color: colors.$white;
     }
 
     &:active {

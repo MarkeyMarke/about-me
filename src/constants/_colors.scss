@@ -1,5 +1,4 @@
 // White text on each background meets WCAG AA contrast (4.5:1).
-$button-default: #8ea7df;
 $button-active: #364d85;
 $button-selected: #415b99;
 
@@ -10,6 +9,9 @@ $panel-title-background: #415b99;
 $panel-paragraph-background: #415b99;
 $panel-tab-panel-background: #2f4a85;
 $panel-tab-panel-section-background: #415b99;
+
+// Icon buttons match the tab container
+$button-default: $panel-tab-panel-background;
 
 $inline-link: #d6fdff;
 $inline-link-selected: #a8dde0;
