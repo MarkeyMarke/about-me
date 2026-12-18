@@ -56,7 +56,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
                 </div>
             </div>
             <div className={styles.favoriteGamesContainer}>
-                <h1>Favorite Games</h1>
+                <h3>Favorite Games</h3>
                 <GameGrid games={FAVORITE_GAMES} />
             </div>
         </PageSection>

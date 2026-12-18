@@ -21,12 +21,12 @@ export function NavBar({ scrollSpyIndex }: NavBarProps) {
     }
 
     return (
-        <nav className={styles.desktopNav}>
+        <nav className={styles.desktopNav} aria-label="Sections">
             <header className={styles.navTitle}>
                 <FontAwesomeIcon icon={faLaptopCode} size="2x" />
                 <div className={styles.navTitleNames}>
-                    <h1>Mark</h1>
-                    <h1>Casapao</h1>
+                    <span>Mark</span>
+                    <span>Casapao</span>
                 </div>
             </header>
             {sectionDataValues.map(({ id, label, icon }, index) => (

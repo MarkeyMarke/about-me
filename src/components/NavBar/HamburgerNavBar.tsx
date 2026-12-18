@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLaptopCode } from '@fortawesome/free-solid-svg-icons/faLaptopCode';
 import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
@@ -11,6 +11,7 @@ const sectionDataValues = Object.values(sectionData);
 
 export function HamburgerNavBar() {
     const [showMenu, setShowMenu] = useState(false);
+    const menuId = useId();
 
     const handleMenuOpen = () => {
         setShowMenu(true);
@@ -22,39 +23,46 @@ export function HamburgerNavBar() {
 
     return (
         <>
-            <nav className={styles.hamburgerNav}>
+            <header className={styles.hamburgerNav}>
                 <button
                     type="button"
                     aria-label="Open navigation menu"
+                    aria-haspopup="dialog"
+                    aria-expanded={showMenu}
+                    aria-controls={showMenu ? menuId : undefined}
                     onClick={handleMenuOpen}
                 >
                     <FontAwesomeIcon icon={faBars} />
                 </button>
-                <header className={styles.navTitle}>
+                <div className={styles.navTitle}>
                     <FontAwesomeIcon icon={faLaptopCode} />
                     <div className={styles.navTitleNames}>
-                        <h1>Mark</h1>
-                        <h1>Casapao</h1>
+                        <span>Mark</span>
+                        <span>Casapao</span>
                     </div>
-                </header>
-            </nav>
+                </div>
+            </header>
             <SideDrawer
+                id={menuId}
+                label="Navigation menu"
                 show={showMenu}
                 onHide={handleMenuClose}
                 className={styles.menu}
                 headerClassName={styles.menuHeader}
                 bodyClassName={styles.menuBody}
             >
-                {sectionDataValues.map(({ id, label, icon }) => (
-                    <NavItem
-                        scrollSpyId={id}
-                        label={label}
-                        icon={icon}
-                        key={id}
-                        className={styles.navigationItem}
-                        onClick={handleMenuClose}
-                    />
-                ))}
+                <nav aria-label="Sections">
+                    {sectionDataValues.map(({ id, label, icon }) => (
+                        <NavItem
+                            scrollSpyId={id}
+                            label={label}
+                            icon={icon}
+                            key={id}
+                            className={styles.navigationItem}
+                            onClick={handleMenuClose}
+                        />
+                    ))}
+                </nav>
             </SideDrawer>
         </>
     );

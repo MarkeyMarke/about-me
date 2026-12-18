@@ -55,7 +55,9 @@
             gap: 4px;
             flex-shrink: 0;
 
-            h1 {
+            span {
+                line-height: 1.2;
+                unicode-bidi: isolate;
                 margin: 0;
                 font-weight: normal;
                 font-size: fonts.$hamburger-nav-title-font-size;

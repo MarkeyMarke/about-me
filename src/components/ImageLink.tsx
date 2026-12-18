@@ -22,7 +22,9 @@ export function ImageLink({
         <div className={cn(styles.imageLinkContainer, className)}>
             <div className={styles.imageLinkBorder}>
                 <a href={href} rel="noopener noreferrer" target="_blank">
-                    <div className={styles.imageLinkOverlay}>More info</div>
+                    <div className={styles.imageLinkOverlay} aria-hidden="true">
+                        More info
+                    </div>
                     <img src={image} alt={imageAltText} />
                 </a>
             </div>

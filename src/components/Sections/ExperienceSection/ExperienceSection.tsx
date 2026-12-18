@@ -41,7 +41,7 @@ export function ExperienceSection({ sectionRef }: ExperienceSectionProps) {
             scrollSpyId={sectionData.EXPERIENCE.id}
             sectionRef={sectionRef}
         >
-            <Tabs tabData={tabData} />
+            <Tabs tabData={tabData} label="Experience" />
         </PageSection>
     );
 }

@@ -7,7 +7,8 @@ export function AnimatedWallpaper() {
     const containerRef = useRef<HTMLDivElement>(null);
     useMovingCircles(containerRef);
     return (
-        <div className={styles.wallpaper} ref={containerRef}>
+        // Decoration only, so screen readers skip it.
+        <div className={styles.wallpaper} ref={containerRef} aria-hidden="true">
             {[...Array(20).keys()].map((key) => (
                 <MovingCircle spawnDelay={key} key={key} />
             ))}

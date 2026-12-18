@@ -14,10 +14,10 @@ describe('NavBar', () => {
         vi.mocked(useIsDeviceNarrower).mockReturnValue(false);
         render(<NavBar scrollSpyIndex={1} />);
 
-        const nav = screen.getByRole('navigation');
-        const [firstName, lastName] = within(nav).getAllByRole('heading');
-        expect(firstName).toHaveTextContent('Mark');
-        expect(lastName).toHaveTextContent('Casapao');
+        const nav = screen.getByRole('navigation', { name: 'Sections' });
+        expect(nav).toHaveTextContent(/^MarkCasapao/);
+        // The page's only h1 is in the welcome section.
+        expect(within(nav).queryByRole('heading')).not.toBeInTheDocument();
 
         const navItems = within(nav).getAllByRole('link');
         const [welcome, experience, dnd, games] = navItems as [
@@ -50,6 +50,8 @@ describe('NavBar', () => {
         expect(gamesIcon).toHaveAttribute('data-icon', 'gamepad');
 
         expect(experience).toHaveClass(scrollspyActive);
+        expect(experience).toHaveAttribute('aria-current', 'location');
+        expect(welcome).not.toHaveAttribute('aria-current');
     });
 
     test('render narrow device nav', () => {
@@ -57,14 +59,15 @@ describe('NavBar', () => {
 
         render(<NavBar scrollSpyIndex={1} />);
 
-        const nav = screen.getByRole('navigation');
-        const [firstName, lastName] = within(nav).getAllByRole('heading');
-        expect(firstName).toHaveTextContent('Mark');
-        expect(lastName).toHaveTextContent('Casapao');
+        const banner = screen.getByRole('banner');
+        expect(banner).toHaveTextContent('MarkCasapao');
+        expect(within(banner).queryByRole('heading')).not.toBeInTheDocument();
 
         const hamburgerButton = screen.getByRole('button', {
             name: 'Open navigation menu',
         });
+        expect(hamburgerButton).toHaveAttribute('aria-expanded', 'false');
+        expect(hamburgerButton).toHaveAttribute('aria-haspopup', 'dialog');
         expect(
             within(hamburgerButton).getByRole('img', { hidden: true }),
         ).toHaveAttribute('data-icon', 'bars');
@@ -80,8 +83,13 @@ describe('NavBar', () => {
         });
         await userEvent.click(hamburgerButton);
 
-        const dialog = screen.getByRole('dialog');
-        const navItems = within(dialog).getAllByRole('link');
+        const dialog = screen.getByRole('dialog', { name: 'Navigation menu' });
+        expect(hamburgerButton).toHaveAttribute('aria-expanded', 'true');
+        expect(hamburgerButton).toHaveAttribute('aria-controls', dialog.id);
+        const nav = within(dialog).getByRole('navigation', {
+            name: 'Sections',
+        });
+        const navItems = within(nav).getAllByRole('link');
         const [welcome, experience, dnd, games] = navItems as [
             HTMLElement,
             HTMLElement,
@@ -110,5 +118,9 @@ describe('NavBar', () => {
         expect(games).toHaveAttribute('href', '#game-dev');
         const gamesIcon = within(games).getByRole('img', { hidden: true });
         expect(gamesIcon).toHaveAttribute('data-icon', 'gamepad');
+
+        // Picking a section closes the menu
+        await userEvent.click(dnd);
+        expect(hamburgerButton).toHaveAttribute('aria-expanded', 'false');
     });
 });

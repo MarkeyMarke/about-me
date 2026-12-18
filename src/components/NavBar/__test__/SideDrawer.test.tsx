@@ -24,6 +24,7 @@ function DrawerHarness() {
                 Open
             </button>
             <SideDrawer
+                label="Test drawer"
                 show={show}
                 onHide={() => {
                     setShow(false);
@@ -85,7 +86,9 @@ describe('SideDrawer', () => {
         [
             'the close button',
             () =>
-                fireEvent.click(screen.getByRole('button', { name: 'Close' })),
+                fireEvent.click(
+                    screen.getByRole('button', { name: 'Close test drawer' }),
+                ),
         ],
         [
             'the backdrop',

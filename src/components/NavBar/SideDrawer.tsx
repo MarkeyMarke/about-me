@@ -14,6 +14,9 @@ import styles from './__styles__/SideDrawer.module.scss';
 export const SIDE_DRAWER_TRANSITION_MS = 300;
 
 interface SideDrawerProps {
+    /** Names the dialog for screen readers */
+    label: string;
+    id?: string;
     show: boolean;
     onHide: () => void;
     children?: ReactNode;
@@ -29,6 +32,8 @@ interface SideDrawerProps {
  * inside while open, and gives focus back to the opener when it closes.
  */
 export function SideDrawer({
+    label,
+    id,
     show,
     onHide,
     children = null,
@@ -160,8 +165,10 @@ export function SideDrawer({
             />
             <div
                 ref={drawerRef}
+                id={id}
                 role="dialog"
                 aria-modal="true"
+                aria-label={label}
                 tabIndex={-1}
                 className={cn(
                     styles.sideDrawer,
@@ -175,7 +182,7 @@ export function SideDrawer({
                     <button
                         type="button"
                         className={styles.sideDrawerClose}
-                        aria-label="Close"
+                        aria-label={`Close ${label.toLowerCase()}`}
                         onClick={onHide}
                     />
                 </div>

@@ -14,7 +14,7 @@ export function WorkPanelSection({ job }: WorkPanelSectionProps) {
         <section className={styles.workPanelSection}>
             <ImageLink href={href} image={logo} imageAltText={logoAltText} />
             <div className={styles.workPanelCompanyDetails}>
-                <h1>{company}</h1>
+                <h3>{company}</h3>
                 <p>{description}</p>
                 <div className={styles.workPanelCompanyRoleDetails}>
                     <span>

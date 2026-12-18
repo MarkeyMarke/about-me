@@ -27,7 +27,12 @@ export function NavItem({
     const classNames = cn(className, inView && activeClassName);
 
     return (
-        <a href={`#${scrollSpyId}`} className={classNames} onClick={onClick}>
+        <a
+            href={`#${scrollSpyId}`}
+            className={classNames}
+            onClick={onClick}
+            aria-current={inView ? 'location' : undefined}
+        >
             <FontAwesomeIcon icon={icon} />
             <span>{label}</span>
         </a>

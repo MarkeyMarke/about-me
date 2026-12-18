@@ -2,7 +2,7 @@
 @use 'src/constants/fonts' as fonts;
 @use 'src/constants/deviceDimensions' as dimensions;
 
-h1.paragraph-title {
+:is(h2, h3).paragraph-title {
     margin: 20px 0 0 0;
     border-bottom: 1px solid colors.$white;
     padding-bottom: 4px;

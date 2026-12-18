@@ -1,16 +1,24 @@
-import type { MouseEvent } from 'react';
+import type { KeyboardEventHandler, MouseEvent } from 'react';
 import cn from 'classnames';
 import styles from './__styles__/Tabs.module.scss';
 
 interface TabProps {
     label: string;
     onClick: (event: MouseEvent<HTMLButtonElement>, id: string) => void;
+    onKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
     selected: boolean;
     id: string;
     className?: string;
 }
 
-export function Tab({ label, onClick, selected, id, className }: TabProps) {
+export function Tab({
+    label,
+    onClick,
+    onKeyDown,
+    selected,
+    id,
+    className,
+}: TabProps) {
     const tabClassName = cn(styles.tab, className);
     const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
         onClick(e, id);
@@ -23,8 +31,13 @@ export function Tab({ label, onClick, selected, id, className }: TabProps) {
             role="tab"
             type="button"
             onClick={handleClick}
+            onKeyDown={onKeyDown}
             aria-selected={selected}
-            aria-controls={`${id}-panel`}
+            // Only the selected tab's panel is on the page.
+            aria-controls={selected ? `${id}-panel` : undefined}
+            // Arrow keys move between tabs, so only the selected one is a
+            // Tab stop.
+            tabIndex={selected ? 0 : -1}
         >
             {label}
         </button>

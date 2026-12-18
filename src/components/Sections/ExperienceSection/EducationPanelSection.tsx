@@ -14,7 +14,7 @@ export function EducationPanelSection({ school }: EducationPanelSectionProps) {
         <section className={styles.educationPanelSection}>
             <ImageLink href={href} image={logo} imageAltText={logoAltText} />
             <div className={styles.educationPanelSchoolDetails}>
-                <h1>{name}</h1>
+                <h3>{name}</h3>
                 <div className={styles.educationPanelSchoolDescription}>
                     <span>
                         <i>{summary}</i>

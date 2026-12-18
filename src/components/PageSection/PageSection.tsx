@@ -8,6 +8,8 @@ interface PageSectionProps {
     title: string;
     sectionRef: Ref<HTMLElement>;
     className?: string;
+    /** The first section is the page's h1; the rest are h2 under it */
+    headingLevel?: 1 | 2;
 }
 
 export function PageSection({
@@ -16,14 +18,24 @@ export function PageSection({
     scrollSpyId,
     sectionRef,
     className,
+    headingLevel = 2,
 }: PageSectionProps) {
+    const Heading = headingLevel === 1 ? 'h1' : 'h2';
+    const headingId = `${scrollSpyId}-title`;
+
     return (
-        <section className={cn(styles.pageSection, className)} ref={sectionRef}>
+        <section
+            className={cn(styles.pageSection, className)}
+            ref={sectionRef}
+            aria-labelledby={headingId}
+        >
             <span
                 className={styles.pageSectionScrollSpyMarker}
                 id={scrollSpyId}
             />
-            <h1 className={styles.pageSectionTitle}>{title}</h1>
+            <Heading id={headingId} className={styles.pageSectionTitle}>
+                {title}
+            </Heading>
             <div className={styles.pageSectionContent}>{children}</div>
         </section>
     );

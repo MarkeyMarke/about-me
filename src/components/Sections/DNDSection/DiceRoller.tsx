@@ -9,6 +9,7 @@ export function DiceRoller() {
     const diceRef = useRef<SVGSVGElement>(null);
     const [diceText, setDiceText] = useState('20');
     const [isRolling, setIsRolling] = useState(false);
+    const [announcement, setAnnouncement] = useState('');
 
     useEffect(() => {
         diceRef.current?.addEventListener(
@@ -16,6 +17,7 @@ export function DiceRoller() {
             () => {
                 const newNumber = getRandomNumber(1, 20);
                 setDiceText(String(newNumber));
+                setAnnouncement(`You rolled ${newNumber}`);
                 setIsRolling(false);
             },
             true,
@@ -38,20 +40,27 @@ export function DiceRoller() {
     };
 
     return (
-        <button
-            type="button"
-            aria-label="Roll a d20"
-            className={styles.diceRollerButton}
-            onClick={handleClick}
-        >
-            <span className={cn(isRolling && styles.rolling)}>
-                <strong>{diceText}</strong>
-            </span>
-            <FontAwesomeIcon
-                icon={faDiceD20}
-                className={styles.dice}
-                ref={diceRef}
-            />
-        </button>
+        <>
+            <button
+                type="button"
+                // Starts with the shown number, so voice control users can say it.
+                aria-label={`${diceText}: Roll a d20`}
+                className={styles.diceRollerButton}
+                onClick={handleClick}
+            >
+                <span className={cn(isRolling && styles.rolling)}>
+                    <strong>{diceText}</strong>
+                </span>
+                <FontAwesomeIcon
+                    icon={faDiceD20}
+                    className={styles.dice}
+                    ref={diceRef}
+                />
+            </button>
+            {/* Read out each new roll */}
+            <div className="visually-hidden" aria-live="polite">
+                {announcement}
+            </div>
+        </>
     );
 }

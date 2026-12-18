@@ -20,6 +20,7 @@ export function WelcomeSection({ sectionRef }: WelcomeSectionProps) {
             scrollSpyId={sectionData.WELCOME.id}
             sectionRef={sectionRef}
             className={styles.welcomePageSection}
+            headingLevel={1}
         >
             <div className={styles.quoteContainer}>
                 <div className={styles.profilePicBorder}>
@@ -33,7 +34,7 @@ export function WelcomeSection({ sectionRef }: WelcomeSectionProps) {
                     <figcaption>&mdash; Mark Twain</figcaption>
                 </figure>
             </div>
-            <Paragraph title="About Me">
+            <Paragraph title="About Me" headingLevel={2}>
                 I&#39;m a web developer at work but also a game development
                 enthusiast at home. I am passionate about building applications
                 with responsive UI, accessibility, and a seamless flow in UX. I
@@ -44,17 +45,17 @@ export function WelcomeSection({ sectionRef }: WelcomeSectionProps) {
                 <IconButton
                     href="https://www.linkedin.com/in/mkccasapao/"
                     icon={faLinkedin}
-                    ariaLabel="LinkedIn link"
+                    ariaLabel="LinkedIn"
                 />
                 <IconButton
                     href="https://github.com/MarkeyMarke"
                     icon={faGithub}
-                    ariaLabel="GitHub link"
+                    ariaLabel="GitHub"
                 />
                 <IconButton
                     href="mailto:casapao.markkenneth@gmail.com"
                     icon={faEnvelope}
-                    ariaLabel="Email link"
+                    ariaLabel="Email"
                 />
             </div>
         </PageSection>

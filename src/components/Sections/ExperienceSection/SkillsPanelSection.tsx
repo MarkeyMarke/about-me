@@ -18,7 +18,7 @@ export function SkillsPanelSection({
         <section className={styles.skillsPanelSection}>
             <div className={styles.skillsPanelSectionTitle}>
                 <FontAwesomeIcon icon={titleIcon} />
-                <h1>{titleLabel}</h1>
+                <h3>{titleLabel}</h3>
             </div>
             <div className={styles.skillsPanelSectionListContainer}>
                 <ul className={styles.skillsPanelSectionList}>

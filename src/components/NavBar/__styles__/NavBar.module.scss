@@ -30,7 +30,12 @@
         color: colors.$white;
         font-size: fonts.$nav-title-font-size;
 
-        h1 {
+        // The name is text, not a heading: the page has one h1, in the
+        // welcome section.
+        span {
+            display: block;
+            line-height: 1.2;
+            unicode-bidi: isolate;
             font-family: fonts.$nav-title-font-family;
             font-size: fonts.$nav-title-font-size;
             margin: 0;
