@@ -48,6 +48,8 @@
     .skills-panel-columns {
         display: flex;
         justify-content: space-evenly;
+        // The same space as between the sections in each column
+        gap: 20px;
 
         .skills-panel-column {
             display: flex;
