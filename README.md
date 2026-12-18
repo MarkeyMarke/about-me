@@ -18,10 +18,10 @@ npm start
 | Command              | What it does                                                                                                      |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `npm start`          | Runs the site at http://localhost:3000 with live reload while you edit                                            |
-| `npm run preview`    | Builds the site, then serves that production build at http://localhost:3000 for a last look before deploying     |
+| `npm run preview`    | Builds the site, then serves that production build at http://localhost:3000 for a last look before deploying      |
 | `npm run fresh`      | Deletes `node_modules` and reinstalls exactly the versions in `package-lock.json`                                 |
 | `npm run check`      | Type-checks with TypeScript, then lints with ESLint, which also checks Prettier formatting                        |
-| `npm test`           | Runs the unit tests once                                                                                          |
+| `npm test`           | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                               |
 | `npm run test:watch` | Runs the unit tests and re-runs them as files change                                                              |
 | `npm run deploy`     | Runs `check` and the tests, builds, then publishes to GitHub Pages. It stops before publishing if anything fails. |
 
@@ -29,7 +29,7 @@ npm start
 
 ## Continuous Integration
 
-Every pull request, and every push to `main`, runs the same checks as `npm run deploy` on GitHub Actions: type-check, lint, tests and the production build. The workflow is in `.github/workflows/ci.yml`.
+Every pull request, and every push to `main`, runs the same checks as `npm run deploy` on GitHub Actions: type-check, lint, tests (with the 90% coverage threshold) and the production build. The workflow is in `.github/workflows/ci.yml`.
 
 ## Tech Stack
 

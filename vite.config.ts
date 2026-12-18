@@ -56,5 +56,23 @@ export default defineConfig(({ command }) => ({
         environment: 'jsdom',
         setupFiles: './src/setupTests.ts',
         css: false,
+        coverage: {
+            provider: 'v8',
+            include: ['src/**/*.{ts,tsx}'],
+            exclude: [
+                'src/**/__test__/**',
+                'src/setupTests.ts',
+                // Only mounts the app; App itself is tested.
+                'src/index.tsx',
+                'src/**/*.d.ts',
+            ],
+            // `npm test` fails if coverage drops below this.
+            thresholds: {
+                statements: 90,
+                branches: 90,
+                functions: 90,
+                lines: 90,
+            },
+        },
     },
 }));
