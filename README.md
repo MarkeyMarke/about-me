@@ -13,12 +13,11 @@ npm ci
 npm start
 ```
 
-`npm ci` installs exactly the versions in `package-lock.json`, replacing anything already in `node_modules`. Run it again whenever the lock file changes.
-
 ## Scripts
 
 | Command                | What it does                                                                                                |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes               |
 | `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                      |
 | `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging  |
 | `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier |
