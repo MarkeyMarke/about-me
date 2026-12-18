@@ -35,8 +35,8 @@ export function Tab({
             aria-selected={selected}
             // Only the selected tab's panel is on the page.
             aria-controls={selected ? `${id}-panel` : undefined}
-            // Arrow keys move between tabs, so only the selected one is a
-            // Tab stop.
+            // Arrow keys move focus between tabs, so only the selected one
+            // is a Tab stop.
             tabIndex={selected ? 0 : -1}
         >
             {label}

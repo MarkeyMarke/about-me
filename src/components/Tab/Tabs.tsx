@@ -22,9 +22,10 @@ interface TabsProps {
 }
 
 /**
- * Tabs that follow the WAI-ARIA tabs pattern: only the selected tab is in
- * the Tab order, the arrow keys move between tabs and select them, and Home
- * and End jump to the first and last tab.
+ * Tabs that follow the WAI-ARIA tabs pattern with manual activation: only the
+ * selected tab is in the Tab order, the arrow keys move focus between tabs,
+ * Home and End jump to the first and last tab, and a tab's content shows only
+ * once it is clicked or Enter or Space is pressed on it.
  */
 export function Tabs({ tabData, label, className }: TabsProps) {
     const [selectedTab, setSelectedTab] = useState(tabData[0].id);
@@ -38,7 +39,10 @@ export function Tabs({ tabData, label, className }: TabsProps) {
 
     const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
         const lastIndex = tabData.length - 1;
-        const currentIndex = tabData.findIndex(({ id }) => id === selectedTab);
+        // Start from the focused tab, which may not be the selected one
+        const currentIndex = tabData.findIndex(
+            ({ id }) => `${id}-tab` === event.currentTarget.id,
+        );
         const nextIndex = {
             ArrowRight: currentIndex === lastIndex ? 0 : currentIndex + 1,
             ArrowLeft: currentIndex === 0 ? lastIndex : currentIndex - 1,
@@ -52,7 +56,6 @@ export function Tabs({ tabData, label, className }: TabsProps) {
         }
 
         event.preventDefault();
-        setSelectedTab(nextTab.id);
         tabListRef.current
             ?.querySelector<HTMLElement>(`#${nextTab.id}-tab`)
             ?.focus();

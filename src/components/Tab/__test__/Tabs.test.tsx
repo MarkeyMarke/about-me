@@ -57,15 +57,42 @@ describe('Tabs', () => {
         ['ArrowLeft', 'One', 'Three'],
         ['Home', 'Three', 'One'],
         ['End', 'One', 'Three'],
-    ])('%s from %s selects and focuses %s', async (key, from, to) => {
+    ])('%s from %s focuses %s without selecting it', async (key, from, to) => {
         renderTabs();
-        await userEvent.click(screen.getByRole('tab', { name: from }));
+        const start = screen.getByRole('tab', { name: from });
+        await userEvent.click(start);
 
         await userEvent.keyboard(`{${key}}`);
 
         const target = screen.getByRole('tab', { name: to });
-        expect(target).toHaveAttribute('aria-selected', 'true');
         expect(target).toHaveFocus();
+        expect(target).toHaveAttribute('aria-selected', 'false');
+        expect(start).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('arrow keys keep moving from the focused tab', async () => {
+        const { one, three } = renderTabs();
+        await userEvent.click(one);
+
+        await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+
+        expect(three).toHaveFocus();
+        expect(one).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test.each([
+        ['Enter', '{Enter}'],
+        ['Space', ' '],
+    ])('%s selects the focused tab', async (_name, keys) => {
+        const { one, two } = renderTabs();
+        await userEvent.click(one);
+        await userEvent.keyboard('{ArrowRight}');
+
+        await userEvent.keyboard(keys);
+
+        expect(two).toHaveAttribute('aria-selected', 'true');
+        expect(two).toHaveFocus();
+        expect(screen.getByRole('tabpanel')).toHaveTextContent('Second panel');
     });
 
     test('ignore other keys', async () => {
