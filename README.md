@@ -20,12 +20,13 @@ npm start
 | `npm start`          | Runs the site at http://localhost:3000 with live reload while you edit                                            |
 | `npm run preview`    | Builds the site, then serves that production build at http://localhost:3000 for a last look before deploying      |
 | `npm run fresh`      | Deletes `node_modules` and reinstalls exactly the versions in `package-lock.json`                                 |
-| `npm run check`      | Type-checks with TypeScript, then lints with ESLint, which also checks Prettier formatting                        |
+| `npm run check`      | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier       |
+| `npm run format`     | Formats the SCSS files with Prettier                                                                              |
 | `npm test`           | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                               |
 | `npm run test:watch` | Runs the unit tests and re-runs them as files change                                                              |
 | `npm run deploy`     | Runs `check` and the tests, builds, then publishes to GitHub Pages. It stops before publishing if anything fails. |
 
-`npm run build`, `npm run typecheck` and `npm run lint` are also available on their own.
+`npm run build`, `npm run typecheck`, `npm run lint` and `npm run format:check` are also available on their own.
 
 ## Continuous Integration
 
@@ -39,7 +40,7 @@ Every pull request, and every push to `main`, runs the same checks as `npm run d
 - [Sass](https://sass-lang.com/) with [CSS modules](https://github.com/css-modules/css-modules): each component has a `*.module.scss` file in its `__styles__` folder, and its class names are scoped to that component. Shared colors, fonts and sizes live in the partials in `src/constants`, and page-wide styles are in `src/styles/global.scss`
 - [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for unit tests, which focus on what the user sees and on accessibility rather than implementation details
 - [ESLint 9](https://eslint.org/) with the Airbnb style rules ([eslint-config-airbnb-extended](https://github.com/NishargShah/eslint-config-airbnb-extended)), [typescript-eslint](https://typescript-eslint.io/)'s strict type-checked rules, and the React Hooks rules for React 19
-- [Prettier](https://prettier.io/) for formatting. It runs as an ESLint rule, so `npm run check` fails on badly formatted `.ts`, `.tsx` and `.js` files, and `eslint --fix` formats them. SCSS, JSON and Markdown files are not checked
+- [Prettier](https://prettier.io/) for formatting, with its settings in `.prettierrc.json`. For `.ts`, `.tsx` and `.js` files it runs as an ESLint rule, so `eslint --fix` formats them. SCSS files are checked by `npm run format:check` and formatted by `npm run format`. Both are part of `npm run check`, so badly formatted files fail it. JSON and Markdown files are not checked
 - [Font Awesome](https://fontawesome.com/) for icons
 - [gh-pages](https://www.npmjs.com/package/gh-pages) to publish the build to GitHub Pages
 

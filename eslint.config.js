@@ -59,17 +59,6 @@ export default [
             // Every export is named, including from index barrel files.
             'import/no-default-export': 'error',
             'import/prefer-default-export': 'off',
-            'prettier/prettier': [
-                'error',
-                {
-                    tabWidth: 4,
-                    trailingComma: 'all',
-                    singleQuote: true,
-                    bracketSpacing: true,
-                    printWidth: 80,
-                    endOfLine: 'auto',
-                },
-            ],
         },
     },
 

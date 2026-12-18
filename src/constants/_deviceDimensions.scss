@@ -11,7 +11,9 @@ $hamburger-nav-height: 56px;
     The minimum width needed to support normal spacing and font sizes
     Calculates: Main page padding + page section width
 */
-$narrow-viewport-min-width: calc(($main-page-horizontal-padding * 2) + $page-section-min-width);
+$narrow-viewport-min-width: calc(
+    ($main-page-horizontal-padding * 2) + $page-section-min-width
+);
 
 /*
     The minimum width needed for screens to support side nav

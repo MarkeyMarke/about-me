@@ -3,7 +3,8 @@
 
 .main-page {
     margin-left: dimensions.$nav-width;
-    padding: dimensions.$main-page-vertical-padding dimensions.$main-page-horizontal-padding;
+    padding: dimensions.$main-page-vertical-padding
+        dimensions.$main-page-horizontal-padding;
     overflow-y: auto;
     background-color: colors.$website-background;
     display: flex;
@@ -16,6 +17,7 @@
     }
 
     @media (max-width: dimensions.$narrow-viewport-min-width) {
-        padding: dimensions.$mini-main-page-vertical-padding dimensions.$mini-main-page-horizontal-padding;
+        padding: dimensions.$mini-main-page-vertical-padding
+            dimensions.$mini-main-page-horizontal-padding;
     }
 }
