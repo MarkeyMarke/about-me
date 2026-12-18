@@ -1,4 +1,5 @@
 @use 'src/constants/colors' as colors;
+@use 'src/constants/focus';
 
 .icon-button {
     background-color: colors.$button-default;
@@ -13,6 +14,8 @@
     color: colors.$white;
     border-radius: 50%;
     transition: background-color 0.5s;
+
+    @include focus.ring;
 
     &:hover,
     &:focus {

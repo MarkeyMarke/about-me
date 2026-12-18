@@ -18,6 +18,13 @@
         box-sizing: content-box;
         background-color: colors.$white;
 
+        // The link fills this circle, which clips anything drawn on the link
+        // itself, so the ring goes on the circle.
+        &:has(a:focus-visible) {
+            outline: 2px solid colors.$white;
+            outline-offset: 3px;
+        }
+
         &:focus-within {
             .image-link-overlay {
                 opacity: 0.6;

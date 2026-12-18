@@ -2,6 +2,7 @@
 @use 'src/constants/fonts' as fonts;
 @use 'src/constants/zIndex' as zIndex;
 @use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/focus';
 
 .hamburger-nav {
     background-color: colors.$panel-background;
@@ -18,6 +19,8 @@
         background-color: colors.$panel-background;
         border: none;
         cursor: pointer;
+
+        @include focus.ring(-4px, 6px);
 
         &:hover,
         &:focus {
@@ -95,6 +98,8 @@
             gap: 8px;
             transition: background-color 0.5s;
             border-bottom: 1px solid colors.$button-active;
+
+            @include focus.ring(-4px, 6px);
 
             &:hover,
             &:focus {

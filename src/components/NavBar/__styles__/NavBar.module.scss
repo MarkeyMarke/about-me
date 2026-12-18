@@ -2,6 +2,7 @@
 @use 'src/constants/fonts' as fonts;
 @use 'src/constants/zIndex' as zIndex;
 @use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/focus';
 
 .desktop-nav {
     padding: 20px 0;
@@ -56,6 +57,8 @@
         font-size: fonts.$nav-item-font-size;
         gap: 8px;
         transition: background-color 0.5s;
+
+        @include focus.ring(-4px, 6px);
 
         &:hover,
         &:focus,
