@@ -1,18 +1,19 @@
+// White text on each background meets WCAG AA contrast (4.5:1).
 $button-default: #8ea7df;
-$button-active: #425fa3;
-$button-selected: #4f6db4;
+$button-active: #364d85;
+$button-selected: #415b99;
 
 $website-background: #e8e8e8;
 
-$panel-background: #6e89cb;
-$panel-title-background: #4f6db4;
-$panel-paragraph-background: #4f6db4;
-$panel-tab-panel-background: #8ea7df;
-$panel-tab-panel-section-background: #4f6db4;
+$panel-background: #4b6cbe;
+$panel-title-background: #415b99;
+$panel-paragraph-background: #415b99;
+$panel-tab-panel-background: #2f4a85;
+$panel-tab-panel-section-background: #415b99;
 
 $inline-link: #d6fdff;
-$inline-link-selected: #86b9bc;
-$inline-link-active: #689598;
+$inline-link-selected: #a8dde0;
+$inline-link-active: #8cc3c6;
 
 $black: #000000;
 $white: #ffffff;

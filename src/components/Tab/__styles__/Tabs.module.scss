@@ -3,8 +3,8 @@
 @use 'src/constants/deviceDimensions' as dimensions;
 @use 'src/constants/focus';
 
-$selected-tab-color: #30488a;
-$active-tab-color: colors.$button-active;
+$selected-tab-color: colors.$white;
+$active-tab-color: colors.$white;
 
 .tabs {
     .tab {
@@ -14,7 +14,8 @@ $active-tab-color: colors.$button-active;
         color: colors.$white;
         font-size: fonts.$tab-font-size;
         padding: 10px 20px;
-        border-bottom: 3px solid colors.$white;
+        // Only the selected or hovered tab shows its underline
+        border-bottom: 3px solid colors.$panel-tab-panel-background;
         transition:
             color 0.5s,
             border-bottom 0.5s,
@@ -32,7 +33,7 @@ $active-tab-color: colors.$button-active;
         &:active {
             color: $active-tab-color;
             border-bottom: 3px solid $active-tab-color;
-            background-color: #86a0d7;
+            background-color: colors.$button-selected;
         }
 
         &:first-of-type {
