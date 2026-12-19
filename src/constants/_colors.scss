@@ -38,3 +38,8 @@ $pressed-foreground: $hover-background;
 // The die turns white when pressed, and its number navy
 $dice-pressed: $white;
 $game-card-overlay-pressed: rgba($pressed-background, 0.85);
+
+// The side drawer's defaults, from the Bootstrap 5.3 offcanvas it replaces.
+// The site's menu overrides most of them in HamburgerNavBar.module.scss.
+$drawer-text: #212529;
+$drawer-close-focus-shadow: rgba(13, 110, 253, 0.25);

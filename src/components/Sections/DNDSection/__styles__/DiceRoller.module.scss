@@ -1,6 +1,9 @@
 @use 'src/constants/colors' as colors;
 @use 'src/constants/focus';
 
+// Keeps the rolled number above the die
+$number-z-index: 100;
+
 .dice-roller-button {
     padding: 0;
     display: flex;
@@ -54,7 +57,7 @@
             font-size 0.2s;
         opacity: 1;
         color: colors.$white;
-        z-index: 100;
+        z-index: $number-z-index;
 
         &.rolling {
             opacity: 0;
