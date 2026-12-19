@@ -54,5 +54,9 @@ jobs:
           source-dir: build
           preview-branch: gh-pages
           pages-base-url: www.markcasapao.dev
-          wait-for-pages-deployment: true
+          # Wait for Pages before posting a new preview's link, but not when
+          # removing one: merging a PR also pushes main's deploy to gh-pages
+          # seconds later, Pages cancels the removal's build in favour of the
+          # newer one, and the wait would report that as a failure.
+          wait-for-pages-deployment: ${{ github.event.action != 'closed' }}
           qr-code: false
