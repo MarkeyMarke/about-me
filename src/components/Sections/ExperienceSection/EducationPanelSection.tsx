@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { ImageLink } from '../../ImageLink';
-import type { Education } from '../../../constants/education';
+import type { Education } from '../../../types';
 import styles from './__styles__/EducationPanel.module.scss';
 
 interface EducationPanelSectionProps {

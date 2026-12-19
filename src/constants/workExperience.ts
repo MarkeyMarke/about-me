@@ -1,18 +1,6 @@
 import veevaSystemsLogo from '../images/veevaSystemsLogo.jpg';
 import peerConnectionsLogo from '../images/peerConnectionsLogo.png';
-
-export interface WorkExperience {
-    id: string;
-    company: string;
-    href: string;
-    /** The logo's URL */
-    logo: string;
-    logoAltText: string;
-    description: string;
-    role: string;
-    dates: string;
-    highlights: string[];
-}
+import type { WorkExperience } from '../types';
 
 /* Jobs, most recent first. */
 export const WORK_EXPERIENCE: readonly WorkExperience[] = [

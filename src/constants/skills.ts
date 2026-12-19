@@ -1,18 +1,9 @@
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faJava } from '@fortawesome/free-brands-svg-icons/faJava';
 import { faJs } from '@fortawesome/free-brands-svg-icons/faJs';
 import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
 import { faLanguage } from '@fortawesome/free-solid-svg-icons/faLanguage';
 import { faCSharp } from '../images/customFontAwesomeIcons';
-
-export interface Skill {
-    id: string;
-    title: string;
-    icon: IconDefinition;
-    /** Which column it goes in on wide screens */
-    column: 1 | 2;
-    items: string[];
-}
+import type { Skill } from '../types';
 
 /*
     Skills, in the order they show on narrow screens (one column).

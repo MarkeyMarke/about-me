@@ -1,23 +1,6 @@
 import mhsLogo from '../images/mhsLogo.jpg';
 import sjsuLogo from '../images/sjsuLogo.png';
-
-export interface EducationHonor {
-    id: string;
-    term: string;
-    description: string;
-}
-
-export interface Education {
-    id: string;
-    name: string;
-    href: string;
-    /** The logo's URL */
-    logo: string;
-    logoAltText: string;
-    /** Class year and GPA, shown in italics above the honors */
-    summary: string;
-    honors: EducationHonor[];
-}
+import type { Education } from '../types';
 
 /* Schools, most recent first. */
 export const EDUCATION: readonly Education[] = [
