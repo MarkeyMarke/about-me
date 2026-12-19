@@ -18,24 +18,24 @@
             gap: 8px;
             align-items: flex-start;
             justify-content: flex-start;
-            font-size: fonts.$page-section-title-font-size;
-            border-bottom: 1px solid colors.$white;
+            font-size: fonts.$heading-size;
+            border-bottom: 1px solid colors.$heading-underline;
 
             @media (max-width: dimensions.$narrow-viewport-min-width) {
-                font-size: fonts.$mini-page-section-title-font-size;
+                font-size: fonts.$heading-size-narrow;
             }
 
             h3 {
-                font-size: fonts.$page-section-title-font-size;
+                font-size: fonts.$heading-size;
 
                 @media (max-width: dimensions.$narrow-viewport-min-width) {
-                    font-size: fonts.$mini-page-section-title-font-size;
+                    font-size: fonts.$heading-size-narrow;
                 }
             }
         }
 
         .skills-panel-section-list-container {
-            background-color: colors.$panel-tab-panel-section-background;
+            background-color: colors.$surface-raised;
             border-radius: 8px;
             padding: 20px;
 

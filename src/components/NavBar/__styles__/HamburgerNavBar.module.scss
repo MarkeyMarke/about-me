@@ -1,3 +1,4 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 @use 'src/constants/fonts' as fonts;
 @use 'src/constants/zIndex' as zIndex;
@@ -5,19 +6,24 @@
 @use 'src/constants/focus';
 @use 'src/constants/pressed';
 
+$title-size: primitives.$font-size-30;
+// The menu's close X
+$close-size: 1.25rem;
+$divider: primitives.$blue-700;
+
 .hamburger-nav {
-    background-color: colors.$panel-background;
+    background-color: colors.$surface;
     z-index: zIndex.$nav-bar;
     position: sticky;
     top: 0;
-    box-shadow: 0 2px 5px colors.$black;
+    box-shadow: 0 2px 5px colors.$shadow;
 
     button {
         position: absolute;
         top: 0;
         height: dimensions.$hamburger-nav-height;
         width: dimensions.$hamburger-nav-height;
-        background-color: colors.$panel-background;
+        background-color: colors.$surface;
         border: none;
         cursor: pointer;
 
@@ -29,8 +35,8 @@
         }
 
         svg {
-            color: colors.$white;
-            font-size: fonts.$hamburger-nav-title-font-size;
+            color: colors.$on-surface;
+            font-size: $title-size;
         }
 
         @include pressed.pressed {
@@ -46,9 +52,9 @@
         justify-content: center;
         align-items: center;
         gap: 8px;
-        font-size: fonts.$hamburger-nav-title-font-size;
-        font-family: fonts.$nav-title-font-family;
-        color: colors.$white;
+        font-size: $title-size;
+        font-family: fonts.$nav-family;
+        color: colors.$on-surface;
 
         @media (max-width: dimensions.$narrow-viewport-min-width) {
             svg {
@@ -66,7 +72,7 @@
                 unicode-bidi: isolate;
                 margin: 0;
                 font-weight: normal;
-                font-size: fonts.$hamburger-nav-title-font-size;
+                font-size: $title-size;
             }
         }
     }
@@ -75,16 +81,16 @@
 // The menu's colors. SideDrawer gets these classes and keeps its own layout.
 .menu {
     .menu-header {
-        background-color: colors.$panel-background;
-        border-bottom: 1px solid colors.$button-active;
+        background-color: colors.$surface;
+        border-bottom: 1px solid $divider;
 
         // The close X: white, with a round background that shows only on
         // hover, keyboard focus and press
         button {
-            color: colors.$white;
+            color: colors.$on-surface;
             opacity: 1;
             border-radius: 50%;
-            font-size: 1.25rem;
+            font-size: $close-size;
             padding: 0.625rem;
             margin: -0.625rem -0.625rem -0.625rem 0;
             transition: background-color 0.3s;
@@ -105,7 +111,7 @@
     }
 
     .menu-body {
-        background-color: colors.$panel-background;
+        background-color: colors.$surface;
         padding: 0;
 
         .navigation-item {
@@ -115,13 +121,13 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            color: colors.$white;
+            color: colors.$on-surface;
             text-decoration: none;
             outline: none;
-            font-size: fonts.$nav-item-font-size;
+            font-size: fonts.$nav-item-size;
             gap: 8px;
             transition: background-color 0.5s;
-            border-bottom: 1px solid colors.$button-active;
+            border-bottom: 1px solid $divider;
 
             @include focus.ring(-4px, 6px);
 

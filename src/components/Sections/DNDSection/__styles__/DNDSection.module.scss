@@ -1,4 +1,3 @@
-@use 'src/constants/colors' as colors;
 @use 'src/constants/deviceDimensions' as dimensions;
 @use 'src/constants/fonts' as fonts;
 
@@ -19,7 +18,7 @@
             gap: 8px;
 
             & > span {
-                font-size: fonts.$paragraph-font-size;
+                font-size: fonts.$body-size;
             }
         }
 

@@ -1,17 +1,16 @@
-@use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/primitives';
 
-$page-section-title-font-family:
-    'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-$page-section-title-font-size: 40px;
-$mini-page-section-title-font-size: 28px;
-$paragraph-font-size: 20px;
-$mini-paragraph-font-size: 16px;
+// Shared type roles. A font or size only one component uses is a local
+// variable in its module. "Narrow" sizes apply below the narrow breakpoint.
 
-$nav-title-font-family:
-    Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-$nav-title-font-size: 40px;
-$nav-item-font-size: 20px;
+// The page's base font
+$body-family: primitives.$font-arial;
 
-$hamburger-nav-title-font-size: 30px;
+$heading-size: primitives.$font-size-40;
+$heading-size-narrow: primitives.$font-size-28;
+$body-size: primitives.$font-size-20;
+$body-size-narrow: primitives.$font-size-16;
 
-$tab-font-size: 20px;
+// The desktop nav and the hamburger menu share their look
+$nav-family: primitives.$font-impact;
+$nav-item-size: primitives.$font-size-20;

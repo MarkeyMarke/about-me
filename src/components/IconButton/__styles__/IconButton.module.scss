@@ -2,17 +2,19 @@
 @use 'src/constants/focus';
 @use 'src/constants/pressed';
 
+$icon-size: 40px;
+
 .icon-button {
-    background-color: colors.$button-default;
+    background-color: colors.$surface-inset;
     height: 60px;
     width: 60px;
-    font-size: 40px;
+    font-size: $icon-size;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
     outline: none;
-    color: colors.$white;
+    color: colors.$on-surface;
     border-radius: 50%;
     transition: background-color 0.5s;
 
@@ -22,7 +24,7 @@
     &:focus {
         background-color: colors.$hover-background;
         // Keeps the reset's blue link hover color off the icon
-        color: colors.$white;
+        color: colors.$on-surface;
     }
 
     @include pressed.pressed;

@@ -1,4 +1,11 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
+
+$title-size: primitives.$font-size-16;
+$background: primitives.$blue-600;
+// Behind a game's title when its card is hovered or focused
+$overlay: rgba(colors.$hover-background, 0.85);
+$overlay-pressed: rgba(colors.$pressed-background, 0.85);
 
 .game-card {
     position: relative;
@@ -7,11 +14,11 @@
     border-radius: 6px;
     overflow: hidden;
     outline: none;
-    background-color: colors.$panel-title-background;
+    background-color: $background;
     // Room for the lift and glow when keyboard focus scrolls a card into
     // view, so its top or bottom is not cut off
     scroll-margin: 16px;
-    box-shadow: 0 3px 8px rgba(colors.$black, 0.35);
+    box-shadow: 0 3px 8px rgba(colors.$shadow, 0.35);
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
@@ -30,14 +37,14 @@
         display: flex;
         align-items: flex-end;
         padding: 12px;
-        background-color: colors.$game-card-overlay;
+        background-color: $overlay;
         opacity: 0;
         transition: opacity 0.2s ease;
     }
 
     .game-card-title {
-        color: colors.$white;
-        font-size: 16px;
+        color: colors.$on-surface;
+        font-size: $title-size;
         font-weight: bold;
         line-height: 1.25;
     }
@@ -45,7 +52,7 @@
     &:hover,
     &:focus-visible {
         transform: translateY(-6px);
-        box-shadow: 0 12px 24px rgba(colors.$black, 0.5);
+        box-shadow: 0 12px 24px rgba(colors.$shadow, 0.5);
 
         .game-card-image {
             transform: scale(1.06);
@@ -58,8 +65,8 @@
 
     &:focus-visible {
         box-shadow:
-            0 0 0 3px colors.$inline-link,
-            0 12px 24px rgba(colors.$black, 0.5);
+            0 0 0 3px colors.$link,
+            0 12px 24px rgba(colors.$shadow, 0.5);
     }
 
     // Pressed: the card sinks back a little, with the soft blue pressed look
@@ -68,7 +75,7 @@
 
         .game-card-overlay {
             transition: none;
-            background-color: colors.$game-card-overlay-pressed;
+            background-color: $overlay-pressed;
         }
 
         .game-card-title {

@@ -1,15 +1,19 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 @use 'src/constants/fonts' as fonts;
 @use 'src/constants/zIndex' as zIndex;
 @use 'src/constants/deviceDimensions' as dimensions;
+
+$title-family: primitives.$font-franklin;
+$title-background: primitives.$blue-600;
 
 .page-section + .page-section {
     margin-top: 40px;
 }
 
 .page-section {
-    background-color: colors.$panel-background;
-    box-shadow: 1px 5px 10px colors.$black;
+    background-color: colors.$surface;
+    box-shadow: 1px 5px 10px colors.$shadow;
     max-width: 1400px;
     width: 100%;
     z-index: zIndex.$page-section;
@@ -24,20 +28,20 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: fonts.$page-section-title-font-size;
+        font-size: fonts.$heading-size;
         padding: 20px;
         font-weight: bold;
-        font-family: fonts.$page-section-title-font-family;
-        background-color: colors.$panel-title-background;
-        color: colors.$white;
+        font-family: $title-family;
+        background-color: $title-background;
+        color: colors.$on-surface;
 
         @media (max-width: dimensions.$narrow-viewport-min-width) {
-            font-size: fonts.$mini-page-section-title-font-size;
+            font-size: fonts.$heading-size-narrow;
         }
     }
 
     .page-section-content {
-        color: colors.$white;
+        color: colors.$on-surface;
         padding: 40px;
 
         @media (max-width: dimensions.$narrow-viewport-min-width) {

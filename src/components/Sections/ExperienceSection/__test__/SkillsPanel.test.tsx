@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react';
-import { useIsDeviceNarrower } from '../../../../services/useIsDeviceNarrower';
+import { useIsDeviceNarrower } from '../../../../services/viewport';
 import { SKILLS } from '../../../../constants/skills';
 import { SkillsPanel } from '../SkillsPanel';
 
-vi.mock('../../../../services/useIsDeviceNarrower');
+vi.mock('../../../../services/viewport');
 
 const titlesIn = (container: HTMLElement) =>
     within(container)

@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { DiceRoller } from '../DiceRoller';
 import styles from '../__styles__/DiceRoller.module.scss';
@@ -45,5 +46,24 @@ describe('DiceRoller', () => {
             'aria-live',
             'polite',
         );
+    });
+
+    test('roll once per spin, even after the effect re-runs', () => {
+        // StrictMode mounts, unmounts and remounts effects, so a listener
+        // without cleanup would be added twice and roll twice.
+        const random = vi.spyOn(Math, 'random').mockReturnValue(0.3);
+        render(
+            <StrictMode>
+                <DiceRoller />
+            </StrictMode>,
+        );
+        const dice = screen.getByRole('button').querySelector('svg');
+        if (!dice) {
+            throw new Error('dice icon missing');
+        }
+
+        fireEvent.animationEnd(dice);
+
+        expect(random).toHaveBeenCalledTimes(1);
     });
 });

@@ -2,7 +2,7 @@ import cn from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 import { faDiceD20 } from '@fortawesome/free-solid-svg-icons/faDiceD20';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getRandomNumber } from '../../../services/getRandomNumber';
+import { getRandomNumber } from '../../../services/random';
 import styles from './__styles__/DiceRoller.module.scss';
 
 export function DiceRoller() {
@@ -12,16 +12,17 @@ export function DiceRoller() {
     const [announcement, setAnnouncement] = useState('');
 
     useEffect(() => {
-        diceRef.current?.addEventListener(
-            'animationend',
-            () => {
-                const newNumber = getRandomNumber(1, 20);
-                setDiceText(String(newNumber));
-                setAnnouncement(`You rolled ${newNumber}`);
-                setIsRolling(false);
-            },
-            true,
-        );
+        const dice = diceRef.current;
+        const handleAnimationEnd = () => {
+            const newNumber = getRandomNumber(1, 20);
+            setDiceText(String(newNumber));
+            setAnnouncement(`You rolled ${newNumber}`);
+            setIsRolling(false);
+        };
+        dice?.addEventListener('animationend', handleAnimationEnd, true);
+        return () => {
+            dice?.removeEventListener('animationend', handleAnimationEnd, true);
+        };
     }, []);
 
     const handleClick = () => {

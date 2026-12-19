@@ -1,5 +1,17 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 @use 'src/constants/focus';
+
+$dice-size: 150px;
+$number-size: 50px;
+$number-size-hover: 60px;
+$button-background: primitives.$blue-600;
+$dice: primitives.$navy-800;
+$dice-hover: primitives.$blue-500;
+$dice-pressed: primitives.$white;
+
+// Keeps the rolled number above the die
+$number-z-index: 100;
 
 .dice-roller-button {
     padding: 0;
@@ -9,7 +21,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    background-color: colors.$button-selected;
+    background-color: $button-background;
     border: none;
     outline: none;
     transition: background-color 0.5s;
@@ -22,11 +34,11 @@
 
         // The die lightens so it stands out on the navy
         .dice {
-            color: colors.$panel-background;
+            color: $dice-hover;
         }
 
         span {
-            font-size: 60px;
+            font-size: $number-size-hover;
         }
     }
 
@@ -36,25 +48,25 @@
         transition: none;
 
         .dice {
-            color: colors.$dice-pressed;
+            color: $dice-pressed;
         }
 
         span {
             color: colors.$pressed-foreground;
-            -webkit-text-stroke: 8px colors.$dice-pressed;
+            -webkit-text-stroke: 8px $dice-pressed;
             paint-order: stroke fill;
         }
     }
 
     span {
         position: absolute;
-        font-size: 50px;
+        font-size: $number-size;
         transition:
             opacity 0.2s,
             font-size 0.2s;
         opacity: 1;
-        color: colors.$white;
-        z-index: 100;
+        color: colors.$on-surface;
+        z-index: $number-z-index;
 
         &.rolling {
             opacity: 0;
@@ -62,13 +74,13 @@
     }
 
     .dice {
-        font-size: 150px;
+        font-size: $dice-size;
         animation-name: spin;
         animation-duration: 0.2s;
         animation-iteration-count: 1;
         animation-timing-function: ease-in-out;
         animation-play-state: paused;
-        color: colors.$dice;
+        color: $dice;
         transition: color 0.5s;
     }
 }

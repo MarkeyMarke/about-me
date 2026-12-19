@@ -1,6 +1,6 @@
 import { ImageLink } from '../../ImageLink';
-import { getStringHashCode } from '../../../services/getStringHashCode';
-import type { WorkExperience } from '../../../constants/workExperience';
+import { getStringHashCode } from '../../../services/hash';
+import type { WorkExperience } from '../../../types';
 import styles from './__styles__/WorkPanel.module.scss';
 
 interface WorkPanelSectionProps {

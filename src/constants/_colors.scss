@@ -1,40 +1,35 @@
-// White text on each background meets WCAG AA contrast (4.5:1).
-$button-active: #364d85;
-$button-selected: #415b99;
+@use 'src/constants/primitives';
 
-$website-background: #e8e8e8;
+// Shared color roles: colors several components use that should change
+// together. A color only one component uses is a local variable in its module.
+// Text on each surface meets WCAG AA contrast (4.5:1).
 
-$panel-background: #4b6cbe;
-$panel-title-background: #415b99;
-$panel-paragraph-background: #415b99;
-$panel-tab-panel-background: #2f4a85;
-$panel-tab-panel-section-background: #415b99;
+// The base blue that page sections and the nav sit on
+$surface: primitives.$blue-500;
+// Lighter boxes on a surface: paragraphs, the game grid, experience entries
+$surface-raised: primitives.$blue-600;
+// Darker areas set into a surface: tabs and their panels, icon buttons
+$surface-inset: primitives.$blue-750;
 
-// Icon buttons match the tab container
-$button-default: $panel-tab-panel-background;
+// Text, icons and focus rings on any surface
+$on-surface: primitives.$white;
+// The line under a section's headings
+$heading-underline: primitives.$white;
+// The round frame around profile and logo images
+$image-frame: primitives.$white;
+// Drop shadows under the nav, sections and cards
+$shadow: primitives.$black;
 
-$inline-link: #d6fdff;
-// A faint underline marks inline links at rest
-$inline-link-underline: rgba($inline-link, 0.5);
-
-$quote-background: #3d599c;
-$dice: #1a2d59;
-
-$black: #000000;
-$white: #ffffff;
+// Every link, in text or as a card
+$link: primitives.$cyan-50;
 
 // Hovered or focused, a control turns deep navy: far enough from each
 // resting blue to notice, and white text on it still reads easily
-$hover-background: #16244a;
-// The nav, the menu button and the menu's close X sit on the lighter panel
-// blue, so their hover is a lighter navy
-$nav-hover-background: #2b4685;
-// Behind a game's title when its card is hovered or focused
-$game-card-overlay: rgba($hover-background, 0.85);
+$hover-background: primitives.$navy-900;
+// The nav, the menu button and the menu's close X sit on the surface blue,
+// so their hover is a lighter navy
+$nav-hover-background: primitives.$blue-800;
 
 // While pressed, a control turns soft blue with navy on top
-$pressed-background: #8aa4e6;
+$pressed-background: primitives.$blue-300;
 $pressed-foreground: $hover-background;
-// The die turns white when pressed, and its number navy
-$dice-pressed: $white;
-$game-card-overlay-pressed: rgba($pressed-background, 0.85);

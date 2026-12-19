@@ -1,13 +1,13 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useIsDeviceNarrower } from '../../../services/useIsDeviceNarrower';
+import { useIsDeviceNarrower } from '../../../services/viewport';
 import { NavBar } from '../NavBar';
 import styles from '../__styles__/NavBar.module.scss';
 
 // CSS module classes are typed as possibly missing, but this one exists.
 const { scrollspyActive } = styles as Record<'scrollspyActive', string>;
 
-vi.mock('../../../services/useIsDeviceNarrower');
+vi.mock('../../../services/viewport');
 
 describe('NavBar', () => {
     test('render wide device nav', () => {
