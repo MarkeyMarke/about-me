@@ -12,16 +12,17 @@ export function DiceRoller() {
     const [announcement, setAnnouncement] = useState('');
 
     useEffect(() => {
-        diceRef.current?.addEventListener(
-            'animationend',
-            () => {
-                const newNumber = getRandomNumber(1, 20);
-                setDiceText(String(newNumber));
-                setAnnouncement(`You rolled ${newNumber}`);
-                setIsRolling(false);
-            },
-            true,
-        );
+        const dice = diceRef.current;
+        const handleAnimationEnd = () => {
+            const newNumber = getRandomNumber(1, 20);
+            setDiceText(String(newNumber));
+            setAnnouncement(`You rolled ${newNumber}`);
+            setIsRolling(false);
+        };
+        dice?.addEventListener('animationend', handleAnimationEnd, true);
+        return () => {
+            dice?.removeEventListener('animationend', handleAnimationEnd, true);
+        };
     }, []);
 
     const handleClick = () => {
