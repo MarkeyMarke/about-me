@@ -1,10 +1,14 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 @use 'src/constants/focus';
 
-$button-background: colors.$blue-600;
-$dice: colors.$navy-800;
-$dice-hover: colors.$blue-500;
-$dice-pressed: colors.$white;
+$dice-size: 150px;
+$number-size: 50px;
+$number-size-hover: 60px;
+$button-background: primitives.$blue-600;
+$dice: primitives.$navy-800;
+$dice-hover: primitives.$blue-500;
+$dice-pressed: primitives.$white;
 
 // Keeps the rolled number above the die
 $number-z-index: 100;
@@ -34,7 +38,7 @@ $number-z-index: 100;
         }
 
         span {
-            font-size: 60px;
+            font-size: $number-size-hover;
         }
     }
 
@@ -56,12 +60,12 @@ $number-z-index: 100;
 
     span {
         position: absolute;
-        font-size: 50px;
+        font-size: $number-size;
         transition:
             opacity 0.2s,
             font-size 0.2s;
         opacity: 1;
-        color: colors.$white;
+        color: colors.$on-surface;
         z-index: $number-z-index;
 
         &.rolling {
@@ -70,7 +74,7 @@ $number-z-index: 100;
     }
 
     .dice {
-        font-size: 150px;
+        font-size: $dice-size;
         animation-name: spin;
         animation-duration: 0.2s;
         animation-iteration-count: 1;

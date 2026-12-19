@@ -1,7 +1,11 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 @use 'src/constants/deviceDimensions' as dimensions;
 
-$quote-background: colors.$blue-650;
+$quote-family: primitives.$font-georgia;
+$quote-size: 26px;
+$quote-size-narrow: primitives.$font-size-20;
+$quote-background: primitives.$blue-650;
 
 .welcome-page-section {
     display: flex;
@@ -24,7 +28,7 @@ $quote-background: colors.$blue-650;
             position: relative;
             overflow: hidden;
             border-radius: 50%;
-            border: 10px solid colors.$white;
+            border: 10px solid colors.$image-frame;
 
             img {
                 display: inline;
@@ -35,16 +39,16 @@ $quote-background: colors.$blue-650;
         }
 
         .quote {
-            font-size: 26px;
+            font-size: $quote-size;
             line-height: 1.4;
-            font-family: Georgia, serif;
+            font-family: $quote-family;
             margin: 0;
             background-color: $quote-background;
             padding: 1em;
             border-radius: 20px;
 
             @media (max-width: dimensions.$narrow-viewport-min-width) {
-                font-size: 20px;
+                font-size: $quote-size-narrow;
             }
 
             figcaption {

@@ -2,7 +2,7 @@
 
 // A thin ring that shows only for keyboard focus, not on mouse clicks.
 // A negative offset draws it inside the element, for full-width items.
-@mixin ring($offset: 3px, $radius: null, $color: colors.$white) {
+@mixin ring($offset: 3px, $radius: null, $color: colors.$on-surface) {
     &:focus-visible {
         outline: 2px solid $color;
         outline-offset: $offset;

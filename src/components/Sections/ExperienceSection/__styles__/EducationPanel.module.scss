@@ -24,13 +24,13 @@
             flex-grow: 1;
 
             h3 {
-                font-size: fonts.$page-section-title-font-size;
-                border-bottom: 1px solid colors.$white;
+                font-size: fonts.$heading-size;
+                border-bottom: 1px solid colors.$heading-underline;
                 padding-bottom: 8px;
                 margin: 0;
 
                 @media (max-width: dimensions.$narrow-viewport-min-width) {
-                    font-size: fonts.$mini-page-section-title-font-size;
+                    font-size: fonts.$heading-size-narrow;
                 }
             }
 

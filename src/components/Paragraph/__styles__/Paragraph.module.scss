@@ -4,12 +4,12 @@
 
 :is(h2, h3).paragraph-title {
     margin: 20px 0 0 0;
-    border-bottom: 1px solid colors.$white;
+    border-bottom: 1px solid colors.$heading-underline;
     padding-bottom: 4px;
-    font-size: fonts.$page-section-title-font-size;
+    font-size: fonts.$heading-size;
 
     @media (max-width: dimensions.$narrow-viewport-min-width) {
-        font-size: fonts.$mini-page-section-title-font-size;
+        font-size: fonts.$heading-size-narrow;
     }
 }
 
@@ -21,10 +21,10 @@
 
     p {
         margin: 0;
-        font-size: fonts.$paragraph-font-size;
+        font-size: fonts.$body-size;
 
         @media (max-width: dimensions.$narrow-viewport-min-width) {
-            font-size: fonts.$mini-paragraph-font-size;
+            font-size: fonts.$body-size-narrow;
         }
     }
 }

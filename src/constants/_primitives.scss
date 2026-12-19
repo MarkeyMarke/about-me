@@ -1,0 +1,33 @@
+// Primitives: the raw values the design is built from. The only place raw
+// colors and font stacks are written. Shared roles (colors, fonts) and local
+// variables in component styles point at these.
+
+// Palette
+$white: #ffffff;
+$black: #000000;
+$gray-100: #e8e8e8;
+$gray-900: #212529;
+$cyan-50: #d6fdff;
+$azure-500: #0d6efd;
+$blue-300: #8aa4e6;
+$blue-500: #4b6cbe;
+$blue-600: #415b99;
+$blue-650: #3d599c;
+$blue-700: #364d85;
+$blue-750: #2f4a85;
+$blue-800: #2b4685;
+$navy-800: #1a2d59;
+$navy-900: #16244a;
+
+// Font stacks
+$font-arial: Arial, Helvetica, sans-serif;
+$font-franklin: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+$font-impact: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+$font-georgia: Georgia, serif;
+
+// Type scale
+$font-size-16: 16px;
+$font-size-20: 20px;
+$font-size-28: 28px;
+$font-size-30: 30px;
+$font-size-40: 40px;

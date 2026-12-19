@@ -1,6 +1,8 @@
+@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 
-$background: colors.$blue-600;
+$title-size: primitives.$font-size-16;
+$background: primitives.$blue-600;
 // Behind a game's title when its card is hovered or focused
 $overlay: rgba(colors.$hover-background, 0.85);
 $overlay-pressed: rgba(colors.$pressed-background, 0.85);
@@ -16,7 +18,7 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
     // Room for the lift and glow when keyboard focus scrolls a card into
     // view, so its top or bottom is not cut off
     scroll-margin: 16px;
-    box-shadow: 0 3px 8px rgba(colors.$black, 0.35);
+    box-shadow: 0 3px 8px rgba(colors.$shadow, 0.35);
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
@@ -41,8 +43,8 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
     }
 
     .game-card-title {
-        color: colors.$white;
-        font-size: 16px;
+        color: colors.$on-surface;
+        font-size: $title-size;
         font-weight: bold;
         line-height: 1.25;
     }
@@ -50,7 +52,7 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
     &:hover,
     &:focus-visible {
         transform: translateY(-6px);
-        box-shadow: 0 12px 24px rgba(colors.$black, 0.5);
+        box-shadow: 0 12px 24px rgba(colors.$shadow, 0.5);
 
         .game-card-image {
             transform: scale(1.06);
@@ -64,7 +66,7 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
     &:focus-visible {
         box-shadow:
             0 0 0 3px colors.$link,
-            0 12px 24px rgba(colors.$black, 0.5);
+            0 12px 24px rgba(colors.$shadow, 0.5);
     }
 
     // Pressed: the card sinks back a little, with the soft blue pressed look

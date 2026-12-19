@@ -1,7 +1,7 @@
-@use 'src/constants/colors' as colors;
+@use 'src/constants/primitives';
 @use 'src/constants/deviceDimensions' as dimensions;
 
-$page-background: colors.$gray-100;
+$page-background: primitives.$gray-100;
 
 .main-page {
     margin-left: dimensions.$nav-width;
