@@ -1,6 +1,6 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getStringHashCode } from '../../../services/getStringHashCode';
+import { getStringHashCode } from '../../../services/hash';
 import styles from './__styles__/SkillsPanel.module.scss';
 
 interface SkillsPanelSectionProps {

@@ -1,4 +1,4 @@
-import { getRandomNumber } from '../../../services/getRandomNumber';
+import { getRandomNumber } from '../../../services/random';
 import { CIRCLE_HEX_COLORS } from './circleHexColors';
 
 /** Picks one of the circle colors at random. */

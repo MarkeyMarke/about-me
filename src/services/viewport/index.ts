@@ -1,0 +1,1 @@
+export { useIsDeviceNarrower } from './useIsDeviceNarrower';

@@ -2,7 +2,7 @@ import cn from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 import { faDiceD20 } from '@fortawesome/free-solid-svg-icons/faDiceD20';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getRandomNumber } from '../../../services/getRandomNumber';
+import { getRandomNumber } from '../../../services/random';
 import styles from './__styles__/DiceRoller.module.scss';
 
 export function DiceRoller() {

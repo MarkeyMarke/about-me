@@ -1,5 +1,5 @@
 import { ImageLink } from '../../ImageLink';
-import { getStringHashCode } from '../../../services/getStringHashCode';
+import { getStringHashCode } from '../../../services/hash';
 import type { WorkExperience } from '../../../constants/workExperience';
 import styles from './__styles__/WorkPanel.module.scss';
 
