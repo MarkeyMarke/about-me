@@ -1,45 +1,42 @@
-// White text on each background meets WCAG AA contrast (4.5:1).
-$button-active: #364d85;
-$button-selected: #415b99;
-
-$website-background: #e8e8e8;
-
-$panel-background: #4b6cbe;
-$panel-title-background: #415b99;
-$panel-paragraph-background: #415b99;
-$panel-tab-panel-background: #2f4a85;
-$panel-tab-panel-section-background: #415b99;
-
-// Icon buttons match the tab container
-$button-default: $panel-tab-panel-background;
-
-$inline-link: #d6fdff;
-// A faint underline marks inline links at rest
-$inline-link-underline: rgba($inline-link, 0.5);
-
-$quote-background: #3d599c;
-$dice: #1a2d59;
-
-$black: #000000;
+// Primitives: the palette. The only place raw color values are written.
+// Shared colors below and local colors in component styles are built from these.
 $white: #ffffff;
+$black: #000000;
+$gray-100: #e8e8e8;
+$gray-900: #212529;
+$cyan-50: #d6fdff;
+$azure-500: #0d6efd;
+$blue-300: #8aa4e6;
+$blue-500: #4b6cbe;
+$blue-600: #415b99;
+$blue-650: #3d599c;
+$blue-700: #364d85;
+$blue-750: #2f4a85;
+$blue-800: #2b4685;
+$navy-800: #1a2d59;
+$navy-900: #16244a;
+
+// Shared: roles that several components use and that should change together.
+// A color only one component uses is a local variable in its module instead.
+// White text on each surface meets WCAG AA contrast (4.5:1).
+
+// The base blue that page sections and the nav sit on
+$surface: $blue-500;
+// Lighter boxes on a surface: paragraphs, the game grid, experience entries
+$surface-raised: $blue-600;
+// Darker areas set into a surface: tabs and their panels, icon buttons
+$surface-inset: $blue-750;
+
+// Every link, in text or as a card
+$link: $cyan-50;
 
 // Hovered or focused, a control turns deep navy: far enough from each
 // resting blue to notice, and white text on it still reads easily
-$hover-background: #16244a;
-// The nav, the menu button and the menu's close X sit on the lighter panel
-// blue, so their hover is a lighter navy
-$nav-hover-background: #2b4685;
-// Behind a game's title when its card is hovered or focused
-$game-card-overlay: rgba($hover-background, 0.85);
+$hover-background: $navy-900;
+// The nav, the menu button and the menu's close X sit on the surface blue,
+// so their hover is a lighter navy
+$nav-hover-background: $blue-800;
 
 // While pressed, a control turns soft blue with navy on top
-$pressed-background: #8aa4e6;
+$pressed-background: $blue-300;
 $pressed-foreground: $hover-background;
-// The die turns white when pressed, and its number navy
-$dice-pressed: $white;
-$game-card-overlay-pressed: rgba($pressed-background, 0.85);
-
-// The side drawer's defaults, from the Bootstrap 5.3 offcanvas it replaces.
-// The site's menu overrides most of them in HamburgerNavBar.module.scss.
-$drawer-text: #212529;
-$drawer-close-focus-shadow: rgba(13, 110, 253, 0.25);

@@ -5,8 +5,10 @@
 @use 'src/constants/focus';
 @use 'src/constants/pressed';
 
+$divider: colors.$blue-700;
+
 .hamburger-nav {
-    background-color: colors.$panel-background;
+    background-color: colors.$surface;
     z-index: zIndex.$nav-bar;
     position: sticky;
     top: 0;
@@ -17,7 +19,7 @@
         top: 0;
         height: dimensions.$hamburger-nav-height;
         width: dimensions.$hamburger-nav-height;
-        background-color: colors.$panel-background;
+        background-color: colors.$surface;
         border: none;
         cursor: pointer;
 
@@ -75,8 +77,8 @@
 // The menu's colors. SideDrawer gets these classes and keeps its own layout.
 .menu {
     .menu-header {
-        background-color: colors.$panel-background;
-        border-bottom: 1px solid colors.$button-active;
+        background-color: colors.$surface;
+        border-bottom: 1px solid $divider;
 
         // The close X: white, with a round background that shows only on
         // hover, keyboard focus and press
@@ -105,7 +107,7 @@
     }
 
     .menu-body {
-        background-color: colors.$panel-background;
+        background-color: colors.$surface;
         padding: 0;
 
         .navigation-item {
@@ -121,7 +123,7 @@
             font-size: fonts.$nav-item-font-size;
             gap: 8px;
             transition: background-color 0.5s;
-            border-bottom: 1px solid colors.$button-active;
+            border-bottom: 1px solid $divider;
 
             @include focus.ring(-4px, 6px);
 

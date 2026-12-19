@@ -1,6 +1,11 @@
 @use 'src/constants/colors' as colors;
 @use 'src/constants/focus';
 
+$button-background: colors.$blue-600;
+$dice: colors.$navy-800;
+$dice-hover: colors.$blue-500;
+$dice-pressed: colors.$white;
+
 // Keeps the rolled number above the die
 $number-z-index: 100;
 
@@ -12,7 +17,7 @@ $number-z-index: 100;
     align-items: center;
     justify-content: center;
     position: relative;
-    background-color: colors.$button-selected;
+    background-color: $button-background;
     border: none;
     outline: none;
     transition: background-color 0.5s;
@@ -25,7 +30,7 @@ $number-z-index: 100;
 
         // The die lightens so it stands out on the navy
         .dice {
-            color: colors.$panel-background;
+            color: $dice-hover;
         }
 
         span {
@@ -39,12 +44,12 @@ $number-z-index: 100;
         transition: none;
 
         .dice {
-            color: colors.$dice-pressed;
+            color: $dice-pressed;
         }
 
         span {
             color: colors.$pressed-foreground;
-            -webkit-text-stroke: 8px colors.$dice-pressed;
+            -webkit-text-stroke: 8px $dice-pressed;
             paint-order: stroke fill;
         }
     }
@@ -71,7 +76,7 @@ $number-z-index: 100;
         animation-iteration-count: 1;
         animation-timing-function: ease-in-out;
         animation-play-state: paused;
-        color: colors.$dice;
+        color: $dice;
         transition: color 0.5s;
     }
 }

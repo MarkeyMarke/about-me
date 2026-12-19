@@ -2,10 +2,13 @@
 @use 'src/constants/focus';
 @use 'src/constants/pressed';
 
+// A faint underline marks inline links at rest
+$underline: rgba(colors.$link, 0.5);
+
 a.inline-link {
-    color: colors.$inline-link;
+    color: colors.$link;
     text-decoration: underline;
-    text-decoration-color: colors.$inline-link-underline;
+    text-decoration-color: $underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition:
@@ -17,15 +20,15 @@ a.inline-link {
     // The highlight reaches a little past the text
     border-radius: 2px;
 
-    @include focus.ring(5px, 5px, colors.$inline-link);
+    @include focus.ring(5px, 5px, colors.$link);
 
     &:hover,
     &:focus {
         // Keeps the reset's blue link hover color off the text
-        color: colors.$inline-link;
+        color: colors.$link;
         background-color: colors.$hover-background;
         box-shadow: 0 0 0 3px colors.$hover-background;
-        text-decoration-color: colors.$inline-link;
+        text-decoration-color: colors.$link;
         text-decoration-thickness: 2px;
     }
 

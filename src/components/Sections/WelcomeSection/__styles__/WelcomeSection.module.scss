@@ -1,6 +1,8 @@
 @use 'src/constants/colors' as colors;
 @use 'src/constants/deviceDimensions' as dimensions;
 
+$quote-background: colors.$blue-650;
+
 .welcome-page-section {
     display: flex;
     flex-direction: column;
@@ -37,7 +39,7 @@
             line-height: 1.4;
             font-family: Georgia, serif;
             margin: 0;
-            background-color: colors.$quote-background;
+            background-color: $quote-background;
             padding: 1em;
             border-radius: 20px;
 

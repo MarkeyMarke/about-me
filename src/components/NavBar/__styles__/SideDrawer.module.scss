@@ -5,6 +5,9 @@
 // Colors for the site's menu are set in HamburgerNavBar.module.scss.
 $drawer-width: 400px;
 $drawer-padding: 1rem;
+// The drawer's default colors, which the site's menu mostly overrides
+$drawer-text: colors.$gray-900;
+$drawer-close-focus-shadow: rgba(colors.$azure-500, 0.25);
 
 .side-drawer-backdrop {
     position: fixed;
@@ -32,7 +35,7 @@ $drawer-padding: 1rem;
     flex-direction: column;
     width: $drawer-width;
     max-width: 100%;
-    color: colors.$drawer-text;
+    color: $drawer-text;
     background-color: colors.$white;
     background-clip: padding-box;
     border-right: 1px solid rgba(colors.$black, 0.175);
@@ -83,7 +86,7 @@ $drawer-padding: 1rem;
 
     &:focus {
         outline: 0;
-        box-shadow: 0 0 0 0.25rem colors.$drawer-close-focus-shadow;
+        box-shadow: 0 0 0 0.25rem $drawer-close-focus-shadow;
         opacity: 1;
     }
 }

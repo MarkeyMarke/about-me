@@ -3,12 +3,14 @@
 @use 'src/constants/zIndex' as zIndex;
 @use 'src/constants/deviceDimensions' as dimensions;
 
+$title-background: colors.$blue-600;
+
 .page-section + .page-section {
     margin-top: 40px;
 }
 
 .page-section {
-    background-color: colors.$panel-background;
+    background-color: colors.$surface;
     box-shadow: 1px 5px 10px colors.$black;
     max-width: 1400px;
     width: 100%;
@@ -28,7 +30,7 @@
         padding: 20px;
         font-weight: bold;
         font-family: fonts.$page-section-title-font-family;
-        background-color: colors.$panel-title-background;
+        background-color: $title-background;
         color: colors.$white;
 
         @media (max-width: dimensions.$narrow-viewport-min-width) {
