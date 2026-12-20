@@ -12,11 +12,18 @@ import vitest from '@vitest/eslint-plugin';
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import regexp from 'eslint-plugin-regexp';
 import unicorn from 'eslint-plugin-unicorn';
+import node from 'eslint-plugin-n';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
 const testFiles = ['**/__test__/**'];
+const nodeFiles = [
+    'scripts/**/*.ts',
+    'eslint/**/*.ts',
+    'vite.config.ts',
+    'eslint.config.js',
+];
 const projectRoot = import.meta.dirname;
 
 export default [
@@ -106,6 +113,18 @@ export default [
         eslintReact.configs['strict-type-checked'],
         eslintReact.configs['disable-conflict-eslint-plugin-react'],
     ].map((config) => ({ ...config, files: appFiles })),
+    // Code that runs in Node (scripts, local lint rules, config files) only
+    // uses Node APIs that exist in the version package.json's engines allows,
+    // and none that are deprecated.
+    { ...node.configs['flat/recommended-module'], files: nodeFiles },
+    {
+        files: nodeFiles,
+        rules: {
+            // TypeScript already reports imports that don't resolve, and this
+            // rule can't follow the extensionless imports in eslint/.
+            'n/no-missing-import': 'off',
+        },
+    },
     {
         // One rule per check: each rule here is off because another rule that
         // is on already catches everything it does.
@@ -134,6 +153,9 @@ export default [
             // Covered by @eslint-react/dom-no-dangerously-set-innerhtml
             '@eslint-react/dom-no-dangerously-set-innerhtml-with-children':
                 'off',
+            // Covered by import/no-extraneous-dependencies, which also checks
+            // that dev dependencies stay out of the site's code
+            'n/no-extraneous-import': 'off',
             // Covered by linterOptions.reportUnusedDisableDirectives
             '@eslint-community/eslint-comments/no-unused-enable': 'off',
             // Deprecated in favour of core no-loss-of-precision
