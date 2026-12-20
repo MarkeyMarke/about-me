@@ -15,7 +15,6 @@ export function GenreSelect({ tabs, selectedId, onSelect }: GenreSelectProps) {
         <div className={styles.genreSelect}>
             {/* Tied to the select by htmlFor. Nesting the select inside the
                 label would add the chosen genre to the select's name. */}
-            {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
             <label className={styles.label} htmlFor={selectId}>
                 Genre
             </label>

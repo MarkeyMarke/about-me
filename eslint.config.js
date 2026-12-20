@@ -56,6 +56,13 @@ export default [
                 { functions: 'defaultArguments' },
             ],
             'prefer-arrow-callback': 'error',
+            // A label may either wrap its control or point to it with htmlFor.
+            // Airbnb asks for both, but wrapping a select adds the chosen
+            // option to the select's name. 'either' is the plugin's default.
+            'jsx-a11y/label-has-associated-control': [
+                'error',
+                { assert: 'either' },
+            ],
             // Every export is named, including from index barrel files.
             'import/no-default-export': 'error',
             'import/prefer-default-export': 'off',
