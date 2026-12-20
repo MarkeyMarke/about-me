@@ -41,6 +41,15 @@ The Anime section shows favorite anime by genre, my AniList statistics and my An
 - **What the update does:** it reads my list from AniList and checks the picks (10 per tab, no duplicates, no adult titles, each one scored on my list). Then it orders the covers by my score and the tabs by their average score, and writes `src/constants/data/favoriteAnime.ts`. It also downloads my avatar into `src/images/anilistAvatar.<type>` and prints anime I rated highly that aren't picked yet. If anything fails, it explains why and changes nothing. Don't edit `favoriteAnime.ts` by hand: the next update overwrites it.
 - **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved by the last update.
 
+## Quote of the day
+
+The welcome section shows a quote from an anime or game character. Everyone sees the same quote on a given day, it changes at the visitor's midnight, and the "New quote" button steps through the rest without repeats.
+
+- **Adding a quote:** add an entry to `src/constants/data/favoriteQuotes.ts` with `text`, `character`, `work` and, if the work has one, an `href` to its AniList or Steam page (built with `getAniListAnimeUrl` or `getSteamStoreUrl`).
+- **Rules:** keep it SFW, at most two quotes per work, and leave out lines that could read, out of context, like my own mean or selfish view. The tests check the length caps, duplicates and the two-per-work limit.
+- **Length caps:** the text can be at most 160 characters and the credit ("Character, Work") at most 60. The quote box has a fixed height sized for exactly these caps, so it never jumps when the quote changes. Shorten a quote that's too long rather than raising a cap: raising one means re-measuring the box heights in a browser (see the comment above the caps).
+- **Order:** each pass through the list has its own fixed shuffle, so every quote shows once before any repeats. Adding or removing a quote reshuffles the order.
+
 ## Continuous Integration and deployment
 
 Every pull request, and every push to `main`, runs the checks on GitHub Actions: `npm run check`, the tests (with the 90% coverage threshold) and the production build. The same job then lints the workflow files themselves with actionlint and zizmor. The workflow is in `.github/workflows/ci.yml`.
