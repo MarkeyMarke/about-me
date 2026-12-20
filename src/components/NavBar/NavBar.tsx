@@ -24,7 +24,7 @@ export function NavBar({ scrollSpyIndex }: NavBarProps) {
         <nav className={styles.desktopNav} aria-label="Sections">
             <header className={styles.navTitle}>
                 <FontAwesomeIcon icon={faLaptopCode} size="2x" />
-                <div className={styles.navTitleNames}>
+                <div>
                     <span>Mark</span>
                     <span>Casapao</span>
                 </div>
