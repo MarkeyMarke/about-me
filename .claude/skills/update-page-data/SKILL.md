@@ -9,6 +9,14 @@ The page's content lives in `src/constants/data/` and `src/images/`. Nothing reg
 
 Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
+## Profile picture
+
+**File:** `src/images/githubAvatar.png` (the saved fallback; the page loads the live picture itself)
+
+**Source:** Mark's GitHub avatar, `https://avatars.githubusercontent.com/u/32396474?v=4&s=400` (the same address as `GITHUB_AVATAR_URL` in `src/components/Sections/WelcomeSection/utils/getProfilePictureSrc.ts`). The address never changes when the picture does, so there's nothing to record besides the file.
+
+**Steps:** download that address over `src/images/githubAvatar.png` and look at it. GitHub serves PNG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the `.png`, and update the import in `getProfilePictureSrc.ts`.
+
 ## Anime
 
 **Files:** `src/constants/data/favoriteAnime.ts`, `src/images/anilistAvatar.<type>`

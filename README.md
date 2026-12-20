@@ -32,6 +32,10 @@ npm start
 | `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                               |
 | `npm run build`        | Type-checks, then builds the production site into `build/`                                                         |
 
+## Profile picture
+
+The picture at the top of the page is my GitHub avatar, loaded straight from GitHub's fixed avatar address (no API call), so changing it on GitHub changes it here without a rebuild. The circle shimmers until the picture has loaded. If GitHub fails or takes more than 3 seconds, the page shows the copy saved in `src/images/githubAvatar.png`. To refresh that copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
+
 ## Anime section data
 
 The Anime section shows favorite anime by genre, my AniList statistics and my AniList avatar.
