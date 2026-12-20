@@ -7,7 +7,8 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
 
-# One run at a time per PR, so the preview and its comment stay in step.
+# One run at a time per PR, so a removal never races a publish and the preview
+# and its comment stay in step.
 concurrency: preview-${{ github.ref }}
 
 permissions:
@@ -16,10 +17,12 @@ permissions:
   deployments: read
 
 jobs:
-  preview:
-    name: Deploy PR preview
+  publish:
+    name: Publish
     # Pull requests from forks can't write to this repository.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the code
@@ -30,37 +33,57 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node from .nvmrc
-        if: github.event.action != 'closed'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
 
       - name: Install exact dependencies
-        if: github.event.action != 'closed'
         run: npm ci
 
       - name: Build
-        if: github.event.action != 'closed'
         run: npm run build
 
       # The custom domain is set by the CNAME file at the root of gh-pages.
       # A copy inside a preview does nothing, and would be left behind when
       # the preview is removed.
       - name: Leave the CNAME file out of the preview
-        if: github.event.action != 'closed'
         run: rm -f build/CNAME
 
-      # Deploys on open, reopen and push, and removes the preview on close.
-      - name: Publish or remove the preview
+      - name: Publish the preview
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
         with:
+          # Set, not left to the action's auto mode, which skips reopened PRs
+          action: deploy
           source-dir: build
           preview-branch: gh-pages
           pages-base-url: www.markcasapao.dev
-          # Wait for Pages before posting a new preview's link, but not when
-          # removing one: merging a PR also pushes main's deploy to gh-pages
-          # seconds later, Pages cancels the removal's build in favour of the
-          # newer one, and the wait would report that as a failure.
-          wait-for-pages-deployment: ${{ github.event.action != 'closed' }}
+          # Wait for Pages before posting the link, so it works when clicked
+          wait-for-pages-deployment: true
+          qr-code: false
+
+  remove:
+    name: Remove
+    # Pull requests from forks can't write to this repository.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # pr-preview-action pushes with its own token, so the checkout
+        # doesn't leave one in .git for later steps to find.
+        with:
+          persist-credentials: false
+
+      # Doesn't wait for Pages: merging a PR also pushes main's deploy to
+      # gh-pages seconds later, Pages cancels the removal's build in favour of
+      # the newer one, and the wait would report that as a failure.
+      - name: Remove the preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          action: remove
+          preview-branch: gh-pages
+          pages-base-url: www.markcasapao.dev
           qr-code: false
