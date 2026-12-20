@@ -2,11 +2,6 @@
 @use 'src/constants/scss/colors' as colors;
 @use 'src/constants/scss/fonts' as fonts;
 @use 'src/constants/scss/pressed';
-@use 'src/constants/scss/fadeIn';
-@use 'src/constants/scss/shimmer';
-
-@include fadeIn.keyframes;
-@include shimmer.keyframes;
 
 $overlay: primitives.$black;
 
@@ -68,29 +63,11 @@ $overlay: primitives.$black;
             align-items: center;
             justify-content: center;
 
-            // Stand-ins that fill the circle while there's no image to show
-            .loading,
-            .missing {
-                align-self: stretch;
-                width: 100%;
-            }
-
-            .loading {
-                @include shimmer.shimmer;
-            }
-
-            .missing {
-                background-color: colors.$placeholder;
-            }
-
             img {
                 display: inline;
                 margin: 0 auto;
                 height: 80%;
                 width: auto;
-                &.fade-in {
-                    @include fadeIn.fade-in;
-                }
 
                 &.photo {
                     width: 100%;
