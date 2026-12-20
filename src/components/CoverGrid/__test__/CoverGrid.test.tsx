@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { GameGrid, type Game } from '../GameGrid';
+import { CoverGrid, type Cover } from '../CoverGrid';
 
-const makeGames = (count: number): Game[] =>
+const makeGames = (count: number): Cover[] =>
     Array.from({ length: count }, (_, i) => ({
         id: `game-${i}`,
         title: `Game ${i}`,
@@ -24,7 +24,7 @@ const layOutInRows = (columns: number) => {
     });
 };
 
-describe('GameGrid', () => {
+describe('CoverGrid', () => {
     test('render one list item per game, in order', () => {
         const games = [
             {
@@ -43,7 +43,7 @@ describe('GameGrid', () => {
                     'persona-5-royal.jpg 1x, persona-5-royal_2x.jpg 2x',
             },
         ];
-        render(<GameGrid games={games} label="Favorite games" />);
+        render(<CoverGrid covers={games} label="Favorite games" />);
 
         const list = screen.getByRole('list', { name: 'Favorite games' });
         const items = within(list).getAllByRole('listitem');
@@ -65,7 +65,7 @@ describe('GameGrid', () => {
     });
 
     test('render empty list', () => {
-        render(<GameGrid games={[]} label="Favorite games" />);
+        render(<CoverGrid covers={[]} label="Favorite games" />);
 
         const list = screen.getByRole('list');
         expect(within(list).queryAllByRole('listitem')).toHaveLength(0);
@@ -75,7 +75,7 @@ describe('GameGrid', () => {
         render(
             <>
                 <button type="button">Before</button>
-                <GameGrid games={makeGames(6)} label="Favorite games" />
+                <CoverGrid covers={makeGames(6)} label="Favorite games" />
                 <button type="button">After</button>
             </>,
         );
@@ -101,7 +101,7 @@ describe('GameGrid', () => {
         ['Home', 4, 0],
         ['End', 1, 5],
     ])('%s from card %i moves to card %i', async (key, from, to) => {
-        render(<GameGrid games={makeGames(6)} label="Favorite games" />);
+        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         layOutInRows(3);
         card(from).focus();
 
@@ -118,7 +118,7 @@ describe('GameGrid', () => {
         ['ArrowRight', 5],
         ['ArrowDown', 4],
     ])('%s at the edge of the grid stays on card %i', async (key, at) => {
-        render(<GameGrid games={makeGames(6)} label="Favorite games" />);
+        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         layOutInRows(3);
         card(at).focus();
 
@@ -128,7 +128,7 @@ describe('GameGrid', () => {
     });
 
     test('ignore other keys', async () => {
-        render(<GameGrid games={makeGames(6)} label="Favorite games" />);
+        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         card(2).focus();
 
         await userEvent.keyboard('a');
@@ -139,7 +139,7 @@ describe('GameGrid', () => {
     test('come back to the last focused card', async () => {
         render(
             <>
-                <GameGrid games={makeGames(6)} label="Favorite games" />
+                <CoverGrid covers={makeGames(6)} label="Favorite games" />
                 <button type="button">After</button>
             </>,
         );

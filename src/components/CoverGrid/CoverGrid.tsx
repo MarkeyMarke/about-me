@@ -1,13 +1,13 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { GameCard, type GameCardProps } from './GameCard';
-import styles from './__styles__/GameGrid.module.scss';
+import { CoverCard, type CoverCardProps } from './CoverCard';
+import styles from './__styles__/CoverGrid.module.scss';
 
-export interface Game extends GameCardProps {
+export interface Cover extends CoverCardProps {
     id: string;
 }
 
-interface GameGridProps {
-    games: readonly Game[];
+interface CoverGridProps {
+    covers: readonly Cover[];
     /** Names the list for screen readers */
     label: string;
 }
@@ -20,12 +20,12 @@ const countColumns = (cards: HTMLElement[]) => {
 };
 
 /**
- * A grid of game cards that takes one Tab stop. The arrow keys move between
+ * A grid of cover cards that takes one Tab stop. The arrow keys move between
  * cards (up and down move a whole row), Home and End jump to the first and
  * last card, and Tab leaves the grid. Coming back with Tab returns to the
  * card that was focused last.
  */
-export function GameGrid({ games, label }: GameGridProps) {
+export function CoverGrid({ covers, label }: CoverGridProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const listRef = useRef<HTMLUListElement>(null);
 
@@ -34,7 +34,7 @@ export function GameGrid({ games, label }: GameGridProps) {
             (item) => item instanceof HTMLElement,
         );
         const columns = countColumns(items);
-        const lastIndex = games.length - 1;
+        const lastIndex = covers.length - 1;
         const target = {
             ArrowRight: activeIndex + 1,
             ArrowLeft: activeIndex - 1,
@@ -57,10 +57,10 @@ export function GameGrid({ games, label }: GameGridProps) {
     };
 
     return (
-        <ul className={styles.gameGrid} aria-label={label} ref={listRef}>
-            {games.map(({ id, title, href, imageSrc, imageSrcSet }, index) => (
+        <ul className={styles.coverGrid} aria-label={label} ref={listRef}>
+            {covers.map(({ id, title, href, imageSrc, imageSrcSet }, index) => (
                 <li key={id}>
-                    <GameCard
+                    <CoverCard
                         title={title}
                         href={href}
                         imageSrc={imageSrc}

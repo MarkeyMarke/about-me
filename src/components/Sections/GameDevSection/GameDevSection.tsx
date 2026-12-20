@@ -6,7 +6,7 @@ import unityLogo from '../../../images/unityLogo.png';
 import styles from './__styles__/GameDevSection.module.scss';
 import { Paragraph } from '../../Paragraph';
 import { InlineLink } from '../../InlineLink';
-import { GameGrid } from '../../GameGrid';
+import { CoverGrid } from '../../CoverGrid';
 import { FAVORITE_GAMES } from '../../../constants/favoriteGames';
 
 const unityHref = 'https://unity.com/';
@@ -57,7 +57,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
             </div>
             <div className={styles.favoriteGamesContainer}>
                 <h3>Favorite Games</h3>
-                <GameGrid games={FAVORITE_GAMES} label="Favorite games" />
+                <CoverGrid covers={FAVORITE_GAMES} label="Favorite games" />
             </div>
         </PageSection>
     );

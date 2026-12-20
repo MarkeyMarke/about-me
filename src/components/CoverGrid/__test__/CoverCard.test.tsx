@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
-import { GameCard } from '../GameCard';
+import { CoverCard } from '../CoverCard';
 
-describe('GameCard', () => {
+describe('CoverCard', () => {
     const props = {
         title: 'Elden Ring',
         href: 'https://store.steampowered.com/app/1245620/',
@@ -12,7 +12,7 @@ describe('GameCard', () => {
 
     const renderCard = () =>
         render(
-            <GameCard
+            <CoverCard
                 title={props.title}
                 href={props.href}
                 imageSrc={props.imageSrc}

@@ -1,21 +1,21 @@
 import type { FocusEventHandler, KeyboardEventHandler } from 'react';
-import styles from './__styles__/GameCard.module.scss';
+import styles from './__styles__/CoverCard.module.scss';
 
-export interface GameCardProps {
+export interface CoverCardProps {
     title: string;
     href: string;
     imageSrc: string;
     imageSrcSet: string;
 }
 
-interface GameCardLinkProps extends GameCardProps {
-    /** Set by GameGrid, which lets only one card be a Tab stop */
+interface CoverCardLinkProps extends CoverCardProps {
+    /** Set by CoverGrid, which lets only one card be a Tab stop */
     tabIndex?: number;
     onKeyDown?: KeyboardEventHandler<HTMLAnchorElement>;
     onFocus?: FocusEventHandler<HTMLAnchorElement>;
 }
 
-export function GameCard({
+export function CoverCard({
     title,
     href,
     imageSrc,
@@ -23,10 +23,10 @@ export function GameCard({
     tabIndex,
     onKeyDown,
     onFocus,
-}: GameCardLinkProps) {
+}: CoverCardLinkProps) {
     return (
         <a
-            className={styles.gameCard}
+            className={styles.coverCard}
             href={href}
             rel="noopener noreferrer"
             target="_blank"
@@ -36,14 +36,14 @@ export function GameCard({
             onFocus={onFocus}
         >
             <img
-                className={styles.gameCardImage}
+                className={styles.coverCardImage}
                 src={imageSrc}
                 srcSet={imageSrcSet}
                 alt=""
                 loading="lazy"
             />
-            <span className={styles.gameCardOverlay} aria-hidden="true">
-                <span className={styles.gameCardTitle}>{title}</span>
+            <span className={styles.coverCardOverlay} aria-hidden="true">
+                <span className={styles.coverCardTitle}>{title}</span>
             </span>
         </a>
     );
