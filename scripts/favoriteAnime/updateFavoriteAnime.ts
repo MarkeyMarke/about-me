@@ -36,13 +36,14 @@ const update = async () => {
         },
     );
 
-    // Replace any earlier copy, which may have had another file type
+    await writeFile(new URL(avatarFileName, IMAGES_URL), bytes);
+    await writeFile(OUTPUT_PATH, source);
+    // Only once the new copy and the data file pointing at it are written,
+    // remove any earlier copy, which may have had another file type
     const oldAvatars = (await readdir(IMAGES_URL)).filter(
         (name) => name.startsWith(`${AVATAR_NAME}.`) && name !== avatarFileName,
     );
     await Promise.all(oldAvatars.map((name) => rm(new URL(name, IMAGES_URL))));
-    await writeFile(new URL(avatarFileName, IMAGES_URL), bytes);
-    await writeFile(OUTPUT_PATH, source);
 
     console.log(`Wrote ${OUTPUT_PATH}\n`);
     tabs.forEach(({ label, anime }) => {
