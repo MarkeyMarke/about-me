@@ -89,8 +89,6 @@ export default [
             'unicorn/prefer-at': 'error',
             'unicorn/prefer-string-replace-all': 'error',
             'unicorn/prefer-string-slice': 'error',
-            'unicorn/prefer-string-starts-ends-with': 'error',
-            'unicorn/prefer-includes': 'error',
             'unicorn/prefer-array-find': 'error',
             'unicorn/prefer-array-some': 'error',
             'unicorn/prefer-array-flat-map': 'error',
@@ -169,6 +167,8 @@ export default [
             // Covered by @eslint-react/dom-no-dangerously-set-innerhtml
             '@eslint-react/dom-no-dangerously-set-innerhtml-with-children':
                 'off',
+            // Covered by core no-useless-escape, which also checks strings
+            'regexp/no-useless-escape': 'off',
             // Covered by import/no-extraneous-dependencies, which also checks
             // that dev dependencies stay out of the site's code
             'n/no-extraneous-import': 'off',
@@ -281,6 +281,12 @@ export default [
                 { requireDefaultForNonUnion: true },
             ],
             'default-case': 'off',
+            // includes(), startsWith() and endsWith() over indexOf() checks,
+            // regex tests and slice comparisons. These use type information,
+            // so unlike unicorn's versions they skip objects whose indexOf
+            // isn't a string's or an array's.
+            '@typescript-eslint/prefer-includes': 'error',
+            '@typescript-eslint/prefer-string-starts-ends-with': 'error',
             // verbatimModuleSyntax already makes type imports say `type`.
             // These pick one way to write it: `import type { A }` when
             // everything imported is a type, and `import { b, type A }` when

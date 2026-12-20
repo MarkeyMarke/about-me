@@ -3,8 +3,6 @@ import { dirname, resolve } from 'node:path';
 import type { Rule } from 'eslint';
 import { compile } from 'sass';
 
-const CSS_MODULE = /\.module\.scss$/;
-
 // A stylesheet's classes, kept until the file changes. The editor's lint
 // server lives on between edits, so the file's age is part of the key.
 const cache = new Map<string, { modified: number; classes: Set<string> }>();
@@ -93,7 +91,7 @@ export const noUndefinedStyleClass: Rule.RuleModule = {
                 )?.local.name;
                 if (
                     typeof file !== 'string' ||
-                    !CSS_MODULE.test(file) ||
+                    !file.endsWith('.module.scss') ||
                     !name
                 ) {
                     return;
