@@ -60,4 +60,50 @@ describe('useAvatarSource', () => {
         expect(result.current.src).toBeUndefined();
         expect(result.current.status).toBe('missing');
     });
+
+    test('show a plain disc when the new avatar and the saved copy both fail', () => {
+        const { result } = renderSource(NEW_AVATAR);
+
+        act(() => {
+            result.current.onError();
+        });
+        act(() => {
+            result.current.onError();
+        });
+
+        expect(result.current.src).toBeUndefined();
+        expect(result.current.status).toBe('missing');
+    });
+
+    test('give up on a new avatar that takes over 3 seconds to load', () => {
+        vi.useFakeTimers();
+        const { result } = renderSource(NEW_AVATAR);
+
+        act(() => {
+            vi.advanceTimersByTime(2999);
+        });
+        expect(result.current.src).toBe(NEW_AVATAR);
+
+        act(() => {
+            vi.advanceTimersByTime(1);
+        });
+        expect(result.current.src).toBe(saved.src);
+        vi.useRealTimers();
+    });
+
+    test('keep a new avatar that loaded in time', () => {
+        vi.useFakeTimers();
+        const { result } = renderSource(NEW_AVATAR);
+
+        act(() => {
+            result.current.onLoad();
+        });
+        act(() => {
+            vi.advanceTimersByTime(5000);
+        });
+
+        expect(result.current.src).toBe(NEW_AVATAR);
+        expect(result.current.status).toBe('ready');
+        vi.useRealTimers();
+    });
 });
