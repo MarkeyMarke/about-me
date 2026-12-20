@@ -39,6 +39,7 @@ describe('AnimeSection', () => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
         vi.mocked(useAniListProfile).mockReturnValue({
             loading: false,
+            avatarUrl: null,
             stats: ANIME_STATS_FALLBACK,
         });
     });
@@ -64,6 +65,7 @@ describe('AnimeSection', () => {
     test('show the statistics in the paragraph', () => {
         vi.mocked(useAniListProfile).mockReturnValue({
             loading: false,
+            avatarUrl: null,
             stats: {
                 count: 1234,
                 episodesWatched: 12345,
@@ -83,6 +85,7 @@ describe('AnimeSection', () => {
     test('show a placeholder while the statistics load', () => {
         vi.mocked(useAniListProfile).mockReturnValue({
             loading: true,
+            avatarUrl: null,
             stats: ANIME_STATS_FALLBACK,
         });
         renderSection();

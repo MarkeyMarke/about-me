@@ -12,18 +12,35 @@ const stubFetch = (status: number, body: unknown) => {
     return fetchMock;
 };
 
+const AVATAR = 'https://s4.anilist.co/avatar/b1-new.png';
+
 const signal = () => new AbortController().signal;
 
 describe('fetchAniListProfile', () => {
-    test("return Mark's anime statistics", async () => {
-        stubFetch(200, { data: { User: { statistics: { anime: stats } } } });
+    test("return Mark's anime statistics and avatar", async () => {
+        stubFetch(200, {
+            data: {
+                User: {
+                    avatar: { large: AVATAR },
+                    statistics: { anime: stats },
+                },
+            },
+        });
 
-        await expect(fetchAniListProfile(signal())).resolves.toEqual(stats);
+        await expect(fetchAniListProfile(signal())).resolves.toEqual({
+            stats,
+            avatarUrl: AVATAR,
+        });
     });
 
     test("ask AniList for FiNalStaR's statistics", async () => {
         const fetchMock = stubFetch(200, {
-            data: { User: { statistics: { anime: stats } } },
+            data: {
+                User: {
+                    avatar: { large: AVATAR },
+                    statistics: { anime: stats },
+                },
+            },
         });
         const abortSignal = signal();
 
@@ -60,11 +77,23 @@ describe('fetchAniListProfile', () => {
         stubFetch(200, {
             data: {
                 User: {
+                    avatar: { large: AVATAR },
                     statistics: {
                         anime: { ...stats, minutesWatched: 'many' },
                     },
                 },
             },
+        });
+
+        await expect(fetchAniListProfile(signal())).rejects.toThrow();
+    });
+
+    test.each([
+        ['missing', undefined],
+        ['not a secure web address', 'http://s4.anilist.co/avatar.png'],
+    ])('fail when the avatar is %s', async (_name, large) => {
+        stubFetch(200, {
+            data: { User: { avatar: { large }, statistics: { anime: stats } } },
         });
 
         await expect(fetchAniListProfile(signal())).rejects.toThrow();
