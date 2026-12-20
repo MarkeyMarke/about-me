@@ -39,7 +39,7 @@ const readClasses = (path: string, loadPaths: string[]) => {
     const classes = new Set<string>();
     // Only selectors, the text just before each `{`
     [...css.matchAll(/([^{};]+)\{/g)].forEach(([, selector = '']) => {
-        [...selector.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].forEach(
+        [...selector.matchAll(/\.(-?[_a-z][\w-]*)/gi)].forEach(
             ([, className = '']) => {
                 classes.add(toCamelCase(className));
             },

@@ -10,6 +10,7 @@ import testingLibrary from 'eslint-plugin-testing-library';
 import jestDom from 'eslint-plugin-jest-dom';
 import vitest from '@vitest/eslint-plugin';
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
+import regexp from 'eslint-plugin-regexp';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
@@ -45,6 +46,9 @@ export default [
         ...config,
         files: tsFiles,
     })),
+    // Regexes that are wrong, can never match, or backtrack so much they can
+    // freeze the page, plus simpler ways to write the same regex.
+    regexp.configs['flat/recommended'],
     // Rules of Hooks plus the React 19 / React Compiler checks.
     {
         plugins: { 'react-hooks': reactHooks },
