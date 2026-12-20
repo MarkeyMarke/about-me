@@ -1,8 +1,0 @@
-{
-    "default": true,
-    // Prettier formats the Markdown files, so the rules about layout that it
-    // already handles are off.
-    "extends": "markdownlint/style/prettier",
-    // Paragraphs are written one line each and wrap in the editor.
-    "MD013": false
-}
