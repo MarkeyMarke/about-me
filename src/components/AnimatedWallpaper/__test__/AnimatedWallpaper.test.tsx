@@ -1,11 +1,13 @@
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { AnimatedWallpaper } from '../AnimatedWallpaper';
 
 const renderWallpaper = () => {
-    const { container, unmount } = render(<AnimatedWallpaper />);
-    const wallpaper = container.firstElementChild as HTMLElement;
-    const circles = Array.from(wallpaper.children) as HTMLElement[];
-    return { wallpaper, circles, unmount };
+    const { unmount } = render(<AnimatedWallpaper />);
+    return {
+        wallpaper: screen.getByTestId('wallpaper'),
+        circles: screen.getAllByTestId('wallpaper-circle'),
+        unmount,
+    };
 };
 
 describe('AnimatedWallpaper', () => {
@@ -20,7 +22,7 @@ describe('AnimatedWallpaper', () => {
         expect(wallpaper).toHaveAttribute('aria-hidden', 'true');
         expect(circles).toHaveLength(20);
         circles.forEach((circle, index) => {
-            expect(circle.style.animationDelay).toBe(`${index}s`);
+            expect(circle).toHaveStyle({ animationDelay: `${index}s` });
             expect(circle.style.getPropertyValue('--startX')).toMatch(/vw$/);
         });
     });
@@ -35,11 +37,13 @@ describe('AnimatedWallpaper', () => {
 
         expect(circle.style.getPropertyValue('--startX')).toBe('0vw');
         expect(circle.style.getPropertyValue('--endY')).toBe('0vh');
-        expect(circle.style.height).toBe('10vh');
+        // Inline values as the code sets them: computed styles would turn vh
+        // into pixels, and tests load no CSS animations to compare against
+        expect(circle.style.getPropertyValue('height')).toBe('10vh');
         // The animation restarts on the next frame
-        expect(circle.style.animationName).toBe('none');
+        expect(circle.style.getPropertyValue('animation-name')).toBe('none');
         vi.runAllTimers();
-        expect(circle.style.animationName).toBe('');
+        expect(circle.style.getPropertyValue('animation-name')).toBe('');
     });
 
     test('stop moving circles once removed', () => {

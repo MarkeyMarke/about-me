@@ -1,12 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { LoadingText } from '../LoadingText';
-import styles from '../__styles__/LoadingText.module.scss';
-
-const { placeholder, loaded } = styles as Record<
-    'placeholder' | 'loaded',
-    string
->;
 
 // Renders, then lets a promise that has already settled show
 const renderSettled = async (ui: ReactElement) => {
@@ -23,8 +17,8 @@ const sentence = (name: string) => (
 );
 
 describe('LoadingText', () => {
-    test('show the placeholder as hidden bars while the promise is pending', () => {
-        const { container } = render(
+    test('announce loading and hide the placeholder while the promise is pending', () => {
+        render(
             <p>
                 <LoadingText
                     data={
@@ -39,19 +33,27 @@ describe('LoadingText', () => {
             </p>,
         );
 
-        const bars = container.querySelector(`.${placeholder}`);
-        expect(bars).toHaveAttribute('aria-hidden', 'true');
-        // Keeps links in the placeholder out of the Tab order
-        expect(bars).toHaveAttribute('inert');
-        expect(bars).toHaveTextContent('Hello, placeholder.');
-        expect(container.querySelector('[aria-busy="true"]')).toContainElement(
-            bars as HTMLElement,
-        );
-        expect(screen.getByText('Loading')).toBeInTheDocument();
+        // Screen readers hear "Loading" in a part of the page marked busy
+        expect(
+            screen.getByText('Loading', { selector: '[aria-busy="true"] *' }),
+        ).toBeInTheDocument();
+        // The placeholder shows, but screen readers skip it and inert keeps
+        // its links out of the Tab order
+        expect(
+            screen.getByRole('paragraph', { hidden: true }),
+        ).toHaveTextContent('Hello, placeholder.');
+        expect(
+            screen.getByRole('link', { hidden: true, name: 'placeholder' }),
+        ).toBeInTheDocument();
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
+        expect(
+            screen.getByText('placeholder', {
+                selector: '[aria-hidden="true"][inert] *',
+            }),
+        ).toBeInTheDocument();
     });
 
-    test('fade in the text for the value the promise resolves to', async () => {
+    test('show the text for the value the promise resolves to', async () => {
         await renderSettled(
             <p>
                 <LoadingText
@@ -63,13 +65,11 @@ describe('LoadingText', () => {
             </p>,
         );
 
-        const paragraph = screen.getByText(
-            (_, element) => element?.tagName === 'P',
-        );
-        expect(paragraph).toHaveTextContent('Hello, Mark.');
-        expect(paragraph.querySelector(`.${loaded}`)).toBeInTheDocument();
-        expect(paragraph.querySelector('[aria-busy]')).not.toBeInTheDocument();
+        expect(screen.getByRole('paragraph')).toHaveTextContent('Hello, Mark.');
         expect(screen.queryByText('Loading')).not.toBeInTheDocument();
+        expect(
+            screen.queryByText('Mark', { selector: '[aria-busy] *' }),
+        ).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Mark' })).toBeInTheDocument();
     });
 });

@@ -2,12 +2,6 @@ import { act, render, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { ImageLink } from '../ImageLink';
 import sjsuLogo from '../../../images/sjsuLogo.png';
-import styles from '../__styles__/ImageLink.module.scss';
-
-const { photo, loading, missing, fadeIn } = styles as Record<
-    'photo' | 'loading' | 'missing' | 'fadeIn',
-    string
->;
 
 // Renders, then lets an image promise that has already settled show
 const renderSettled = async (ui: ReactElement) => {
@@ -36,25 +30,7 @@ describe('ImageLink', () => {
         expect(container).toHaveTextContent('Sub text');
     });
 
-    test('fill the circle with a photo', () => {
-        const { unmount } = render(
-            <ImageLink
-                href="#anHref"
-                image={sjsuLogo}
-                imageAltText="Avatar"
-                imageFit="photo"
-            />,
-        );
-        expect(screen.getByRole('img')).toHaveClass(photo);
-        unmount();
-
-        render(
-            <ImageLink href="#anHref" image={sjsuLogo} imageAltText="Logo" />,
-        );
-        expect(screen.getByRole('img')).not.toHaveClass(photo);
-    });
-
-    test('shimmer until the image promise settles, keeping the link named', () => {
+    test('stand in for the image, marked busy, until the promise settles', () => {
         render(
             <ImageLink
                 href="#profile"
@@ -68,13 +44,12 @@ describe('ImageLink', () => {
         );
 
         const link = screen.getByRole('link', { name: 'Avatar' });
-        expect(link.querySelector('img')).not.toBeInTheDocument();
-        expect(within(link).getByRole('img', { name: 'Avatar' })).toHaveClass(
-            loading,
-        );
+        const standIn = within(link).getByRole('img', { name: 'Avatar' });
+        expect(standIn).toHaveAttribute('aria-busy', 'true');
+        expect(standIn).not.toHaveAttribute('src');
     });
 
-    test('fade in the image a promise resolves to', async () => {
+    test('show the image a promise resolves to', async () => {
         await renderSettled(
             <ImageLink
                 href="#profile"
@@ -83,12 +58,13 @@ describe('ImageLink', () => {
             />,
         );
 
-        const image = screen.getByRole('img', { name: 'Avatar' });
-        expect(image).toHaveAttribute('src', 'avatar.png');
-        expect(image).toHaveClass(fadeIn);
+        expect(screen.getByRole('img', { name: 'Avatar' })).toHaveAttribute(
+            'src',
+            'avatar.png',
+        );
     });
 
-    test('show a plain disc when the promise has no image', async () => {
+    test('stop loading with no picture when the promise has no image', async () => {
         await renderSettled(
             <ImageLink
                 href="#profile"
@@ -97,9 +73,9 @@ describe('ImageLink', () => {
             />,
         );
 
-        expect(screen.getByRole('img', { name: 'Avatar' })).toHaveClass(
-            missing,
-        );
+        const standIn = screen.getByRole('img', { name: 'Avatar' });
+        expect(standIn).not.toHaveAttribute('aria-busy');
+        expect(standIn).not.toHaveAttribute('src');
     });
 
     test('keep the same link while its image loads, so focus stays on it', async () => {
@@ -123,16 +99,11 @@ describe('ImageLink', () => {
             await Promise.resolve();
         });
 
-        expect(link.querySelector('img')).toBeInTheDocument();
+        expect(within(link).getByRole('img')).toHaveAttribute(
+            'src',
+            'avatar.png',
+        );
         expect(screen.getByRole('link', { name: 'Avatar' })).toBe(link);
         expect(link).toHaveFocus();
-    });
-
-    test('show an image without fading it in by default', () => {
-        render(
-            <ImageLink href="#anHref" image={sjsuLogo} imageAltText="Logo" />,
-        );
-
-        expect(screen.getByRole('img')).not.toHaveAttribute('class');
     });
 });

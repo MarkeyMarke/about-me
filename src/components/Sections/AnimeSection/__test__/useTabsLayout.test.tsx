@@ -55,11 +55,10 @@ describe('useTabsLayout', () => {
                 if (this.getAttribute('data-testid') === 'container') {
                     return new DOMRect(0, 0, room, 400);
                 }
-                const size =
-                    this.closest('[role="tablist"]')?.getAttribute('data-size');
                 // Each of the two tabs takes half of the tab list's width
-                const width =
-                    size === 'small' ? tabWidths.small : tabWidths.regular;
+                const width = this.matches('[data-size="small"] *')
+                    ? tabWidths.small
+                    : tabWidths.regular;
                 return new DOMRect(0, 0, width / 2, 40);
             },
         );

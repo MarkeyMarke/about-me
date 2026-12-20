@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { ImageLink } from '../../ImageLink';
 import { getStringHashCode } from '../../../services/hash';
 import type { WorkExperience } from '../../../types';
@@ -8,13 +9,18 @@ interface WorkPanelSectionProps {
 }
 
 export function WorkPanelSection({ job }: WorkPanelSectionProps) {
+    const headingId = useId();
     const { company, href, logo, logoAltText, description, role, dates } = job;
 
     return (
-        <section className={styles.workPanelSection}>
+        // A self-contained entry, named by its heading for screen readers
+        <article
+            className={styles.workPanelSection}
+            aria-labelledby={headingId}
+        >
             <ImageLink href={href} image={logo} imageAltText={logoAltText} />
             <div className={styles.workPanelCompanyDetails}>
-                <h3>{company}</h3>
+                <h3 id={headingId}>{company}</h3>
                 <p>{description}</p>
                 <div className={styles.workPanelCompanyRoleDetails}>
                     <span>
@@ -31,6 +37,6 @@ export function WorkPanelSection({ job }: WorkPanelSectionProps) {
                     </ul>
                 </div>
             </div>
-        </section>
+        </article>
     );
 }

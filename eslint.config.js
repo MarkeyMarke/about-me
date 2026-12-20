@@ -5,10 +5,15 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import tseslint from 'typescript-eslint';
 import { configs as airbnb } from 'eslint-config-airbnb-extended/legacy';
+import eslintReact from '@eslint-react/eslint-plugin';
+import testingLibrary from 'eslint-plugin-testing-library';
+import jestDom from 'eslint-plugin-jest-dom';
+import vitest from '@vitest/eslint-plugin';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
+const testFiles = ['**/__test__/**'];
 const projectRoot = import.meta.dirname;
 
 export default [
@@ -32,6 +37,29 @@ export default [
         plugins: { 'react-hooks': reactHooks },
         rules: reactHooks.configs['recommended-latest'].rules,
     },
+    // React best practices that know React 19, with type information. It
+    // replaces eslint-plugin-react's rules that check the same things; the
+    // official react-hooks rules above stay on.
+    ...[
+        eslintReact.configs['strict-type-checked'],
+        eslintReact.configs['disable-conflict-eslint-plugin-react'],
+    ].map((config) => ({ ...config, files: appFiles })),
+    // Tests use Testing Library and jest-dom the way they're meant to: by what
+    // people and screen readers can observe, not the page's HTML structure.
+    { ...testingLibrary.configs['flat/react'], files: ['src/**/__test__/**'] },
+    {
+        files: ['src/**/__test__/**'],
+        rules: {
+            // React 19 needs an awaited act around a render that suspends, so
+            // only act calls that wrap nothing but Testing Library are flagged.
+            'testing-library/no-unnecessary-act': [
+                'error',
+                { isStrict: false },
+            ],
+        },
+    },
+    { ...jestDom.configs['flat/recommended'], files: ['src/**/__test__/**'] },
+    { ...vitest.configs.recommended, files: testFiles },
     prettierRecommended,
 
     {
@@ -156,6 +184,28 @@ export default [
             'import/no-extraneous-dependencies': [
                 'error',
                 { devDependencies: true },
+            ],
+        },
+    },
+
+    {
+        files: testFiles,
+        rules: {
+            // A class is how something is drawn, not what it does, and a test
+            // can't see styles anyway: it has no real browser. Tests check what
+            // people and screen readers can observe; looks get checked in a
+            // browser.
+            'no-restricted-imports': [
+                'error',
+                {
+                    patterns: [
+                        {
+                            group: ['**/*.module.scss'],
+                            message:
+                                'Test what people and screen readers can observe, not stylesheet classes.',
+                        },
+                    ],
+                },
             ],
         },
     },

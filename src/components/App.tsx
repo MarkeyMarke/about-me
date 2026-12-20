@@ -33,11 +33,15 @@ export function App() {
             const hash = window.location.href.split('#')[1] ?? '';
             const anchorMarker = document.querySelector(`#${hash}`);
             if (anchorMarker) {
-                setTimeout(() => {
+                const timeout = setTimeout(() => {
                     anchorMarker.scrollIntoView(true);
                 }, 50);
+                return () => {
+                    clearTimeout(timeout);
+                };
             }
         }
+        return undefined;
     }, []);
 
     return (

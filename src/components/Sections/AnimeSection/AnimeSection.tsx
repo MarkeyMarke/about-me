@@ -46,7 +46,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     // Whether keyboard focus is on the tabs or the dropdown. The browser does
     // fire a blur when the focused control is removed, but React ignores
     // events during its commit, so this stays true across a switch.
-    const focusInside = useRef(false);
+    const focusInsideRef = useRef(false);
 
     // Switching between tabs and the dropdown removes the focused control,
     // which would drop focus to the page. Hand it to the new control instead.
@@ -54,7 +54,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
         const container = containerRef.current;
         if (
             !container ||
-            !focusInside.current ||
+            !focusInsideRef.current ||
             container.contains(document.activeElement)
         ) {
             return;
@@ -114,11 +114,11 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                 className={styles.favoriteAnimeContainer}
                 ref={containerRef}
                 onFocus={() => {
-                    focusInside.current = true;
+                    focusInsideRef.current = true;
                 }}
                 onBlur={(event) => {
                     if (!event.currentTarget.contains(event.relatedTarget)) {
-                        focusInside.current = false;
+                        focusInsideRef.current = false;
                     }
                 }}
             >

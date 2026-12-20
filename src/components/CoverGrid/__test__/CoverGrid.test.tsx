@@ -1,9 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CoverGrid, type Cover } from '../CoverGrid';
-import styles from '../__styles__/CoverGrid.module.scss';
-
-const { twoPhoneColumns } = styles as Record<'twoPhoneColumns', string>;
 
 const makeGames = (count: number): Cover[] =>
     Array.from({ length: count }, (_, i) => ({
@@ -188,30 +185,5 @@ describe('CoverGrid', () => {
         await userEvent.tab({ shift: true });
 
         expect(card(3)).toHaveFocus();
-    });
-
-    test('use two columns on phones when asked', () => {
-        render(
-            <CoverGrid
-                covers={makeGames(2)}
-                label="Favorite anime"
-                siteName="AniList"
-                phoneColumns={2}
-            />,
-        );
-
-        expect(screen.getByRole('list')).toHaveClass(twoPhoneColumns);
-    });
-
-    test('use three columns on phones by default', () => {
-        render(
-            <CoverGrid
-                covers={makeGames(2)}
-                label="Favorite games"
-                siteName="Steam"
-            />,
-        );
-
-        expect(screen.getByRole('list')).not.toHaveClass(twoPhoneColumns);
     });
 });

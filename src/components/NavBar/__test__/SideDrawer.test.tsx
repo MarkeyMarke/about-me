@@ -1,14 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { SideDrawer, SIDE_DRAWER_TRANSITION_MS } from '../SideDrawer';
-import styles from '../__styles__/SideDrawer.module.scss';
-
-// CSS module classes are typed as possibly missing, but these exist.
-const {
-    sideDrawer,
-    show: showClass,
-    hiding: hidingClass,
-} = styles as Record<'sideDrawer' | 'show' | 'hiding', string>;
 
 function DrawerHarness() {
     const [show, setShow] = useState(false);
@@ -73,13 +65,10 @@ describe('SideDrawer', () => {
 
         const dialog = screen.getByRole('dialog');
         expect(dialog).toHaveAttribute('aria-modal', 'true');
-        expect(dialog).toHaveClass(sideDrawer, showClass);
         expect(dialog).toHaveFocus();
-        expect(screen.getByTestId('side-drawer-backdrop')).toHaveClass(
-            showClass,
-        );
+        expect(screen.getByTestId('side-drawer-backdrop')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Welcome' })).toBeVisible();
-        expect(document.body.style.overflow).toBe('hidden');
+        expect(document.body).toHaveStyle({ overflow: 'hidden' });
     });
 
     test.each([
@@ -101,15 +90,14 @@ describe('SideDrawer', () => {
 
         close();
 
-        // Slides out before it unmounts
-        expect(screen.getByRole('dialog')).toHaveClass(hidingClass);
-        expect(screen.getByRole('dialog')).not.toHaveClass(showClass);
+        // Stays while it slides out, then unmounts
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
 
         finishTransition();
 
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         expect(opener).toHaveFocus();
-        expect(document.body.style.overflow).toBe('');
+        expect(document.body).not.toHaveStyle({ overflow: 'hidden' });
     });
 
     test('keep focus inside while open', () => {

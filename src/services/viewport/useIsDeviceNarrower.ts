@@ -1,20 +1,22 @@
-import { useLayoutEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
+const subscribe = (onChange: () => void) => {
+    window.addEventListener('resize', onChange);
+    return () => {
+        window.removeEventListener('resize', onChange);
+    };
+};
+
+const getViewportWidth = () =>
+    Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+
+/**
+ * Whether the viewport is at most `widthInPX` wide. React reads the width
+ * straight from the window, so the answer is right from the first render.
+ */
 export function useIsDeviceNarrower(widthInPX: number): boolean {
-    const [size, setSize] = useState(0);
-    useLayoutEffect(() => {
-        function updateSize() {
-            const vw = Math.max(
-                document.documentElement.clientWidth || 0,
-                window.innerWidth || 0,
-            );
-            setSize(vw);
-        }
-        window.addEventListener('resize', updateSize);
-        updateSize();
-        return () => {
-            window.removeEventListener('resize', updateSize);
-        };
-    }, []);
-    return size <= widthInPX;
+    return useSyncExternalStore(
+        subscribe,
+        () => getViewportWidth() <= widthInPX,
+    );
 }

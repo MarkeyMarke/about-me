@@ -74,6 +74,7 @@ export function ImageLink({
                                 <span
                                     role="img"
                                     aria-label={imageAltText}
+                                    aria-busy="true"
                                     className={styles.loading}
                                 />
                             }

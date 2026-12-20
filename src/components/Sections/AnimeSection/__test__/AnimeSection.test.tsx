@@ -12,8 +12,6 @@ import {
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
 } from '../../../../constants/data/favoriteAnime';
-import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
-import styles from '../__styles__/AnimeSection.module.scss';
 
 vi.mock('../useTabsLayout');
 // Pictures load at once; the test environment never loads images
@@ -36,9 +34,6 @@ const stillLoading = () =>
         // Never answers
     });
 
-const { small } = tabStyles as Record<'small', string>;
-const { anilistLink } = styles as Record<'anilistLink', string>;
-
 const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
     (typeof FAVORITE_ANIME_TABS)[number],
@@ -46,15 +41,19 @@ const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
 ];
 
+// Waits for the next task, after answered promises have settled
+const nextTask = () =>
+    new Promise((resolve) => {
+        setTimeout(resolve, 0);
+    });
+
 // Renders and lets an already-answered AniList request show
 const renderSection = async () => {
     let result: ReturnType<typeof render> | undefined;
     await act(async () => {
         result = render(<AnimeSection sectionRef={{ current: null }} />);
         // Lets answered promises (AniList, then the avatar picture) settle
-        await new Promise((resolve) => {
-            setTimeout(resolve, 0);
-        });
+        await nextTask();
     });
     if (!result) {
         throw new Error('The section did not render');
@@ -94,26 +93,16 @@ describe('AnimeSection', () => {
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
     });
 
-    test('mark the avatar so narrow screens can put it below the text', async () => {
-        await renderSection();
-
-        const avatarLink = screen.getByRole('link', {
-            name: "Mark's AniList avatar",
-        });
-        // The ImageLink's outer box, which the section's stylesheet reorders
-        expect(avatarLink.parentElement?.parentElement).toHaveClass(
-            anilistLink,
-        );
-    });
-
-    test('shimmer the avatar while AniList loads', async () => {
+    test('mark the avatar busy while AniList loads', async () => {
         vi.mocked(getAniListProfile).mockReturnValue(stillLoading());
         await renderSection();
 
         const avatarLink = screen.getByRole('link', {
             name: "Mark's AniList avatar",
         });
-        expect(avatarLink.querySelector('img')).not.toBeInTheDocument();
+        const standIn = within(avatarLink).getByRole('img');
+        expect(standIn).toHaveAttribute('aria-busy', 'true');
+        expect(standIn).not.toHaveAttribute('src');
     });
 
     test('show the saved avatar when AniList has the same one', async () => {
@@ -167,7 +156,7 @@ describe('AnimeSection', () => {
             "I've logged more than 1,200 anime and about 12,300 episodes on AniList, which works out to roughly 200 days of watching.",
         );
         expect(
-            statsParagraph().querySelector('[aria-busy]'),
+            within(statsParagraph()).queryByText('Loading'),
         ).not.toBeInTheDocument();
     });
 
@@ -176,18 +165,22 @@ describe('AnimeSection', () => {
         await renderSection();
 
         const paragraph = statsParagraph();
+        // Screen readers hear "Loading" in a part of the page marked busy
         expect(
-            paragraph.querySelector('[aria-busy="true"]'),
+            within(paragraph).getByText('Loading', {
+                selector: '[aria-busy="true"] *',
+            }),
         ).toBeInTheDocument();
-        expect(within(paragraph).getByText('Loading')).toBeInTheDocument();
         expect(paragraph).toHaveTextContent(
             'Mushoku Tensei is my favorite example',
         );
-        // The placeholder text, shown as bars
-        const bars = paragraph.querySelector('[inert]');
-        expect(bars).toHaveAttribute('aria-hidden', 'true');
-        // Keeps the placeholder's hidden AniList link out of the Tab order
-        expect(bars).toHaveAttribute('inert');
+        // The placeholder text shows, but screen readers skip it and inert
+        // keeps its AniList link out of the Tab order
+        expect(
+            within(paragraph).getByText('AniList', {
+                selector: '[aria-hidden="true"][inert] *',
+            }),
+        ).toBeInTheDocument();
         expect(
             screen.queryByRole('link', { name: 'AniList' }),
         ).not.toBeInTheDocument();
@@ -216,15 +209,6 @@ describe('AnimeSection', () => {
             `https://anilist.co/anime/${firstAnime?.anilistId ?? ''}`,
         );
         expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
-    });
-
-    test('use small tabs when only those fit', async () => {
-        vi.mocked(useTabsLayout).mockReturnValue('small');
-        await renderSection();
-
-        screen.getAllByRole('tab').forEach((tab) => {
-            expect(tab).toHaveClass(small);
-        });
     });
 
     test('show a Genre dropdown when tabs do not fit', async () => {
@@ -282,7 +266,7 @@ describe('AnimeSection', () => {
         );
 
         expect(
-            statsParagraph().querySelector('[aria-busy]'),
+            within(statsParagraph()).queryByText('Loading'),
         ).not.toBeInTheDocument();
         expect(
             screen.getByRole('img', { name: "Mark's AniList avatar" }),

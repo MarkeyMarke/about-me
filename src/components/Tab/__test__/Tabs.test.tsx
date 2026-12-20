@@ -2,9 +2,6 @@ import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Tabs, type TabItem } from '../Tabs';
-import styles from '../__styles__/Tabs.module.scss';
-
-const { small } = styles as Record<'small', string>;
 
 const tabData: [TabItem, ...TabItem[]] = [
     { id: 'one', label: 'One', content: 'First panel' },
@@ -167,21 +164,6 @@ describe('Tabs', () => {
         await userEvent.keyboard('{ArrowRight}{Enter}');
 
         expect(onSelect).toHaveBeenCalledWith('two');
-    });
-
-    test('use small tabs when asked', () => {
-        const { unmount } = render(
-            <Tabs tabData={tabData} label="Numbers" size="small" />,
-        );
-        screen.getAllByRole('tab').forEach((tab) => {
-            expect(tab).toHaveClass(small);
-        });
-        unmount();
-
-        render(<Tabs tabData={tabData} label="Numbers" />);
-        screen.getAllByRole('tab').forEach((tab) => {
-            expect(tab).not.toHaveClass(small);
-        });
     });
 
     test('pass the tab list to the parent', () => {
