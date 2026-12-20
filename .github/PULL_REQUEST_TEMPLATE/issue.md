@@ -24,9 +24,5 @@ Closes #
 - [ ] `npm run check` passes (type-check, lint, format)
 - [ ] `npm test` passes, with coverage still at 90% or more
 - [ ] `npm run build` passes
-- [ ] Looked at it in the browser at desktop, tablet and phone widths (if the page changes)
+- [ ] Looked at the PR preview (linked in the preview comment) at desktop, tablet and phone widths, if the page changes
 - [ ] Tried what the issue describes and it now works as asked
-
-## Screenshots
-
-<!-- Before and after, for anything people will see. Delete this section if nothing visible changed. -->
