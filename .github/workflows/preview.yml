@@ -17,7 +17,7 @@ permissions:
   deployments: read
 
 jobs:
-  publish:
+  publish-preview:
     name: Publish preview
     # Pull requests from forks can't write to this repository.
     if: >-
@@ -62,7 +62,7 @@ jobs:
           wait-for-pages-deployment: true
           qr-code: false
 
-  remove:
+  remove-preview:
     name: Remove preview
     # Pull requests from forks can't write to this repository.
     if: >-
