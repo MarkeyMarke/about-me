@@ -20,13 +20,14 @@ npm start
 | `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                      |
 | `npm start`            | Runs the site at <http://localhost:3000> with live reload while you edit                                           |
 | `npm run preview`      | Builds the site, then serves that production build at <http://localhost:3000> for a last look before merging       |
-| `npm run check`        | Runs every check below that doesn't change files: type-check, all the linters, then the Prettier formatting check  |
+| `npm run check`        | Runs `typecheck`, `lint` and `format:check`, the checks that don't change files                                    |
 | `npm run typecheck`    | Type-checks with TypeScript                                                                                        |
-| `npm run lint`         | Lints the code with ESLint, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files             |
+| `npm run lint`         | Runs every `lint:*` command below                                                                                  |
+| `npm run lint:code`    | Lints the code with ESLint, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files             |
 | `npm run lint:styles`  | Lints the SCSS files with Stylelint                                                                                |
 | `npm run lint:unused`  | Finds unused files, exports and dependencies with knip                                                             |
 | `npm run format:check` | Checks that the SCSS, Markdown, workflow and `index.html` files are formatted with Prettier, without changing them |
-| `npm run format`       | Formats those files with Prettier                                                                                  |
+| `npm run format:fix`   | Formats those files with Prettier                                                                                  |
 | `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                |
 | `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                               |
 | `npm run build`        | Type-checks, then builds the production site into `build/`                                                         |
