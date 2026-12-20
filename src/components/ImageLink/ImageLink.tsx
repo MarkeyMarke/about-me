@@ -1,5 +1,5 @@
-import { Suspense, use } from 'react';
 import cn from 'classnames';
+import { LoadingImage } from '../LoadingImage';
 import styles from './__styles__/ImageLink.module.scss';
 
 type ImageFit = 'logo' | 'photo';
@@ -18,29 +18,6 @@ interface ImageLinkProps {
     className?: string;
     /** 'logo' keeps the whole image inside the circle; 'photo' fills it */
     imageFit?: ImageFit;
-}
-
-interface PictureProps {
-    alt: string;
-    fit: ImageFit;
-}
-
-function LoadedPicture({
-    image,
-    alt,
-    fit,
-}: PictureProps & { image: Promise<string | null> }) {
-    const src = use(image);
-    if (src === null) {
-        return <span role="img" aria-label={alt} className={styles.missing} />;
-    }
-    return (
-        <img
-            src={src}
-            alt={alt}
-            className={cn(fit === 'photo' && styles.photo, styles.fadeIn)}
-        />
-    );
 }
 
 export function ImageLink({
@@ -69,22 +46,13 @@ export function ImageLink({
                         />
                     ) : (
                         // Only the picture swaps, so the link keeps focus
-                        <Suspense
-                            fallback={
-                                <span
-                                    role="img"
-                                    aria-label={imageAltText}
-                                    aria-busy="true"
-                                    className={styles.loading}
-                                />
+                        <LoadingImage
+                            image={image}
+                            alt={imageAltText}
+                            className={
+                                imageFit === 'photo' ? styles.photo : undefined
                             }
-                        >
-                            <LoadedPicture
-                                image={image}
-                                alt={imageAltText}
-                                fit={imageFit}
-                            />
-                        </Suspense>
+                        />
                     )}
                 </a>
             </div>
