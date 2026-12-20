@@ -43,7 +43,7 @@ $selected-tab-color: primitives.$white;
         }
 
         &:first-of-type {
-            border-radius: 8px 0 0 0;
+            border-radius: 8px 0 0;
         }
 
         &:last-of-type {
@@ -62,7 +62,7 @@ $selected-tab-color: primitives.$white;
     background-color: colors.$surface-inset;
     padding: 20px;
     font-size: fonts.$body-size;
-    border-radius: 0 8px 8px 8px;
+    border-radius: 0 8px 8px;
 
     @media (max-width: dimensions.$narrow-viewport-min-width) {
         font-size: fonts.$body-size-narrow;

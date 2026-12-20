@@ -19,12 +19,12 @@ import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
 const testFiles = ['**/__test__/**'];
-const nodeFiles = [
-    'scripts/**/*.ts',
-    'eslint/**/*.ts',
+const configFiles = [
     'vite.config.ts',
     'eslint.config.js',
+    'stylelint.config.js',
 ];
+const nodeFiles = ['scripts/**/*.ts', 'eslint/**/*.ts', ...configFiles];
 const projectRoot = import.meta.dirname;
 
 export default [
@@ -382,7 +382,7 @@ export default [
     },
 
     {
-        files: ['vite.config.ts', 'eslint.config.js'],
+        files: configFiles,
         languageOptions: {
             globals: {
                 ...globals.node,
@@ -393,7 +393,7 @@ export default [
                 'error',
                 { devDependencies: true },
             ],
-            // Vite and ESLint read their config from a default export.
+            // The tools read their config from a default export.
             'import/no-default-export': 'off',
         },
     },

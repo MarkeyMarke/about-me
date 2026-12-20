@@ -3,8 +3,8 @@
 // variables in component styles point at these.
 
 // Palette
-$white: #ffffff;
-$black: #000000;
+$white: #fff;
+$black: #000;
 $gray-100: #e8e8e8;
 $gray-900: #212529;
 $cyan-50: #d6fdff;
@@ -22,10 +22,10 @@ $navy-900: #16244a;
 $navy-950: #0f1a38;
 
 // Font stacks
-$font-arial: Arial, Helvetica, sans-serif;
-$font-franklin: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-$font-impact: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-$font-georgia: Georgia, serif;
+$font-arial: 'Arial', 'Helvetica', sans-serif;
+$font-franklin: 'Franklin Gothic Medium', 'Arial Narrow', 'Arial', sans-serif;
+$font-impact: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+$font-georgia: 'Georgia', serif;
 
 // Type scale
 $font-size-16: 16px;

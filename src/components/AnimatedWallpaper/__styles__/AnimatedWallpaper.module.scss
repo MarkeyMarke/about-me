@@ -12,28 +12,28 @@
         animation-timing-function: linear;
         opacity: 0;
 
-        --startX: 20vw;
-        --startY: 20vh;
-        --endX: 80vw;
-        --endY: 80vh;
+        --start-x: 20vw;
+        --start-y: 20vh;
+        --end-x: 80vw;
+        --end-y: 80vh;
     }
 }
 
 @keyframes wallpaper-circle {
     0% {
         opacity: 0;
-        transform: translate(var(--startX), var(--startY));
+        transform: translate(var(--start-x), var(--start-y));
     }
     5% {
         opacity: 0.75;
-        transform: translate(var(--startX), var(--startY));
+        transform: translate(var(--start-x), var(--start-y));
     }
     95% {
         opacity: 0.75;
-        transform: translate(var(--endX), var(--endY));
+        transform: translate(var(--end-x), var(--end-y));
     }
     100% {
         opacity: 0;
-        transform: translate(var(--endX), var(--endY));
+        transform: translate(var(--end-x), var(--end-y));
     }
 }

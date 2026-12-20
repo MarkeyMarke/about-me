@@ -2,16 +2,16 @@ import { getRandomNumber } from '../../../services/random';
 
 /** Where a circle starts and ends its drift, as CSS variables. */
 export type CircleCoords = Record<
-    '--startX' | '--startY' | '--endX' | '--endY',
+    '--start-x' | '--start-y' | '--end-x' | '--end-y',
     string
 >;
 
 /** A random start and end point anywhere on the screen. */
 export const getRandomCoords = (): CircleCoords => {
     return {
-        '--startX': `${getRandomNumber()}vw`,
-        '--startY': `${getRandomNumber()}vh`,
-        '--endX': `${getRandomNumber()}vw`,
-        '--endY': `${getRandomNumber()}vh`,
+        '--start-x': `${getRandomNumber()}vw`,
+        '--start-y': `${getRandomNumber()}vh`,
+        '--end-x': `${getRandomNumber()}vw`,
+        '--end-y': `${getRandomNumber()}vh`,
     };
 };

@@ -13,10 +13,10 @@ describe('getRandomCoords', () => {
             .mockReturnValueOnce(0.9999);
 
         expect(getRandomCoords()).toEqual({
-            '--startX': '0vw',
-            '--startY': '25vh',
-            '--endX': '50vw',
-            '--endY': '100vh',
+            '--start-x': '0vw',
+            '--start-y': '25vh',
+            '--end-x': '50vw',
+            '--end-y': '100vh',
         });
     });
 });
