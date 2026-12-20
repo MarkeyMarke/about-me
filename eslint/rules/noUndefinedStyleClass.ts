@@ -34,8 +34,8 @@ const readClasses = (path: string, loadPaths: string[]) => {
 
     // Real Sass, so @use, nesting and mixins resolve as they do in the build
     const css = compile(path, { loadPaths })
-        .css.replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, '');
+        .css.replaceAll(/\/\*[\s\S]*?\*\//g, '')
+        .replaceAll(/url\([^)]*\)|"[^"]*"|'[^']*'/g, '');
     const classes = new Set<string>();
     // Only selectors, the text just before each `{`
     [...css.matchAll(/([^{};]+)\{/g)].forEach(([, selector = '']) => {

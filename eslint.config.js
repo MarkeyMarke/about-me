@@ -11,6 +11,7 @@ import jestDom from 'eslint-plugin-jest-dom';
 import vitest from '@vitest/eslint-plugin';
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import regexp from 'eslint-plugin-regexp';
+import unicorn from 'eslint-plugin-unicorn';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
@@ -49,6 +50,50 @@ export default [
     // Regexes that are wrong, can never match, or backtrack so much they can
     // freeze the page, plus simpler ways to write the same regex.
     regexp.configs['flat/recommended'],
+    {
+        // Picked from unicorn instead of its whole preset, which also renames
+        // files, bans null and abbreviations, and asks for for...of loops
+        // that the Airbnb rules forbid. These catch bugs or point to the
+        // newer built-in way of doing the same thing.
+        plugins: { unicorn },
+        rules: {
+            // Mistakes the code doesn't flag on its own
+            'unicorn/error-message': 'error',
+            'unicorn/throw-new-error': 'error',
+            'unicorn/prefer-type-error': 'error',
+            'unicorn/no-thenable': 'error',
+            'unicorn/no-invalid-fetch-options': 'error',
+            'unicorn/no-invalid-remove-event-listener': 'error',
+            'unicorn/no-await-in-promise-methods': 'error',
+            'unicorn/no-single-promise-in-promise-methods': 'error',
+            'unicorn/no-negation-in-equality-check': 'error',
+            'unicorn/no-length-as-slice-end': 'error',
+            'unicorn/no-instanceof-builtins': 'error',
+            'unicorn/no-new-array': 'error',
+            // Code that does nothing
+            'unicorn/no-useless-spread': 'error',
+            'unicorn/no-useless-length-check': 'error',
+            'unicorn/no-useless-fallback-in-spread': 'error',
+            'unicorn/no-useless-promise-resolve-reject': 'error',
+            // The newer built-in way to do the same thing
+            'unicorn/prefer-node-protocol': 'error',
+            'unicorn/prefer-at': 'error',
+            'unicorn/prefer-string-replace-all': 'error',
+            'unicorn/prefer-string-slice': 'error',
+            'unicorn/prefer-string-starts-ends-with': 'error',
+            'unicorn/prefer-includes': 'error',
+            'unicorn/prefer-array-find': 'error',
+            'unicorn/prefer-array-some': 'error',
+            'unicorn/prefer-array-flat-map': 'error',
+            'unicorn/prefer-array-index-of': 'error',
+            'unicorn/prefer-set-has': 'error',
+            'unicorn/prefer-math-min-max': 'error',
+            'unicorn/prefer-structured-clone': 'error',
+            'unicorn/prefer-add-event-listener': 'error',
+            'unicorn/prefer-modern-dom-apis': 'error',
+            'unicorn/prefer-dom-node-text-content': 'error',
+        },
+    },
     // Rules of Hooks plus the React 19 / React Compiler checks.
     {
         plugins: { 'react-hooks': reactHooks },
