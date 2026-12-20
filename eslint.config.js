@@ -91,6 +91,24 @@ export default [
     },
 
     {
+        // Scripts run directly by Node, which needs each import's real file
+        // name, so their imports keep the .ts extension.
+        files: ['scripts/**/*.ts'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
+            },
+        },
+        rules: {
+            'import/extensions': ['error', 'ignorePackages', { ts: 'always' }],
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+        },
+    },
+
+    {
         files: ['**/*.{js,jsx}'],
         languageOptions: {
             // The Airbnb configs set an older ecmaVersion here.

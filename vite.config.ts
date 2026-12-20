@@ -61,9 +61,12 @@ export default defineConfig(({ command }) => ({
         css: false,
         coverage: {
             provider: 'v8',
-            include: ['src/**/*.{ts,tsx}'],
+            include: ['src/**/*.{ts,tsx}', 'scripts/**/*.ts'],
             exclude: [
                 'src/**/__test__/**',
+                'scripts/**/__test__/**',
+                // Only reads, fetches and writes; its helpers are tested.
+                'scripts/favoriteAnime/updateFavoriteAnime.ts',
                 'src/setupTests.ts',
                 // Only mounts the app; App itself is tested.
                 'src/index.tsx',

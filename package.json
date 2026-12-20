@@ -14,7 +14,7 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
-    "lint": "eslint src vite.config.ts eslint.config.js",
+    "lint": "eslint src scripts vite.config.ts eslint.config.js",
     "format:check": "prettier --check \"src/**/*.scss\"",
     "format": "prettier --write \"src/**/*.scss\"",
     "build": "tsc -b && vite build"
