@@ -1,0 +1,99 @@
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fonts' as fonts;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
+@use 'src/constants/scss/deviceDimensions' as dimensions;
+
+$quote-family: primitives.$font-georgia;
+$quote-size: 26px;
+$quote-size-narrow: primitives.$font-size-20;
+$quote-background: primitives.$blue-650;
+
+$badge-size: 14px;
+$button-size: 48px;
+$button-icon-size: 26px;
+$button-inset: 20px;
+// A ring of the section's colour, so the button looks cut into the box's edge
+$button-halo: 4px;
+
+.quote-of-the-day {
+    position: relative;
+    // A fixed width, not one that follows the text, so the photo and the
+    // button don't shift sideways when the quote changes
+    flex: 1;
+    // At least as tall as the photo beside it, so a short quote isn't
+    // centred lower down, which would move the button
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+
+    @media (max-width: dimensions.$narrow-viewport-min-width) {
+        width: 100%;
+    }
+
+    .badge {
+        position: absolute;
+        top: -14px;
+        left: 20px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background-color: colors.$hover-background;
+        color: colors.$link;
+        font-family: fonts.$body-family;
+        font-size: $badge-size;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .quote {
+        font-size: $quote-size;
+        line-height: 1.4;
+        font-family: $quote-family;
+        flex: 1;
+        margin: 0;
+        background-color: $quote-background;
+        padding: 1.6em 1em 1em;
+        border-radius: 20px;
+
+        @media (max-width: dimensions.$narrow-viewport-min-width) {
+            font-size: $quote-size-narrow;
+        }
+
+        figcaption {
+            margin: 1em;
+        }
+    }
+
+    // On the top edge, across from the badge: the box grows downward to fit
+    // each quote, so the button never moves under the finger
+    .new-quote-button {
+        position: absolute;
+        top: -$button-size * 0.5;
+        right: $button-inset;
+        box-shadow: 0 0 0 $button-halo colors.$surface;
+        width: $button-size;
+        height: $button-size;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        outline: none;
+        background-color: colors.$surface-inset;
+        color: colors.$on-surface;
+        font-size: $button-icon-size;
+        cursor: pointer;
+        transition: background-color 0.5s;
+
+        @include focus.ring;
+
+        &:hover,
+        &:focus {
+            background-color: colors.$hover-background;
+        }
+
+        @include pressed.pressed;
+    }
+}

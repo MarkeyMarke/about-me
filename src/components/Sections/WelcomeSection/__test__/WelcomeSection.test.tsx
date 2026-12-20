@@ -78,6 +78,16 @@ describe('WelcomeSection', () => {
         expect(profilePicture()).not.toHaveAttribute('aria-busy');
     });
 
+    test('show a quote of the day instead of Mark Twain', async () => {
+        await renderSection();
+
+        expect(screen.queryByText(/Mark Twain/)).not.toBeInTheDocument();
+        expect(screen.getByText('Quote of the day')).toBeInTheDocument();
+        expect(
+            screen.getByRole('button', { name: 'New quote' }),
+        ).toBeInTheDocument();
+    });
+
     test('link to LinkedIn, GitHub and email', async () => {
         await renderSection();
 

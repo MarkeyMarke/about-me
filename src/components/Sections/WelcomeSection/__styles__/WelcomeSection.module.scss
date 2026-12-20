@@ -1,11 +1,5 @@
-@use 'src/constants/scss/primitives';
 @use 'src/constants/scss/colors' as colors;
 @use 'src/constants/scss/deviceDimensions' as dimensions;
-
-$quote-family: primitives.$font-georgia;
-$quote-size: 26px;
-$quote-size-narrow: primitives.$font-size-20;
-$quote-background: primitives.$blue-650;
 
 .welcome-page-section {
     display: flex;
@@ -37,24 +31,6 @@ $quote-background: primitives.$blue-650;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-            }
-        }
-
-        .quote {
-            font-size: $quote-size;
-            line-height: 1.4;
-            font-family: $quote-family;
-            margin: 0;
-            background-color: $quote-background;
-            padding: 1em;
-            border-radius: 20px;
-
-            @media (max-width: dimensions.$narrow-viewport-min-width) {
-                font-size: $quote-size-narrow;
-            }
-
-            figcaption {
-                margin: 1em;
             }
         }
     }
