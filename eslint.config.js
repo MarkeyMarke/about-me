@@ -44,6 +44,45 @@ export default [
         eslintReact.configs['strict-type-checked'],
         eslintReact.configs['disable-conflict-eslint-plugin-react'],
     ].map((config) => ({ ...config, files: appFiles })),
+    {
+        // One rule per check: each rule here is off because another rule that
+        // is on already catches everything it does.
+        rules: {
+            // @eslint-react has the same checks as these React Hooks rules,
+            // and also follows setState through helper functions. React Hooks
+            // keeps the checks only it has (refs, immutability, globals...).
+            'react-hooks/rules-of-hooks': 'off',
+            'react-hooks/exhaustive-deps': 'off',
+            'react-hooks/static-components': 'off',
+            'react-hooks/use-memo': 'off',
+            'react-hooks/void-use-memo': 'off',
+            'react-hooks/purity': 'off',
+            'react-hooks/set-state-in-effect': 'off',
+            'react-hooks/set-state-in-render': 'off',
+            'react-hooks/error-boundaries': 'off',
+            'react-hooks/unsupported-syntax': 'off',
+            // Covered by @eslint-react/static-components
+            '@eslint-react/no-nested-component-definitions': 'off',
+            // Covered by @eslint-react/no-unused-props
+            'react/no-unused-prop-types': 'off',
+            // Covered by @eslint-react/no-class-component
+            'react/prefer-stateless-function': 'off',
+            // Covered by core no-script-url, which checks every string
+            '@eslint-react/dom-no-script-url': 'off',
+            // Covered by @eslint-react/dom-no-dangerously-set-innerhtml
+            '@eslint-react/dom-no-dangerously-set-innerhtml-with-children':
+                'off',
+            // Deprecated in favour of core no-loss-of-precision
+            '@typescript-eslint/no-loss-of-precision': 'off',
+        },
+    },
+    {
+        files: appFiles,
+        rules: {
+            // An effect missing a dependency reads stale values: a bug, not style
+            '@eslint-react/exhaustive-deps': 'error',
+        },
+    },
     // Tests use Testing Library and jest-dom the way they're meant to: by what
     // people and screen readers can observe, not the page's HTML structure.
     { ...testingLibrary.configs['flat/react'], files: ['src/**/__test__/**'] },
