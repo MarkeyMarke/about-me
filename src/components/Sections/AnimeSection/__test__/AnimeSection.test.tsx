@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnimeSection } from '../AnimeSection';
 import { useTabsLayout } from '../useTabsLayout';
-import { useAnimeStats } from '../useAnimeStats';
+import { useAniListProfile } from '../useAniListProfile';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
@@ -11,7 +11,7 @@ import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
 import styles from '../__styles__/AnimeSection.module.scss';
 
 vi.mock('../useTabsLayout');
-vi.mock('../useAnimeStats');
+vi.mock('../useAniListProfile');
 
 const { small } = tabStyles as Record<'small', string>;
 const { placeholder } = styles as Record<'placeholder', string>;
@@ -37,7 +37,7 @@ const statsParagraph = () =>
 describe('AnimeSection', () => {
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
-        vi.mocked(useAnimeStats).mockReturnValue({
+        vi.mocked(useAniListProfile).mockReturnValue({
             loading: false,
             stats: ANIME_STATS_FALLBACK,
         });
@@ -62,7 +62,7 @@ describe('AnimeSection', () => {
     });
 
     test('show the statistics in the paragraph', () => {
-        vi.mocked(useAnimeStats).mockReturnValue({
+        vi.mocked(useAniListProfile).mockReturnValue({
             loading: false,
             stats: {
                 count: 1234,
@@ -81,7 +81,7 @@ describe('AnimeSection', () => {
     });
 
     test('show a placeholder while the statistics load', () => {
-        vi.mocked(useAnimeStats).mockReturnValue({
+        vi.mocked(useAniListProfile).mockReturnValue({
             loading: true,
             stats: ANIME_STATS_FALLBACK,
         });

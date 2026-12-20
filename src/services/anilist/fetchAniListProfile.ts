@@ -19,7 +19,7 @@ const isNumber = (value: unknown): value is number =>
     typeof value === 'number' && Number.isFinite(value);
 
 /** Mark's current anime totals from AniList. Rejects on any problem. */
-export const fetchAnimeStats = async (
+export const fetchAniListProfile = async (
     signal: AbortSignal,
 ): Promise<AnimeStats> => {
     const response = await fetch(ANILIST_API_URL, {

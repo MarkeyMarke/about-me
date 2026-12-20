@@ -1,4 +1,4 @@
-import { fetchAnimeStats } from '../fetchAnimeStats';
+import { fetchAniListProfile } from '../fetchAniListProfile';
 
 const stats = { count: 820, episodesWatched: 9715, minutesWatched: 238023 };
 
@@ -14,11 +14,11 @@ const stubFetch = (status: number, body: unknown) => {
 
 const signal = () => new AbortController().signal;
 
-describe('fetchAnimeStats', () => {
+describe('fetchAniListProfile', () => {
     test("return Mark's anime statistics", async () => {
         stubFetch(200, { data: { User: { statistics: { anime: stats } } } });
 
-        await expect(fetchAnimeStats(signal())).resolves.toEqual(stats);
+        await expect(fetchAniListProfile(signal())).resolves.toEqual(stats);
     });
 
     test("ask AniList for FiNalStaR's statistics", async () => {
@@ -27,7 +27,7 @@ describe('fetchAnimeStats', () => {
         });
         const abortSignal = signal();
 
-        await fetchAnimeStats(abortSignal);
+        await fetchAniListProfile(abortSignal);
 
         const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
         expect(url).toBe('https://graphql.anilist.co');
@@ -39,13 +39,13 @@ describe('fetchAnimeStats', () => {
     test('fail on an error status', async () => {
         stubFetch(500, {});
 
-        await expect(fetchAnimeStats(signal())).rejects.toThrow(/500/);
+        await expect(fetchAniListProfile(signal())).rejects.toThrow(/500/);
     });
 
     test('fail when AniList answers with errors', async () => {
         stubFetch(200, { errors: [{ message: 'Too Many Requests' }] });
 
-        await expect(fetchAnimeStats(signal())).rejects.toThrow(
+        await expect(fetchAniListProfile(signal())).rejects.toThrow(
             /Too Many Requests/,
         );
     });
@@ -53,7 +53,7 @@ describe('fetchAnimeStats', () => {
     test('fail when the user is missing', async () => {
         stubFetch(200, { data: { User: null } });
 
-        await expect(fetchAnimeStats(signal())).rejects.toThrow();
+        await expect(fetchAniListProfile(signal())).rejects.toThrow();
     });
 
     test('fail when a number is missing or not a number', async () => {
@@ -67,6 +67,6 @@ describe('fetchAnimeStats', () => {
             },
         });
 
-        await expect(fetchAnimeStats(signal())).rejects.toThrow();
+        await expect(fetchAniListProfile(signal())).rejects.toThrow();
     });
 });

@@ -1,11 +1,11 @@
 import { act, render, screen } from '@testing-library/react';
-import { useAnimeStats } from '../useAnimeStats';
+import { useAniListProfile } from '../useAniListProfile';
 
 const fallback = { count: 820, episodesWatched: 9715, minutesWatched: 238023 };
 const live = { count: 900, episodesWatched: 10000, minutesWatched: 250000 };
 
 function Probe() {
-    const { loading, stats } = useAnimeStats(fallback);
+    const { loading, stats } = useAniListProfile(fallback);
     return <p>{`${loading ? 'loading' : 'done'} ${stats.count}`}</p>;
 }
 
@@ -36,7 +36,7 @@ const stall = () => {
     return signals;
 };
 
-describe('useAnimeStats', () => {
+describe('useAniListProfile', () => {
     afterEach(() => {
         vi.useRealTimers();
     });

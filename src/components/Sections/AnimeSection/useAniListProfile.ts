@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchAnimeStats } from '../../../services/anilist';
+import { fetchAniListProfile } from '../../../services/anilist';
 import type { AnimeStats } from '../../../types';
 
 // How long the paragraph may show its placeholder before giving up on AniList
@@ -10,7 +10,7 @@ const STATS_TIMEOUT_MS = 3000;
  * live numbers; on any failure, or no answer within 3 seconds, the fallback.
  * It settles once, so the paragraph's text never changes after it appears.
  */
-export const useAnimeStats = (
+export const useAniListProfile = (
     fallback: AnimeStats,
 ): { loading: boolean; stats: AnimeStats } => {
     const [result, setResult] = useState({ loading: true, stats: fallback });
@@ -29,7 +29,7 @@ export const useAnimeStats = (
             settle(fallback);
         }, STATS_TIMEOUT_MS);
 
-        fetchAnimeStats(controller.signal)
+        fetchAniListProfile(controller.signal)
             .then(settle, () => {
                 settle(fallback);
             })

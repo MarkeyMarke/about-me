@@ -17,7 +17,7 @@ import {
 } from '../../../services/anilist';
 import type { AnimeTab } from '../../../types';
 import { GenreSelect } from './GenreSelect';
-import { useAnimeStats } from './useAnimeStats';
+import { useAniListProfile } from './useAniListProfile';
 import { useTabsLayout } from './useTabsLayout';
 import { toCover } from './utils/toCover';
 import styles from './__styles__/AnimeSection.module.scss';
@@ -70,7 +70,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             )
             ?.focus();
     }, [layout]);
-    const { loading, stats } = useAnimeStats(ANIME_STATS_FALLBACK);
+    const { loading, stats } = useAniListProfile(ANIME_STATS_FALLBACK);
     const { shows, episodes, days } = formatAnimeStats(stats);
     const selectedTab =
         FAVORITE_ANIME_TABS.find(({ id }) => id === selectedId) ?? defaultTab;
