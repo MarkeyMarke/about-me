@@ -34,3 +34,6 @@ yarn-error.log*
 .env
 .env.*
 !.env.example
+
+# Claude Code worktrees (separate checkouts for parallel work)
+/.claude/worktrees/
