@@ -130,6 +130,8 @@ describe('QuoteOfTheDay', () => {
 
         const figure = screen.getByRole('figure');
         expect(figure).toHaveAttribute('aria-live', 'polite');
+        // The whole quote and credit are read, not only the parts that changed
+        expect(figure).toHaveAttribute('aria-atomic', 'true');
         expect(figure).toHaveTextContent(quoteAfter(QUOTES, 1).text);
     });
 

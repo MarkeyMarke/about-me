@@ -5,12 +5,16 @@ import { createSeededRandom } from './createSeededRandom';
 function shuffleForPass(count: number, pass: number): number[] {
     const random = createSeededRandom(pass);
 
-    return Array.from({ length: count }, (_, index) => ({
-        index,
-        key: random(),
-    }))
-        .toSorted((a, b) => a.key - b.key)
-        .map(({ index }) => index);
+    return (
+        Array.from({ length: count }, (_, index) => ({
+            index,
+            key: random(),
+        }))
+            // sort, not toSorted: the array is new, and toSorted is missing in
+            // browsers from before 2023
+            .sort((a, b) => a.key - b.key)
+            .map(({ index }) => index)
+    );
 }
 
 /**

@@ -18,14 +18,15 @@ $button-inset: 12px;
 // The box keeps one height whatever the quote, so the page never jumps.
 // These heights are sized for the agreed caps, MAX_QUOTE_LENGTH (160) and
 // MAX_QUOTE_CREDIT_LENGTH (60) in src/constants/data/favoriteQuotes.ts:
-// measured in a browser with a 160-character sentence and a 60-character
-// credit, at the narrowest width of each layout (320px for narrow; 900px and
-// just above the desktop breakpoint, 1200px, for wide). Raising a cap means
-// re-measuring both here and updating them together. Shorten a long quote
-// instead. It's a minimum, so an unusually wide quote grows the box rather
-// than spilling out of it.
-$reserved-height-narrow: 430px;
-$reserved-height-wide: 415px;
+// measured in a browser with a sentence and a credit at about those lengths,
+// at the narrowest width of each layout (320px for narrow; 900px and just
+// above the desktop breakpoint, 1200px, for wide). They needed 428px and
+// 411px; each value adds one line of headroom for quotes with longer words.
+// Raising a cap means re-measuring both here and updating them together.
+// Shorten a long quote instead. It's a minimum, so an unusually wide quote
+// grows the box rather than spilling out of it.
+$reserved-height-narrow: 460px;
+$reserved-height-wide: 450px;
 
 .quote-of-the-day {
     position: relative;

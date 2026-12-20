@@ -26,7 +26,11 @@ export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
             <span className={styles.badge}>
                 {isToday ? "Today's quote" : 'Bonus quote'}
             </span>
-            <figure className={styles.quote} aria-live="polite">
+            <figure
+                className={styles.quote}
+                aria-live="polite"
+                aria-atomic="true"
+            >
                 <blockquote>{text}</blockquote>
                 <figcaption>
                     &mdash; {character},{' '}

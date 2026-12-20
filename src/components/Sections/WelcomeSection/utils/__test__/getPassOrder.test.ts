@@ -28,4 +28,17 @@ describe('getPassOrder', () => {
             });
         });
     });
+
+    // toSorted is missing in browsers from before 2023, which would blank the page
+    test('works without Array.prototype.toSorted', () => {
+        const expected = getPassOrder(25, 9);
+        const toSorted = vi
+            .spyOn(Array.prototype, 'toSorted')
+            .mockImplementation(() => {
+                throw new TypeError('toSorted is not a function');
+            });
+
+        expect(getPassOrder(25, 9)).toEqual(expected);
+        toSorted.mockRestore();
+    });
 });
