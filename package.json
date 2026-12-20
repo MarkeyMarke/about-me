@@ -10,7 +10,7 @@
   "scripts": {
     "start": "vite",
     "preview": "npm run build && vite preview",
-    "check": "npm run typecheck && npm run lint && npm run lint:styles && npm run lint:markdown && npm run format:check",
+    "check": "npm run typecheck && npm run lint && npm run lint:styles && npm run lint:markdown && npm run lint:html && npm run format:check",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
@@ -18,8 +18,9 @@
     "lint": "eslint src scripts eslint vite.config.ts eslint.config.js stylelint.config.js --max-warnings 0",
     "lint:styles": "stylelint \"src/**/*.scss\" --max-warnings 0",
     "lint:markdown": "markdownlint-cli2",
-    "format:check": "prettier --check \"src/**/*.scss\" \"**/*.md\"",
-    "format": "prettier --write \"src/**/*.scss\" \"**/*.md\"",
+    "lint:html": "html-validate index.html",
+    "format:check": "prettier --check \"src/**/*.scss\" \"**/*.md\" index.html",
+    "format": "prettier --write \"src/**/*.scss\" \"**/*.md\" index.html",
     "build": "tsc -b && vite build"
   },
   "dependencies": {
@@ -62,6 +63,7 @@
     "eslint-plugin-testing-library": "7.16.3",
     "eslint-plugin-unicorn": "65.0.1",
     "globals": "17.15.0",
+    "html-validate": "11.29.0",
     "jsdom": "31.3.0",
     "markdownlint-cli2": "0.25.0",
     "prettier": "3.10.3",
