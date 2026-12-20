@@ -42,15 +42,19 @@ describe('useTabsLayout', () => {
     beforeEach(() => {
         room = 1200;
         tabWidths = { regular: 1068, small: 830 };
+        // Like a browser, clientWidth rounds to whole pixels
         vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(
             function getWidth(this: Element) {
                 return this.getAttribute('data-testid') === 'container'
-                    ? room
+                    ? Math.round(room)
                     : 0;
             },
         );
         vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
             function getRect(this: Element) {
+                if (this.getAttribute('data-testid') === 'container') {
+                    return new DOMRect(0, 0, room, 400);
+                }
                 const size =
                     this.closest('[role="tablist"]')?.getAttribute('data-size');
                 // Each of the two tabs takes half of the tab list's width
@@ -76,6 +80,7 @@ describe('useTabsLayout', () => {
         Object.defineProperty(document, 'fonts', {
             configurable: true,
             value: {
+                status: 'loading',
                 ready: new Promise<void>((resolve) => {
                     resolveFonts = resolve;
                 }),
@@ -117,6 +122,28 @@ describe('useTabsLayout', () => {
             resolveFonts();
             await Promise.resolve();
         });
+
+        expect(screen.getByText('small')).toBeInTheDocument();
+    });
+
+    test('skip measuring again when the web fonts had already loaded', async () => {
+        Object.defineProperty(document, 'fonts', {
+            configurable: true,
+            value: { status: 'loaded', ready: Promise.resolve() },
+        });
+        render(<Probe />);
+
+        tabWidths = { regular: 1300, small: 1000 };
+        await act(async () => {
+            await Promise.resolve();
+        });
+
+        expect(screen.getByText('regular')).toBeInTheDocument();
+    });
+
+    test('not count tabs as fitting when they overflow by a fraction of a pixel', () => {
+        room = 1067.6;
+        render(<Probe />);
 
         expect(screen.getByText('small')).toBeInTheDocument();
     });

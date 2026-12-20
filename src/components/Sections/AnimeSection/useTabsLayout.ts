@@ -43,8 +43,10 @@ export const useTabsLayout = (
         if (!container) {
             return undefined;
         }
+        // Not clientWidth: it rounds, so tabs that overflow by a fraction of
+        // a pixel would count as fitting
         const updateRoom = () => {
-            setRoom(container.clientWidth);
+            setRoom(container.getBoundingClientRect().width);
         };
         updateRoom();
         const observer = new ResizeObserver(updateRoom);
@@ -55,8 +57,9 @@ export const useTabsLayout = (
     }, [containerRef]);
 
     useEffect(() => {
-        // Browsers all have document.fonts; the test environment doesn't
-        if (!('fonts' in document)) {
+        // Browsers all have document.fonts; the test environment doesn't.
+        // Fonts that had loaded before the first measure need no second one.
+        if (!('fonts' in document) || document.fonts.status === 'loaded') {
             return undefined;
         }
         let mounted = true;
