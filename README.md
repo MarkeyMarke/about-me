@@ -15,19 +15,28 @@ npm start
 
 ## Scripts
 
-| Command                | What it does                                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes               |
-| `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                      |
-| `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging  |
-| `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier |
-| `npm run typecheck`    | Type-checks with TypeScript only                                                                            |
-| `npm run lint`         | Lints with ESLint only, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files          |
-| `npm run format:check` | Checks that the SCSS files are formatted with Prettier, without changing them                               |
-| `npm run format`       | Formats the SCSS files with Prettier                                                                        |
-| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                         |
-| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                        |
-| `npm run build`        | Type-checks, then builds the production site into `build/`                                                  |
+| Command                | What it does                                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                          |
+| `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                                 |
+| `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging             |
+| `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier            |
+| `npm run typecheck`    | Type-checks with TypeScript only                                                                                       |
+| `npm run lint`         | Lints `src` and `scripts` with ESLint only, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files |
+| `npm run format:check` | Checks that the SCSS files are formatted with Prettier, without changing them                                          |
+| `npm run format`       | Formats the SCSS files with Prettier                                                                                   |
+| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                    |
+| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                                   |
+| `npm run build`        | Type-checks, then builds the production site into `build/`                                                             |
+| `npm run anime:update` | Refreshes the Anime section's saved data from AniList (see below)                                                      |
+
+## Anime section data
+
+The Anime section shows favorite anime by genre, my AniList statistics and my AniList avatar.
+
+- **Which anime show:** the picks for each genre tab are in `scripts/favoriteAnime/picks.ts`. Edit that file, then run `npm run anime:update`.
+- **What the update does:** it reads my list from AniList and checks the picks (10 per tab, no duplicates, no adult titles, each one scored on my list). Then it orders the covers by my score and the tabs by their average score, and writes `src/constants/favoriteAnime.ts`. It also downloads my avatar into `src/images/anilistAvatar.<type>` and prints anime I rated highly that aren't picked yet. If anything fails, it explains why and changes nothing. Don't edit `favoriteAnime.ts` by hand: the next update overwrites it.
+- **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved by the last update.
 
 ## Continuous Integration and deployment
 
