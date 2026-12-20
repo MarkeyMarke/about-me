@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'sass:string';
 @use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
@@ -7,8 +8,9 @@
 
 $label-size: 14px;
 $select-hover: primitives.$navy-950;
-// The arrow is an SVG in a data URI, where # has to be written as %23
-$chevron-color: '%23' + string.slice('#{primitives.$white}', 2);
+// The arrow is an SVG in a data URI, where # has to be written as %23.
+// ie-hex-str always gives #AARRGGBB, whatever form the colour is written in.
+$chevron-color: '%23' + string.slice(color.ie-hex-str(primitives.$white), 4);
 $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='#{$chevron-color}' stroke-width='2'/%3E%3C/svg%3E");
 
 .genre-select {
