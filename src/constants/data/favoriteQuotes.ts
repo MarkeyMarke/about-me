@@ -11,10 +11,11 @@ import { getSteamStoreUrl } from '../../services/steam';
     $reserved-height-wide in
     src/components/Sections/WelcomeSection/__styles__/QuoteOfTheDay.module.scss.
 
-    Raising a cap means re-checking both heights in a browser with a worst-case
-    sample (the longest allowed text in wide letters, and the longest credit)
-    at 320px wide and just above the narrow breakpoint (881px), then updating
-    both together. A quote that's too long should be shortened or left out,
+    Raising a cap means re-measuring both heights in a browser with a
+    worst-case sample (a sentence as long as the text cap, and a credit as
+    long as the credit cap) at the narrowest width of each layout (320px for
+    the narrow one; 900px and 1200px for the wide one), then updating both
+    together. A quote that's too long should be shortened or left out,
     not fixed by raising the cap.
 */
 export const MAX_QUOTE_LENGTH = 160;

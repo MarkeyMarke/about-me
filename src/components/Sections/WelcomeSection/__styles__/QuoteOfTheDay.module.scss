@@ -15,12 +15,27 @@ $button-size: 48px;
 $button-icon-size: 26px;
 $button-inset: 12px;
 
-// Placeholders until the box height is measured in a browser
-$reserved-height-narrow: auto;
-$reserved-height-wide: auto;
+// The box keeps one height whatever the quote, so the page never jumps.
+// These heights are sized for the agreed caps, MAX_QUOTE_LENGTH (160) and
+// MAX_QUOTE_CREDIT_LENGTH (60) in src/constants/data/favoriteQuotes.ts:
+// measured in a browser with a 160-character sentence and a 60-character
+// credit, at the narrowest width of each layout (320px for narrow; 900px and
+// just above the desktop breakpoint, 1200px, for wide). Raising a cap means
+// re-measuring both here and updating them together. Shorten a long quote
+// instead. It's a minimum, so an unusually wide quote grows the box rather
+// than spilling out of it.
+$reserved-height-narrow: 430px;
+$reserved-height-wide: 415px;
 
 .quote-of-the-day {
     position: relative;
+    // A fixed width, not one that follows the text, so the photo and the
+    // button don't shift sideways when the quote changes
+    flex: 1;
+
+    @media (max-width: dimensions.$narrow-viewport-min-width) {
+        width: 100%;
+    }
 
     .badge {
         position: absolute;
