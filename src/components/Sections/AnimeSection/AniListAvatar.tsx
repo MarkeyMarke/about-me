@@ -1,42 +1,39 @@
 import { Suspense, use } from 'react';
 import { ImageLink } from '../../ImageLink';
 import {
-    SAVED_AVATAR_SOURCE_URL,
-    SAVED_AVATAR_SRC,
-} from '../../../constants/data/favoriteAnime';
-import {
     ANILIST_PROFILE_URL,
     type AniListProfile,
 } from '../../../services/anilist';
-import { useAvatarSource } from './useAvatarSource';
-
-const SAVED_AVATAR = {
-    src: SAVED_AVATAR_SRC,
-    sourceUrl: SAVED_AVATAR_SOURCE_URL,
-};
+import { getAvatarSrc } from './utils/getAvatarSrc';
 
 interface AniListAvatarProps {
     profile: Promise<AniListProfile | null>;
     className?: string;
 }
 
-type AvatarSource = ReturnType<typeof useAvatarSource>;
-
-// Without an avatar source yet, the link shimmers
+// Shimmers while loading; with no picture to show, a plain disc
 function AvatarLink({
-    avatar,
+    loading = false,
+    src,
     className,
 }: {
-    avatar?: AvatarSource;
+    loading?: boolean;
+    src?: string | null;
     className?: string;
 }) {
+    let imageStatus: 'loading' | 'missing' | 'ready' = 'ready';
+    if (loading) {
+        imageStatus = 'loading';
+    } else if (!src) {
+        imageStatus = 'missing';
+    }
+
     return (
         <ImageLink
             href={ANILIST_PROFILE_URL}
-            image={avatar?.src}
-            imageStatus={avatar?.status ?? 'loading'}
-            onImageLoad={avatar?.onLoad}
-            onImageError={avatar?.onError}
+            image={src ?? undefined}
+            imageStatus={imageStatus}
+            imageFadeIn
             imageAltText="Mark's AniList avatar"
             subText="AniList"
             imageFit="photo"
@@ -46,21 +43,18 @@ function AvatarLink({
 }
 
 function LiveAvatar({ profile, className }: AniListAvatarProps) {
-    const avatar = useAvatarSource(
-        use(profile)?.avatarUrl ?? null,
-        SAVED_AVATAR,
+    return (
+        <AvatarLink src={use(getAvatarSrc(profile))} className={className} />
     );
-
-    return <AvatarLink avatar={avatar} className={className} />;
 }
 
 /**
  * Mark's avatar, linking to his AniList profile. It shimmers until AniList
- * has answered and the chosen image has loaded.
+ * has answered and the chosen picture has loaded, then fades in.
  */
 export function AniListAvatar({ profile, className }: AniListAvatarProps) {
     return (
-        <Suspense fallback={<AvatarLink className={className} />}>
+        <Suspense fallback={<AvatarLink loading className={className} />}>
             <LiveAvatar profile={profile} className={className} />
         </Suspense>
     );

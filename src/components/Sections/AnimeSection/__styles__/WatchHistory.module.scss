@@ -1,16 +1,8 @@
+@use 'src/constants/scss/fadeIn';
 @use 'src/constants/scss/shimmer';
 
+@include fadeIn.keyframes;
 @include shimmer.keyframes;
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
 
 // The paragraph's own text, drawn as bars: each line wraps exactly where
 // the real text will, so nothing moves when the text appears
@@ -29,9 +21,5 @@
 }
 
 .stats-text {
-    animation: fade-in 0.25s ease-out;
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
+    @include fadeIn.fade-in;
 }

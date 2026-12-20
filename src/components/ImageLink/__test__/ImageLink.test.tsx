@@ -1,10 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { ImageLink } from '../ImageLink';
 import sjsuLogo from '../../../images/sjsuLogo.png';
 import styles from '../__styles__/ImageLink.module.scss';
 
-const { photo, loading, missing, waiting } = styles as Record<
-    'photo' | 'loading' | 'missing' | 'waiting',
+const { photo, loading, missing, fadeIn } = styles as Record<
+    'photo' | 'loading' | 'missing' | 'fadeIn',
     string
 >;
 
@@ -47,42 +47,31 @@ describe('ImageLink', () => {
         expect(screen.getByRole('img')).not.toHaveClass(photo);
     });
 
-    test('shimmer until the image has loaded', () => {
-        const onImageLoad = vi.fn();
+    test('shimmer while there is no image yet', () => {
+        render(
+            <ImageLink
+                href="#profile"
+                imageAltText="Avatar"
+                imageStatus="loading"
+            />,
+        );
+
+        expect(
+            circleOf(screen.getByRole('link', { name: 'Avatar' })),
+        ).toHaveClass(loading);
+    });
+
+    test('fade the image in when asked', () => {
         render(
             <ImageLink
                 href="#profile"
                 image="avatar.png"
                 imageAltText="Avatar"
-                imageStatus="loading"
-                onImageLoad={onImageLoad}
-            />,
-        );
-        const link = screen.getByRole('link', { name: 'Avatar' });
-        const image = within(link).getByRole('img');
-        expect(circleOf(link)).toHaveClass(loading);
-        expect(image).toHaveClass(waiting);
-
-        fireEvent.load(image);
-
-        expect(onImageLoad).toHaveBeenCalled();
-    });
-
-    test('report an image that fails to load', () => {
-        const onImageError = vi.fn();
-        render(
-            <ImageLink
-                href="#profile"
-                image="broken.png"
-                imageAltText="Avatar"
-                imageStatus="loading"
-                onImageError={onImageError}
+                imageFadeIn
             />,
         );
 
-        fireEvent.error(screen.getByRole('img'));
-
-        expect(onImageError).toHaveBeenCalled();
+        expect(screen.getByRole('img')).toHaveClass(fadeIn);
     });
 
     test('keep the link named while no image is chosen yet', () => {
@@ -115,13 +104,11 @@ describe('ImageLink', () => {
         expect(circleOf(link)).not.toHaveClass(loading);
     });
 
-    test('show a ready image without waiting', () => {
+    test('show an image without fading it in by default', () => {
         render(
             <ImageLink href="#anHref" image={sjsuLogo} imageAltText="Logo" />,
         );
 
-        const image = screen.getByRole('img');
-        expect(image).not.toHaveClass(waiting);
-        expect(image).not.toHaveAttribute('class');
+        expect(screen.getByRole('img')).not.toHaveAttribute('class');
     });
 });

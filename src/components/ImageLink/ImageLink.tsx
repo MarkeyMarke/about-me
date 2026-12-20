@@ -11,13 +11,10 @@ interface ImageLinkProps {
     className?: string;
     /** 'logo' keeps the whole image inside the circle; 'photo' fills it */
     imageFit?: 'logo' | 'photo';
-    /**
-     * 'loading' shimmers the circle and keeps the image hidden until it has
-     * loaded; 'missing' shows a plain disc instead of the image.
-     */
+    /** 'loading' shimmers the circle; 'missing' shows a plain disc instead */
     imageStatus?: 'ready' | 'loading' | 'missing';
-    onImageLoad?: () => void;
-    onImageError?: () => void;
+    /** Fades the image in when it appears, after something loaded it */
+    imageFadeIn?: boolean;
 }
 
 export function ImageLink({
@@ -28,10 +25,9 @@ export function ImageLink({
     className,
     imageFit = 'logo',
     imageStatus = 'ready',
-    onImageLoad,
-    onImageError,
+    imageFadeIn = false,
 }: ImageLinkProps) {
-    const showImage = image !== undefined && imageStatus !== 'missing';
+    const showImage = image !== undefined && imageStatus === 'ready';
 
     return (
         <div className={cn(styles.imageLinkContainer, className)}>
@@ -53,11 +49,9 @@ export function ImageLink({
                             className={
                                 cn(
                                     imageFit === 'photo' && styles.photo,
-                                    imageStatus === 'loading' && styles.waiting,
+                                    imageFadeIn && styles.fadeIn,
                                 ) || undefined
                             }
-                            onLoad={onImageLoad}
-                            onError={onImageError}
                         />
                     ) : (
                         // Names the link while there's no image to carry the alt text

@@ -16,6 +16,10 @@ import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
 import watchHistoryStyles from '../__styles__/WatchHistory.module.scss';
 
 vi.mock('../useTabsLayout');
+// Pictures load at once; the test environment never loads images
+vi.mock('../utils/loadImage', () => ({
+    loadImage: () => Promise.resolve(true),
+}));
 vi.mock('../../../../services/anilist', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../services/anilist')>()),
     getAniListProfile: vi.fn(),
@@ -47,7 +51,10 @@ const renderSection = async () => {
     let result: ReturnType<typeof render> | undefined;
     await act(async () => {
         result = render(<AnimeSection sectionRef={{ current: null }} />);
-        await Promise.resolve();
+        // Lets answered promises (AniList, then the avatar picture) settle
+        await new Promise((resolve) => {
+            setTimeout(resolve, 0);
+        });
     });
     if (!result) {
         throw new Error('The section did not render');

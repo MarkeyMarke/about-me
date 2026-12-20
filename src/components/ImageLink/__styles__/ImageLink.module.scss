@@ -2,8 +2,10 @@
 @use 'src/constants/scss/colors' as colors;
 @use 'src/constants/scss/fonts' as fonts;
 @use 'src/constants/scss/pressed';
+@use 'src/constants/scss/fadeIn';
 @use 'src/constants/scss/shimmer';
 
+@include fadeIn.keyframes;
 @include shimmer.keyframes;
 
 $overlay: primitives.$black;
@@ -79,15 +81,8 @@ $overlay: primitives.$black;
                 margin: 0 auto;
                 height: 80%;
                 width: auto;
-                // Fades the image in once it has loaded
-                transition: opacity 0.25s ease-out;
-
-                @media (prefers-reduced-motion: reduce) {
-                    transition: none;
-                }
-
-                &.waiting {
-                    opacity: 0;
+                &.fade-in {
+                    @include fadeIn.fade-in;
                 }
 
                 &.photo {
