@@ -1,21 +1,9 @@
-@use 'src/constants/primitives';
 @use 'src/constants/colors' as colors;
 @use 'src/constants/deviceDimensions' as dimensions;
 @use 'src/constants/fonts' as fonts;
+@use 'src/constants/shimmer';
 
-// The loading placeholder: bars with a lighter band sweeping across
-$placeholder-bar: colors.$surface-inset;
-$placeholder-shimmer: primitives.$blue-400;
-
-@keyframes shimmer {
-    from {
-        background-position: 100% 0;
-    }
-
-    to {
-        background-position: 0 0;
-    }
-}
+@include shimmer.keyframes;
 
 @keyframes fade-in {
     from {
@@ -52,18 +40,11 @@ $placeholder-shimmer: primitives.$blue-400;
     // the real text will, so nothing moves when the text appears
     .placeholder {
         color: transparent;
-        background: linear-gradient(
-                90deg,
-                $placeholder-bar 30%,
-                $placeholder-shimmer 50%,
-                $placeholder-bar 70%
-            )
-            0 0 / 300% 100%;
         border-radius: 4px;
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
         user-select: none;
-        animation: shimmer 1.4s linear infinite;
+        @include shimmer.shimmer;
 
         a {
             color: transparent;
@@ -76,7 +57,6 @@ $placeholder-shimmer: primitives.$blue-400;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .placeholder,
         .stats-text {
             animation: none;
         }

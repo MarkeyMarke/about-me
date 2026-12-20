@@ -1,0 +1,30 @@
+@use 'src/constants/colors' as colors;
+
+// The loading look: a placeholder with a lighter band sweeping across it.
+// Include `keyframes` once at the top level of a module that uses `shimmer`.
+@mixin keyframes {
+    @keyframes shimmer {
+        from {
+            background-position: 100% 0;
+        }
+
+        to {
+            background-position: 0 0;
+        }
+    }
+}
+
+@mixin shimmer {
+    background: linear-gradient(
+            90deg,
+            colors.$placeholder 30%,
+            colors.$placeholder-shimmer 50%,
+            colors.$placeholder 70%
+        )
+        0 0 / 300% 100%;
+    animation: shimmer 1.4s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}

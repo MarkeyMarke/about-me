@@ -17,6 +17,9 @@ $on-surface: primitives.$white;
 $heading-underline: primitives.$white;
 // The round frame around profile and logo images
 $image-frame: primitives.$white;
+// Content that is still loading, and the lighter band that sweeps across it
+$placeholder: $surface-inset;
+$placeholder-shimmer: primitives.$blue-400;
 // Drop shadows under the nav, sections and cards
 $shadow: primitives.$black;
 
