@@ -19,11 +19,13 @@ describe('App', () => {
 
         expect(screen.getByRole('main')).toBeInTheDocument();
         expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-        ['Experience', 'Dungeons & Dragons', 'Video Games'].forEach((name) => {
-            expect(
-                screen.getByRole('heading', { level: 2, name }),
-            ).toBeInTheDocument();
-        });
+        ['Experience', 'Dungeons & Dragons', 'Video Games', 'Anime'].forEach(
+            (name) => {
+                expect(
+                    screen.getByRole('heading', { level: 2, name }),
+                ).toBeInTheDocument();
+            },
+        );
     });
 
     test('scroll to the section in the URL on load', () => {

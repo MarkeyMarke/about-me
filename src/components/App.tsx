@@ -5,6 +5,7 @@ import { WelcomeSection } from './Sections/WelcomeSection';
 import { ExperienceSection } from './Sections/ExperienceSection';
 import { DNDSection } from './Sections/DNDSection';
 import { GameDevSection } from './Sections/GameDevSection';
+import { AnimeSection } from './Sections/AnimeSection';
 import { AnimatedWallpaper } from './AnimatedWallpaper';
 // Loaded after the components' styles, like the old App.scss, so the cascade
 // stays the same.
@@ -16,6 +17,7 @@ export function App() {
     const expRef = useRef<HTMLElement>(null);
     const dndRef = useRef<HTMLElement>(null);
     const gameDevRef = useRef<HTMLElement>(null);
+    const animeRef = useRef<HTMLElement>(null);
 
     // Scrollspy's types predate React 19's, where a ref's value can be null.
     const sectionRefs = [
@@ -23,6 +25,7 @@ export function App() {
         expRef,
         dndRef,
         gameDevRef,
+        animeRef,
     ] as RefObject<Element>[];
 
     useEffect(() => {
@@ -51,6 +54,7 @@ export function App() {
                             <ExperienceSection sectionRef={expRef} />
                             <DNDSection sectionRef={dndRef} />
                             <GameDevSection sectionRef={gameDevRef} />
+                            <AnimeSection sectionRef={animeRef} />
                         </main>
                     </>
                 )}

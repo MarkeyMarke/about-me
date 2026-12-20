@@ -1,0 +1,106 @@
+@use 'src/constants/primitives';
+@use 'src/constants/colors' as colors;
+@use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/fonts' as fonts;
+
+// The loading placeholder: bars with a lighter band sweeping across
+$placeholder-bar: colors.$surface-inset;
+$placeholder-shimmer: primitives.$blue-400;
+
+@keyframes shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.anime-page-section {
+    .anime-description-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        @media (max-width: dimensions.$narrow-viewport-min-width) {
+            flex-direction: column;
+
+            .anilist-link {
+                order: 2;
+            }
+        }
+
+        .description {
+            h3 {
+                margin-top: 0;
+            }
+        }
+    }
+
+    // The paragraph's own text, drawn as bars: each line wraps exactly where
+    // the real text will, so nothing moves when the text appears
+    .placeholder {
+        color: transparent;
+        background: linear-gradient(
+                90deg,
+                $placeholder-bar 30%,
+                $placeholder-shimmer 50%,
+                $placeholder-bar 70%
+            )
+            0 0 / 300% 100%;
+        border-radius: 4px;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        user-select: none;
+        animation: shimmer 1.4s linear infinite;
+
+        a {
+            color: transparent;
+            text-decoration: none;
+        }
+    }
+
+    .stats-text {
+        animation: fade-in 0.25s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .placeholder,
+        .stats-text {
+            animation: none;
+        }
+    }
+
+    .favorite-anime-container {
+        margin-top: 20px;
+
+        h3 {
+            font-size: fonts.$heading-size;
+            margin: 0 0 20px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid colors.$heading-underline;
+
+            @media (max-width: dimensions.$narrow-viewport-min-width) {
+                font-size: fonts.$heading-size-narrow;
+            }
+        }
+    }
+
+    // Holds the chosen genre's covers below the dropdown
+    .genre-panel {
+        background-color: colors.$surface-inset;
+        padding: 10px;
+        border-radius: 0 0 8px 8px;
+    }
+}
