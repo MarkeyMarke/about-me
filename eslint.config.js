@@ -9,15 +9,39 @@ import eslintReact from '@eslint-react/eslint-plugin';
 import testingLibrary from 'eslint-plugin-testing-library';
 import jestDom from 'eslint-plugin-jest-dom';
 import vitest from '@vitest/eslint-plugin';
+import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
+import regexp from 'eslint-plugin-regexp';
+import unicorn from 'eslint-plugin-unicorn';
+import node from 'eslint-plugin-n';
+import jsdoc from 'eslint-plugin-jsdoc';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
 const testFiles = ['**/__test__/**'];
+const configFiles = [
+    'vite.config.ts',
+    'knip.config.ts',
+    'eslint.config.js',
+    'stylelint.config.js',
+];
+const nodeFiles = ['scripts/**/*.ts', 'eslint/**/*.ts', ...configFiles];
 const projectRoot = import.meta.dirname;
 
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
+    // A disable comment that no longer hides a problem fails the lint, so it
+    // gets removed before it can hide the next real problem on that line.
+    { linterOptions: { reportUnusedDisableDirectives: 'error' } },
+    // Each disable comment names the rules it turns off and says why after
+    // `--`, and a block disable is closed again, so every exception is
+    // visible and explained.
+    eslintComments.recommended,
+    {
+        rules: {
+            '@eslint-community/eslint-comments/require-description': 'error',
+        },
+    },
 
     // The same rule sets the old .eslintrc.json extended, in the same order:
     // airbnb, eslint:recommended, plugin:react/recommended and
@@ -32,6 +56,51 @@ export default [
         ...config,
         files: tsFiles,
     })),
+    // Regexes that are wrong, can never match, or backtrack so much they can
+    // freeze the page, plus simpler ways to write the same regex.
+    regexp.configs['flat/recommended'],
+    {
+        // Picked from unicorn instead of its whole preset, which also renames
+        // files, bans null and abbreviations, and asks for for...of loops
+        // that the Airbnb rules forbid. These catch bugs or point to the
+        // newer built-in way of doing the same thing.
+        plugins: { unicorn },
+        rules: {
+            // Mistakes the code doesn't flag on its own
+            'unicorn/error-message': 'error',
+            'unicorn/throw-new-error': 'error',
+            'unicorn/prefer-type-error': 'error',
+            'unicorn/no-thenable': 'error',
+            'unicorn/no-invalid-fetch-options': 'error',
+            'unicorn/no-invalid-remove-event-listener': 'error',
+            'unicorn/no-await-in-promise-methods': 'error',
+            'unicorn/no-single-promise-in-promise-methods': 'error',
+            'unicorn/no-negation-in-equality-check': 'error',
+            'unicorn/no-length-as-slice-end': 'error',
+            'unicorn/no-instanceof-builtins': 'error',
+            'unicorn/no-new-array': 'error',
+            // Code that does nothing
+            'unicorn/no-useless-spread': 'error',
+            'unicorn/no-useless-length-check': 'error',
+            'unicorn/no-useless-fallback-in-spread': 'error',
+            'unicorn/no-useless-promise-resolve-reject': 'error',
+            // The newer built-in way to do the same thing
+            'unicorn/prefer-node-protocol': 'error',
+            'unicorn/prefer-at': 'error',
+            'unicorn/prefer-string-replace-all': 'error',
+            'unicorn/prefer-string-slice': 'error',
+            'unicorn/prefer-array-find': 'error',
+            'unicorn/prefer-array-some': 'error',
+            'unicorn/prefer-array-flat-map': 'error',
+            'unicorn/prefer-array-index-of': 'error',
+            'unicorn/prefer-set-has': 'error',
+            'unicorn/prefer-math-min-max': 'error',
+            'unicorn/prefer-structured-clone': 'error',
+            'unicorn/prefer-add-event-listener': 'error',
+            'unicorn/prefer-modern-dom-apis': 'error',
+            'unicorn/prefer-dom-node-text-content': 'error',
+        },
+    },
     // Rules of Hooks plus the React 19 / React Compiler checks.
     {
         plugins: { 'react-hooks': reactHooks },
@@ -44,6 +113,32 @@ export default [
         eslintReact.configs['strict-type-checked'],
         eslintReact.configs['disable-conflict-eslint-plugin-react'],
     ].map((config) => ({ ...config, files: appFiles })),
+    // Doc comments that exist are well formed: real tags, parameter names
+    // that match the function, and no types, which TypeScript already has.
+    { ...jsdoc.configs['flat/recommended-typescript-error'], files: tsFiles },
+    {
+        files: tsFiles,
+        rules: {
+            // Doc comments are prose where a name and type don't say enough,
+            // not something every function or parameter has to have.
+            'jsdoc/require-jsdoc': 'off',
+            'jsdoc/require-param': 'off',
+            'jsdoc/require-returns': 'off',
+            'jsdoc/require-property': 'off',
+        },
+    },
+    // Code that runs in Node (scripts, local lint rules, config files) only
+    // uses Node APIs that exist in the version package.json's engines allows,
+    // and none that are deprecated.
+    { ...node.configs['flat/recommended-module'], files: nodeFiles },
+    {
+        files: nodeFiles,
+        rules: {
+            // TypeScript already reports imports that don't resolve, and this
+            // rule can't follow the extensionless imports in eslint/.
+            'n/no-missing-import': 'off',
+        },
+    },
     {
         // One rule per check: each rule here is off because another rule that
         // is on already catches everything it does.
@@ -72,6 +167,13 @@ export default [
             // Covered by @eslint-react/dom-no-dangerously-set-innerhtml
             '@eslint-react/dom-no-dangerously-set-innerhtml-with-children':
                 'off',
+            // Covered by core no-useless-escape, which also checks strings
+            'regexp/no-useless-escape': 'off',
+            // Covered by import/no-extraneous-dependencies, which also checks
+            // that dev dependencies stay out of the site's code
+            'n/no-extraneous-import': 'off',
+            // Covered by linterOptions.reportUnusedDisableDirectives
+            '@eslint-community/eslint-comments/no-unused-enable': 'off',
             // Deprecated in favour of core no-loss-of-precision
             '@typescript-eslint/no-loss-of-precision': 'off',
         },
@@ -170,6 +272,27 @@ export default [
             // Optional props are typed as possibly undefined, so they don't
             // need a default. typescript-eslint flags `= undefined` defaults.
             'react/require-default-props': 'off',
+            // A switch on a union type lists every member, so adding one shows
+            // each switch that needs a new case. Only a switch on a wider type,
+            // like string, needs a default. This replaces Airbnb's
+            // default-case, whose default on a union would hide a missing case.
+            '@typescript-eslint/switch-exhaustiveness-check': [
+                'error',
+                { requireDefaultForNonUnion: true },
+            ],
+            'default-case': 'off',
+            // includes(), startsWith() and endsWith() over indexOf() checks,
+            // regex tests and slice comparisons. These use type information,
+            // so unlike unicorn's versions they skip objects whose indexOf
+            // isn't a string's or an array's.
+            '@typescript-eslint/prefer-includes': 'error',
+            '@typescript-eslint/prefer-string-starts-ends-with': 'error',
+            // verbatimModuleSyntax already makes type imports say `type`.
+            // These pick one way to write it: `import type { A }` when
+            // everything imported is a type, and `import { b, type A }` when
+            // values and types come from the same file.
+            '@typescript-eslint/no-import-type-side-effects': 'error',
+            'import/no-duplicates': ['error', { 'prefer-inline': true }],
             // Numbers read fine in template strings, like `${radius}vh`.
             '@typescript-eslint/restrict-template-expressions': [
                 'error',
@@ -266,7 +389,7 @@ export default [
     },
 
     {
-        files: ['vite.config.ts', 'eslint.config.js'],
+        files: configFiles,
         languageOptions: {
             globals: {
                 ...globals.node,
@@ -277,7 +400,7 @@ export default [
                 'error',
                 { devDependencies: true },
             ],
-            // Vite and ESLint read their config from a default export.
+            // The tools read their config from a default export.
             'import/no-default-export': 'off',
         },
     },

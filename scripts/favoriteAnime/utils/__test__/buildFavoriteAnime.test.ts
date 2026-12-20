@@ -26,7 +26,7 @@ describe('buildFavoriteAnime', () => {
             entry(99, 100, { genres: ['Other'] }),
             ...actionEntries,
         ];
-        const [seven] = entries.filter(({ media }) => media.id === 7);
+        const seven = entries.find(({ media }) => media.id === 7);
         if (seven) {
             link(seven, 'SEQUEL', 99);
         }

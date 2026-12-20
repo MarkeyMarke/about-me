@@ -12,13 +12,13 @@ export const loadImage = (src: string): Promise<boolean> =>
         const timeout = setTimeout(() => {
             resolve(false);
         }, IMAGE_TIMEOUT_MS);
-        image.onload = () => {
+        image.addEventListener('load', () => {
             clearTimeout(timeout);
             resolve(true);
-        };
-        image.onerror = () => {
+        });
+        image.addEventListener('error', () => {
             clearTimeout(timeout);
             resolve(false);
-        };
+        });
         image.src = src;
     });

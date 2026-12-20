@@ -78,13 +78,9 @@ export function SideDrawer({
     // so the browser animates the slide-in from the starting position.
     useLayoutEffect(() => {
         if (show && isMounted && !isVisible) {
-            // Reading offsetWidth makes the browser apply the hidden position
-            // before "show" is added.
-            // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+            // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- reading offsetWidth makes the browser apply the hidden position before "show" is added
             drawerRef.current?.offsetWidth;
-            // This has to run after the layout read above, so it can't move
-            // out of the effect.
-            // eslint-disable-next-line @eslint-react/set-state-in-effect
+            // eslint-disable-next-line @eslint-react/set-state-in-effect -- this has to run after the layout read above, so it can't move out of the effect
             setIsVisible(true);
         }
     }, [show, isMounted, isVisible]);
@@ -154,9 +150,7 @@ export function SideDrawer({
 
     return createPortal(
         <>
-            {/* The backdrop is a mouse convenience; Escape and the close
-                button cover keyboard users. */}
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the backdrop is a mouse convenience; Escape and the close button cover keyboard users */}
             <div
                 className={cn(
                     styles.sideDrawerBackdrop,

@@ -1,16 +1,13 @@
 import { loadImage } from '../loadImage';
 
 // Stands in for the browser's Image, which the test environment never loads
-class FakeImage {
+class FakeImage extends EventTarget {
     static last: FakeImage | undefined;
-
-    onload: (() => void) | null = null;
-
-    onerror: (() => void) | null = null;
 
     src = '';
 
     constructor() {
+        super();
         FakeImage.last = this;
     }
 }
@@ -36,7 +33,7 @@ describe('loadImage', () => {
         const loaded = loadImage('https://s4.anilist.co/avatar.png');
         expect(lastImage().src).toBe('https://s4.anilist.co/avatar.png');
 
-        lastImage().onload?.();
+        lastImage().dispatchEvent(new Event('load'));
 
         await expect(loaded).resolves.toBe(true);
     });
@@ -44,7 +41,7 @@ describe('loadImage', () => {
     test('resolve to false when the picture fails to load', async () => {
         const loaded = loadImage('https://s4.anilist.co/broken.png');
 
-        lastImage().onerror?.();
+        lastImage().dispatchEvent(new Event('error'));
 
         await expect(loaded).resolves.toBe(false);
     });

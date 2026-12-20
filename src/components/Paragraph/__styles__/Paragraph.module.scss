@@ -3,7 +3,7 @@
 @use 'src/constants/scss/deviceDimensions' as dimensions;
 
 :is(h2, h3).paragraph-title {
-    margin: 20px 0 0 0;
+    margin: 20px 0 0;
     border-bottom: 1px solid colors.$heading-underline;
     padding-bottom: 4px;
     font-size: fonts.$heading-size;

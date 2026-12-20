@@ -17,7 +17,7 @@ export interface ListEntry {
 }
 
 /** A show chosen for a tab, by AniList ID */
-export interface Pick {
+interface Pick {
     anilistId: number;
     /** Shown instead of AniList's title, for names too long for a card */
     title?: string;

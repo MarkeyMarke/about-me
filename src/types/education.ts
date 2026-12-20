@@ -1,4 +1,4 @@
-export interface EducationHonor {
+interface EducationHonor {
     id: string;
     term: string;
     description: string;
