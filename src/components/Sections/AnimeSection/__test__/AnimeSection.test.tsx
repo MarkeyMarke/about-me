@@ -1,8 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnimeSection } from '../AnimeSection';
 import { useTabsLayout } from '../useTabsLayout';
-import { useAniListProfile } from '../useAniListProfile';
+import { getAniListProfile } from '../../../../services/anilist';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
@@ -10,13 +10,22 @@ import {
     SAVED_AVATAR_SRC,
 } from '../../../../constants/favoriteAnime';
 import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
-import styles from '../__styles__/AnimeSection.module.scss';
+import watchHistoryStyles from '../__styles__/WatchHistory.module.scss';
 
 vi.mock('../useTabsLayout');
-vi.mock('../useAniListProfile');
+vi.mock('../../../../services/anilist', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../../../../services/anilist')>()),
+    getAniListProfile: vi.fn(),
+}));
+
+// AniList hasn't answered yet
+const stillLoading = () =>
+    new Promise<never>(() => {
+        // Never answers
+    });
 
 const { small } = tabStyles as Record<'small', string>;
-const { placeholder } = styles as Record<'placeholder', string>;
+const { placeholder } = watchHistoryStyles as Record<'placeholder', string>;
 
 const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
@@ -25,8 +34,18 @@ const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
 ];
 
-const renderSection = () =>
-    render(<AnimeSection sectionRef={{ current: null }} />);
+// Renders and lets an already-answered AniList request show
+const renderSection = async () => {
+    let result: ReturnType<typeof render> | undefined;
+    await act(async () => {
+        result = render(<AnimeSection sectionRef={{ current: null }} />);
+        await Promise.resolve();
+    });
+    if (!result) {
+        throw new Error('The section did not render');
+    }
+    return result;
+};
 
 // The paragraph's text is split across elements, so match on the whole <p>
 const statsParagraph = () =>
@@ -39,15 +58,11 @@ const statsParagraph = () =>
 describe('AnimeSection', () => {
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
-        vi.mocked(useAniListProfile).mockReturnValue({
-            loading: false,
-            avatarUrl: null,
-            stats: ANIME_STATS_FALLBACK,
-        });
+        vi.mocked(getAniListProfile).mockResolvedValue(null);
     });
 
-    test('render the intro', () => {
-        renderSection();
+    test('render the intro', async () => {
+        await renderSection();
 
         expect(
             screen.getByRole('heading', { name: 'Why I Watch Anime' }),
@@ -64,13 +79,9 @@ describe('AnimeSection', () => {
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
     });
 
-    test('shimmer the avatar while AniList loads', () => {
-        vi.mocked(useAniListProfile).mockReturnValue({
-            loading: true,
-            avatarUrl: null,
-            stats: ANIME_STATS_FALLBACK,
-        });
-        renderSection();
+    test('shimmer the avatar while AniList loads', async () => {
+        vi.mocked(getAniListProfile).mockReturnValue(stillLoading());
+        await renderSection();
 
         const avatarLink = screen.getByRole('link', {
             name: "Mark's AniList avatar",
@@ -78,43 +89,52 @@ describe('AnimeSection', () => {
         expect(avatarLink.querySelector('img')).not.toBeInTheDocument();
     });
 
-    test('show the saved avatar when AniList has the same one', () => {
-        vi.mocked(useAniListProfile).mockReturnValue({
-            loading: false,
+    test('show the saved avatar when AniList has the same one', async () => {
+        vi.mocked(getAniListProfile).mockResolvedValue({
             avatarUrl: SAVED_AVATAR_SOURCE_URL,
             stats: ANIME_STATS_FALLBACK,
         });
-        renderSection();
+        await renderSection();
 
         expect(
             screen.getByRole('img', { name: "Mark's AniList avatar" }),
         ).toHaveAttribute('src', SAVED_AVATAR_SRC);
     });
 
-    test('show a new avatar from AniList', () => {
-        vi.mocked(useAniListProfile).mockReturnValue({
-            loading: false,
+    test('show a new avatar from AniList', async () => {
+        vi.mocked(getAniListProfile).mockResolvedValue({
             avatarUrl: 'https://s4.anilist.co/avatar/new.png',
             stats: ANIME_STATS_FALLBACK,
         });
-        renderSection();
+        await renderSection();
 
         expect(
             screen.getByRole('img', { name: "Mark's AniList avatar" }),
         ).toHaveAttribute('src', 'https://s4.anilist.co/avatar/new.png');
     });
 
-    test('show the statistics in the paragraph', () => {
-        vi.mocked(useAniListProfile).mockReturnValue({
-            loading: false,
-            avatarUrl: null,
+    test('use the saved numbers and avatar when AniList fails', async () => {
+        vi.mocked(getAniListProfile).mockResolvedValue(null);
+        await renderSection();
+
+        expect(statsParagraph()).toHaveTextContent(
+            "I've logged more than 800 anime and about 9,700 episodes on AniList, which works out to roughly 165 days of watching.",
+        );
+        expect(
+            screen.getByRole('img', { name: "Mark's AniList avatar" }),
+        ).toHaveAttribute('src', SAVED_AVATAR_SRC);
+    });
+
+    test('show the statistics in the paragraph', async () => {
+        vi.mocked(getAniListProfile).mockResolvedValue({
+            avatarUrl: SAVED_AVATAR_SOURCE_URL,
             stats: {
                 count: 1234,
                 episodesWatched: 12345,
                 minutesWatched: 288000,
             },
         });
-        renderSection();
+        await renderSection();
 
         expect(statsParagraph()).toHaveTextContent(
             "I've logged more than 1,200 anime and about 12,300 episodes on AniList, which works out to roughly 200 days of watching.",
@@ -124,13 +144,9 @@ describe('AnimeSection', () => {
         ).not.toBeInTheDocument();
     });
 
-    test('show a placeholder while the statistics load', () => {
-        vi.mocked(useAniListProfile).mockReturnValue({
-            loading: true,
-            avatarUrl: null,
-            stats: ANIME_STATS_FALLBACK,
-        });
-        renderSection();
+    test('show a placeholder while the statistics load', async () => {
+        vi.mocked(getAniListProfile).mockReturnValue(stillLoading());
+        await renderSection();
 
         const paragraph = statsParagraph();
         expect(
@@ -147,8 +163,8 @@ describe('AnimeSection', () => {
         ).not.toBeInTheDocument();
     });
 
-    test('show the first genre in tabs when they fit', () => {
-        renderSection();
+    test('show the first genre in tabs when they fit', async () => {
+        await renderSection();
 
         const tabList = screen.getByRole('tablist', {
             name: 'Favorite anime by genre',
@@ -172,9 +188,9 @@ describe('AnimeSection', () => {
         expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
     });
 
-    test('use small tabs when only those fit', () => {
+    test('use small tabs when only those fit', async () => {
         vi.mocked(useTabsLayout).mockReturnValue('small');
-        renderSection();
+        await renderSection();
 
         screen.getAllByRole('tab').forEach((tab) => {
             expect(tab).toHaveClass(small);
@@ -183,7 +199,7 @@ describe('AnimeSection', () => {
 
     test('show a Genre dropdown when tabs do not fit', async () => {
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
-        renderSection();
+        await renderSection();
 
         expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
         await userEvent.selectOptions(
@@ -197,7 +213,7 @@ describe('AnimeSection', () => {
     });
 
     test('keep the chosen genre when the layout changes', async () => {
-        const { rerender } = renderSection();
+        const { rerender } = await renderSection();
         await userEvent.click(
             screen.getByRole('tab', { name: thirdTab.label }),
         );
@@ -215,7 +231,7 @@ describe('AnimeSection', () => {
 
     test('start each genre at its first card in the dropdown', async () => {
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
-        renderSection();
+        await renderSection();
         const [, secondCard] = within(
             screen.getByRole('list', { name: firstTab.label }),
         ).getAllByRole('link');
@@ -233,7 +249,7 @@ describe('AnimeSection', () => {
     });
 
     test('keep focus on the genre control when the tabs become a dropdown', async () => {
-        const { rerender } = renderSection();
+        const { rerender } = await renderSection();
         await userEvent.click(
             screen.getByRole('tab', { name: thirdTab.label }),
         );
@@ -244,9 +260,9 @@ describe('AnimeSection', () => {
         expect(screen.getByRole('combobox', { name: 'Genre' })).toHaveFocus();
     });
 
-    test('keep focus on the genre control when the dropdown becomes tabs', () => {
+    test('keep focus on the genre control when the dropdown becomes tabs', async () => {
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
-        const { rerender } = renderSection();
+        const { rerender } = await renderSection();
         screen.getByRole('combobox', { name: 'Genre' }).focus();
 
         vi.mocked(useTabsLayout).mockReturnValue('regular');
@@ -277,7 +293,7 @@ describe('AnimeSection', () => {
     });
 
     test('leave focus alone after the visitor clicks away from the tabs', async () => {
-        const { rerender } = renderSection();
+        const { rerender } = await renderSection();
         await userEvent.click(
             screen.getByRole('tab', { name: thirdTab.label }),
         );

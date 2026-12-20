@@ -1,4 +1,5 @@
 import type { AnimeStats } from '../../types';
+import type { AniListProfile } from './types';
 
 const ANILIST_API_URL = 'https://graphql.anilist.co';
 const QUERY =
@@ -25,7 +26,7 @@ const isNumber = (value: unknown): value is number =>
  */
 export const fetchAniListProfile = async (
     signal: AbortSignal,
-): Promise<{ stats: AnimeStats; avatarUrl: string }> => {
+): Promise<AniListProfile> => {
     const response = await fetch(ANILIST_API_URL, {
         method: 'POST',
         headers: {
