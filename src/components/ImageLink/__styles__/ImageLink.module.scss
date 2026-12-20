@@ -62,19 +62,26 @@ $overlay: primitives.$black;
             }
         }
 
-        &.loading a {
-            @include shimmer.shimmer;
-        }
-
-        &.missing a {
-            background-color: colors.$placeholder;
-        }
-
         a {
             height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
+
+            // Stand-ins that fill the circle while there's no image to show
+            .loading,
+            .missing {
+                align-self: stretch;
+                width: 100%;
+            }
+
+            .loading {
+                @include shimmer.shimmer;
+            }
+
+            .missing {
+                background-color: colors.$placeholder;
+            }
 
             img {
                 display: inline;

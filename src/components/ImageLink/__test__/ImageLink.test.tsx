@@ -1,4 +1,5 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import { ImageLink } from '../ImageLink';
 import sjsuLogo from '../../../images/sjsuLogo.png';
 import styles from '../__styles__/ImageLink.module.scss';
@@ -8,7 +9,13 @@ const { photo, loading, missing, fadeIn } = styles as Record<
     string
 >;
 
-const circleOf = (link: HTMLElement) => link.parentElement;
+// Renders, then lets an image promise that has already settled show
+const renderSettled = async (ui: ReactElement) => {
+    await act(async () => {
+        render(ui);
+        await Promise.resolve();
+    });
+};
 
 describe('ImageLink', () => {
     test('render content', () => {
@@ -47,61 +54,78 @@ describe('ImageLink', () => {
         expect(screen.getByRole('img')).not.toHaveClass(photo);
     });
 
-    test('shimmer while there is no image yet', () => {
+    test('shimmer until the image promise settles, keeping the link named', () => {
         render(
             <ImageLink
                 href="#profile"
+                image={
+                    new Promise<string | null>(() => {
+                        // Never settles
+                    })
+                }
                 imageAltText="Avatar"
-                imageStatus="loading"
-            />,
-        );
-
-        expect(
-            circleOf(screen.getByRole('link', { name: 'Avatar' })),
-        ).toHaveClass(loading);
-    });
-
-    test('fade the image in when asked', () => {
-        render(
-            <ImageLink
-                href="#profile"
-                image="avatar.png"
-                imageAltText="Avatar"
-                imageFadeIn
-            />,
-        );
-
-        expect(screen.getByRole('img')).toHaveClass(fadeIn);
-    });
-
-    test('keep the link named while no image is chosen yet', () => {
-        render(
-            <ImageLink
-                href="#profile"
-                imageAltText="Avatar"
-                imageStatus="loading"
             />,
         );
 
         const link = screen.getByRole('link', { name: 'Avatar' });
         expect(link.querySelector('img')).not.toBeInTheDocument();
-        expect(circleOf(link)).toHaveClass(loading);
+        expect(within(link).getByRole('img', { name: 'Avatar' })).toHaveClass(
+            loading,
+        );
     });
 
-    test('show a plain disc when there is no image to show', () => {
-        render(
+    test('fade in the image a promise resolves to', async () => {
+        await renderSettled(
             <ImageLink
                 href="#profile"
-                image="broken.png"
+                image={Promise.resolve('avatar.png')}
                 imageAltText="Avatar"
-                imageStatus="missing"
             />,
         );
 
+        const image = screen.getByRole('img', { name: 'Avatar' });
+        expect(image).toHaveAttribute('src', 'avatar.png');
+        expect(image).toHaveClass(fadeIn);
+    });
+
+    test('show a plain disc when the promise has no image', async () => {
+        await renderSettled(
+            <ImageLink
+                href="#profile"
+                image={Promise.resolve(null)}
+                imageAltText="Avatar"
+            />,
+        );
+
+        expect(screen.getByRole('img', { name: 'Avatar' })).toHaveClass(
+            missing,
+        );
+    });
+
+    test('keep the same link while its image loads, so focus stays on it', async () => {
+        let resolveImage: (src: string) => void = () => undefined;
+        await renderSettled(
+            <ImageLink
+                href="#profile"
+                image={
+                    new Promise<string | null>((resolve) => {
+                        resolveImage = resolve;
+                    })
+                }
+                imageAltText="Avatar"
+            />,
+        );
         const link = screen.getByRole('link', { name: 'Avatar' });
-        expect(link.querySelector('img')).not.toBeInTheDocument();
-        expect(circleOf(link)).toHaveClass(missing);
-        expect(circleOf(link)).not.toHaveClass(loading);
+        link.focus();
+
+        await act(async () => {
+            resolveImage('avatar.png');
+            await Promise.resolve();
+        });
+
+        expect(link.querySelector('img')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Avatar' })).toBe(link);
+        expect(link).toHaveFocus();
     });
 
     test('show an image without fading it in by default', () => {

@@ -1,16 +1,20 @@
 import { useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { PageSection } from '../../PageSection';
+import { ImageLink } from '../../ImageLink';
 import { Paragraph } from '../../Paragraph';
 import { Tabs, type TabItem } from '../../Tab';
 import { CoverGrid } from '../../CoverGrid';
 import { sectionData } from '../../../constants/data/sectionData';
 import { FAVORITE_ANIME_TABS } from '../../../constants/data/favoriteAnime';
-import { getAniListProfile } from '../../../services/anilist';
+import {
+    ANILIST_PROFILE_URL,
+    getAniListProfile,
+} from '../../../services/anilist';
 import type { AnimeTab } from '../../../types';
-import { AniListAvatar } from './AniListAvatar';
 import { GenreSelect } from './GenreSelect';
 import { useTabsLayout } from './useTabsLayout';
 import { WatchHistory } from './WatchHistory';
+import { getAvatarSrc } from './utils/getAvatarSrc';
 import { toCover } from './utils/toCover';
 import styles from './__styles__/AnimeSection.module.scss';
 
@@ -77,8 +81,14 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             className={styles.animePageSection}
         >
             <div className={styles.animeDescriptionContainer}>
-                <AniListAvatar
-                    profile={profile}
+                {/* Shimmers until AniList answers and the chosen picture has
+                    loaded, then fades it in */}
+                <ImageLink
+                    href={ANILIST_PROFILE_URL}
+                    image={getAvatarSrc(profile)}
+                    imageAltText="Mark's AniList avatar"
+                    subText="AniList"
+                    imageFit="photo"
                     className={styles.aniListLink}
                 />
                 <div className={styles.description}>
