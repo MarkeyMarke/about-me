@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   publish:
-    name: Publish
+    name: Publish preview
     # Pull requests from forks can't write to this repository.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
@@ -63,7 +63,7 @@ jobs:
           qr-code: false
 
   remove:
-    name: Remove
+    name: Remove preview
     # Pull requests from forks can't write to this repository.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
