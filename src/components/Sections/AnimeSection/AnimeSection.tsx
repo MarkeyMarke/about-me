@@ -9,6 +9,7 @@ import { sectionData } from '../../../constants/sectionData';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
+    SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
 } from '../../../constants/favoriteAnime';
 import {
@@ -18,9 +19,15 @@ import {
 import type { AnimeTab } from '../../../types';
 import { GenreSelect } from './GenreSelect';
 import { useAniListProfile } from './useAniListProfile';
+import { useAvatarSource } from './useAvatarSource';
 import { useTabsLayout } from './useTabsLayout';
 import { toCover } from './utils/toCover';
 import styles from './__styles__/AnimeSection.module.scss';
+
+const SAVED_AVATAR = {
+    src: SAVED_AVATAR_SRC,
+    sourceUrl: SAVED_AVATAR_SOURCE_URL,
+};
 
 interface AnimeSectionProps {
     sectionRef: Ref<HTMLElement>;
@@ -70,7 +77,9 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             )
             ?.focus();
     }, [layout]);
-    const { loading, stats } = useAniListProfile(ANIME_STATS_FALLBACK);
+    const { loading, stats, avatarUrl } =
+        useAniListProfile(ANIME_STATS_FALLBACK);
+    const avatar = useAvatarSource(loading, avatarUrl, SAVED_AVATAR);
     const { shows, episodes, days } = formatAnimeStats(stats);
     const selectedTab =
         FAVORITE_ANIME_TABS.find(({ id }) => id === selectedId) ?? defaultTab;
@@ -99,7 +108,10 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             <div className={styles.animeDescriptionContainer}>
                 <ImageLink
                     href={ANILIST_PROFILE_URL}
-                    image={SAVED_AVATAR_SRC}
+                    image={avatar.src}
+                    imageStatus={avatar.status}
+                    onImageLoad={avatar.onLoad}
+                    onImageError={avatar.onError}
                     imageAltText="Mark's AniList avatar"
                     subText="AniList"
                     imageFit="photo"

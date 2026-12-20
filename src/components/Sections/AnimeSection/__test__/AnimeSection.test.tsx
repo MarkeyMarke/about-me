@@ -6,6 +6,8 @@ import { useAniListProfile } from '../useAniListProfile';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
+    SAVED_AVATAR_SOURCE_URL,
+    SAVED_AVATAR_SRC,
 } from '../../../../constants/favoriteAnime';
 import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
 import styles from '../__styles__/AnimeSection.module.scss';
@@ -60,6 +62,46 @@ describe('AnimeSection', () => {
         expect(
             screen.getByRole('link', { name: "Mark's AniList avatar" }),
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
+    });
+
+    test('shimmer the avatar while AniList loads', () => {
+        vi.mocked(useAniListProfile).mockReturnValue({
+            loading: true,
+            avatarUrl: null,
+            stats: ANIME_STATS_FALLBACK,
+        });
+        renderSection();
+
+        const avatarLink = screen.getByRole('link', {
+            name: "Mark's AniList avatar",
+        });
+        expect(avatarLink.querySelector('img')).not.toBeInTheDocument();
+    });
+
+    test('show the saved avatar when AniList has the same one', () => {
+        vi.mocked(useAniListProfile).mockReturnValue({
+            loading: false,
+            avatarUrl: SAVED_AVATAR_SOURCE_URL,
+            stats: ANIME_STATS_FALLBACK,
+        });
+        renderSection();
+
+        expect(
+            screen.getByRole('img', { name: "Mark's AniList avatar" }),
+        ).toHaveAttribute('src', SAVED_AVATAR_SRC);
+    });
+
+    test('show a new avatar from AniList', () => {
+        vi.mocked(useAniListProfile).mockReturnValue({
+            loading: false,
+            avatarUrl: 'https://s4.anilist.co/avatar/new.png',
+            stats: ANIME_STATS_FALLBACK,
+        });
+        renderSection();
+
+        expect(
+            screen.getByRole('img', { name: "Mark's AniList avatar" }),
+        ).toHaveAttribute('src', 'https://s4.anilist.co/avatar/new.png');
     });
 
     test('show the statistics in the paragraph', () => {
