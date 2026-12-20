@@ -13,26 +13,20 @@ $quote-background: primitives.$blue-650;
 $badge-size: 14px;
 $button-size: 48px;
 $button-icon-size: 26px;
-$button-inset: 12px;
-
-// The box keeps one height whatever the quote, so the page never jumps.
-// These heights are sized for the agreed caps, MAX_QUOTE_LENGTH (160) and
-// MAX_QUOTE_CREDIT_LENGTH (60) in src/constants/data/favoriteQuotes.ts:
-// measured in a browser with a sentence and a credit at about those lengths,
-// at the narrowest width of each layout (320px for narrow; 900px and just
-// above the desktop breakpoint, 1200px, for wide). They needed 428px and
-// 411px; each value adds one line of headroom for quotes with longer words.
-// Raising a cap means re-measuring both here and updating them together.
-// Shorten a long quote instead. It's a minimum, so an unusually wide quote
-// grows the box rather than spilling out of it.
-$reserved-height-narrow: 460px;
-$reserved-height-wide: 450px;
+$button-inset: 20px;
+// A ring of the section's colour, so the button looks cut into the box's edge
+$button-halo: 4px;
 
 .quote-of-the-day {
     position: relative;
     // A fixed width, not one that follows the text, so the photo and the
     // button don't shift sideways when the quote changes
     flex: 1;
+    // At least as tall as the photo beside it, so a short quote isn't
+    // centred lower down, which would move the button
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
 
     @media (max-width: dimensions.$narrow-viewport-min-width) {
         width: 100%;
@@ -57,28 +51,28 @@ $reserved-height-wide: 450px;
         font-size: $quote-size;
         line-height: 1.4;
         font-family: $quote-family;
+        flex: 1;
         margin: 0;
         background-color: $quote-background;
         padding: 1.6em 1em 1em;
         border-radius: 20px;
-        min-height: $reserved-height-wide;
 
         @media (max-width: dimensions.$narrow-viewport-min-width) {
             font-size: $quote-size-narrow;
-            min-height: $reserved-height-narrow;
         }
 
         figcaption {
             margin: 1em;
-            // Keeps the credit clear of the New quote button
-            padding-right: $button-size;
         }
     }
 
+    // On the top edge, across from the badge: the box grows downward to fit
+    // each quote, so the button never moves under the finger
     .new-quote-button {
         position: absolute;
+        top: -$button-size * 0.5;
         right: $button-inset;
-        bottom: $button-inset;
+        box-shadow: 0 0 0 $button-halo colors.$surface;
         width: $button-size;
         height: $button-size;
         display: flex;

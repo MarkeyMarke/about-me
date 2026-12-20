@@ -3,20 +3,9 @@ import { getAniListAnimeUrl } from '../../services/anilist';
 import { getSteamStoreUrl } from '../../services/steam';
 
 /*
-    The longest a quote's text and its credit ("Character, Work") may be.
-
-    These caps are an agreed design decision, not arbitrary numbers. The quote
-    box has a fixed height so it never jumps when the quote changes, and that
-    height is sized for exactly these caps: see $reserved-height-narrow and
-    $reserved-height-wide in
-    src/components/Sections/WelcomeSection/__styles__/QuoteOfTheDay.module.scss.
-
-    Raising a cap means re-measuring both heights in a browser with a
-    worst-case sample (a sentence as long as the text cap, and a credit as
-    long as the credit cap) at the narrowest width of each layout (320px for
-    the narrow one; 900px and 1200px for the wide one), then updating both
-    together. A quote that's too long should be shortened or left out,
-    not fixed by raising the cap.
+    The longest a quote's text and its credit ("Character, Work") may be, so
+    a quote reads at a glance and doesn't push the rest of the page far down.
+    Shorten a quote that's too long, or leave it out.
 */
 export const MAX_QUOTE_LENGTH = 160;
 export const MAX_QUOTE_CREDIT_LENGTH = 60;
