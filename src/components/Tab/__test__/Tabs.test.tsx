@@ -139,6 +139,19 @@ describe('Tabs', () => {
         );
     });
 
+    test('switch and report a click when the parent only listens', async () => {
+        const onSelect = vi.fn();
+        render(<Tabs tabData={tabData} label="Numbers" onSelect={onSelect} />);
+
+        await userEvent.click(screen.getByRole('tab', { name: 'Two' }));
+
+        expect(onSelect).toHaveBeenCalledWith('two');
+        expect(screen.getByRole('tab', { name: 'Two' })).toHaveAttribute(
+            'aria-selected',
+            'true',
+        );
+    });
+
     test('report Enter on a focused tab to the parent', async () => {
         const onSelect = vi.fn();
         render(

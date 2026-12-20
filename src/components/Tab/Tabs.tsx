@@ -50,12 +50,11 @@ export function Tabs({
 
     const tabsClassName = cn(styles.tabs, className);
 
+    // A parent that sets selectedId decides what shows; otherwise the tabs
+    // switch themselves and onSelect only reports the choice
     const handleSelectTab = (_event: unknown, id: string) => {
-        if (onSelect) {
-            onSelect(id);
-        } else {
-            setOwnSelectedTab(id);
-        }
+        setOwnSelectedTab(id);
+        onSelect?.(id);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
