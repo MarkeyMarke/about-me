@@ -25,7 +25,7 @@ const configFiles = [
     'eslint.config.js',
     'stylelint.config.js',
 ];
-const nodeFiles = ['scripts/**/*.ts', 'eslint/**/*.ts', ...configFiles];
+const nodeFiles = ['eslint/**/*.ts', ...configFiles];
 const projectRoot = import.meta.dirname;
 
 export default [
@@ -303,26 +303,6 @@ export default [
                 'error',
                 'ignorePackages',
                 { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' },
-            ],
-        },
-    },
-
-    {
-        // Scripts run directly by Node, which needs each import's real file
-        // name, so their imports keep the .ts extension.
-        files: ['scripts/**/*.ts'],
-        languageOptions: {
-            globals: {
-                ...globals.node,
-            },
-        },
-        rules: {
-            'import/extensions': ['error', 'ignorePackages', { ts: 'always' }],
-            // Scripts report to the terminal.
-            'no-console': 'off',
-            'import/no-extraneous-dependencies': [
-                'error',
-                { devDependencies: true },
             ],
         },
     },

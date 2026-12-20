@@ -14,9 +14,10 @@ import {
 } from '../../../../constants/data/favoriteAnime';
 
 vi.mock('../useTabsLayout');
-// Pictures load at once; the test environment never loads images
-vi.mock('../utils/loadImage', () => ({
-    loadImage: () => Promise.resolve(true),
+// The first picture tried loads at once; the test environment never loads images
+vi.mock('../../../../services/image', () => ({
+    loadFirstImage: (srcs: readonly string[]) =>
+        Promise.resolve(srcs[0] ?? null),
 }));
 vi.mock('../../../../services/anilist', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../services/anilist')>()),

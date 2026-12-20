@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: update-favorite-games
+expected_outcome: |
+    favoriteGames.ts lists exactly these 20 games in this order with their correct Steam app IDs (Elden Ring 1245620 and Sekiro 814380 added; Mass Effect 3 and Rise of the Ronin removed), and the checks pass.
