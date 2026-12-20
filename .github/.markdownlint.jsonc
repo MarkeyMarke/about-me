@@ -1,5 +1,0 @@
-{
-    "extends": "../.markdownlint.jsonc",
-    // Pull request templates start with the PR's text, not a title.
-    "MD041": false
-}

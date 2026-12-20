@@ -15,24 +15,22 @@ npm start
 
 ## Scripts
 
-| Command                 | What it does                                                                                                       |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `npm ci`                | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                      |
-| `npm start`             | Runs the site at <http://localhost:3000> with live reload while you edit                                           |
-| `npm run preview`       | Builds the site, then serves that production build at <http://localhost:3000> for a last look before merging       |
-| `npm run check`         | Runs every check below that doesn't change files: type-check, all the linters, then the Prettier formatting check  |
-| `npm run typecheck`     | Type-checks with TypeScript                                                                                        |
-| `npm run lint`          | Lints the code with ESLint, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files             |
-| `npm run lint:styles`   | Lints the SCSS files with Stylelint                                                                                |
-| `npm run lint:markdown` | Lints the Markdown files with markdownlint                                                                         |
-| `npm run lint:html`     | Validates `index.html` with html-validate                                                                          |
-| `npm run lint:unused`   | Finds unused files, exports and dependencies with knip                                                             |
-| `npm run format:check`  | Checks that the SCSS, Markdown, workflow and `index.html` files are formatted with Prettier, without changing them |
-| `npm run format`        | Formats those files with Prettier                                                                                  |
-| `npm test`              | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                |
-| `npm run test:watch`    | Runs the unit tests and re-runs them as files change                                                               |
-| `npm run build`         | Type-checks, then builds the production site into `build/`                                                         |
-| `npm run anime:update`  | Refreshes the Anime section's saved data from AniList (see below)                                                  |
+| Command                | What it does                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                      |
+| `npm start`            | Runs the site at <http://localhost:3000> with live reload while you edit                                           |
+| `npm run preview`      | Builds the site, then serves that production build at <http://localhost:3000> for a last look before merging       |
+| `npm run check`        | Runs every check below that doesn't change files: type-check, all the linters, then the Prettier formatting check  |
+| `npm run typecheck`    | Type-checks with TypeScript                                                                                        |
+| `npm run lint`         | Lints the code with ESLint, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files             |
+| `npm run lint:styles`  | Lints the SCSS files with Stylelint                                                                                |
+| `npm run lint:unused`  | Finds unused files, exports and dependencies with knip                                                             |
+| `npm run format:check` | Checks that the SCSS, Markdown, workflow and `index.html` files are formatted with Prettier, without changing them |
+| `npm run format`       | Formats those files with Prettier                                                                                  |
+| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                |
+| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                               |
+| `npm run build`        | Type-checks, then builds the production site into `build/`                                                         |
+| `npm run anime:update` | Refreshes the Anime section's saved data from AniList (see below)                                                  |
 
 ## Anime section data
 
@@ -66,17 +64,15 @@ Every dependency is pinned to an exact version, and `.npmrc` keeps new installs 
 
 ## Linting and formatting
 
-Each kind of file has its own linter, and Prettier formats them all. Warnings fail every linter, the same as errors.
+Code, stylesheets and workflows each have their own linter. Prettier formats those, the Markdown files and `index.html`. Warnings fail every linter, the same as errors.
 
-| Tool                                                                               | Checks                                                                                                            | Config                     |
-| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| [ESLint 9](https://eslint.org/)                                                    | TypeScript and JavaScript, with the rule sets below                                                               | `eslint.config.js`         |
-| [Stylelint](https://stylelint.io/)                                                 | SCSS: unknown or duplicate properties, invalid values, redundant shorthands                                       | `stylelint.config.js`      |
-| [markdownlint](https://github.com/DavidAnson/markdownlint-cli2)                    | Markdown structure: heading levels, lists, code blocks, links                                                     | `.markdownlint.jsonc`      |
-| [html-validate](https://html-validate.org/)                                        | `index.html`: valid HTML, required attributes, accessibility                                                      | `.htmlvalidate.json`       |
-| [knip](https://knip.dev/)                                                          | Files, exports and dependencies that nothing uses                                                                 | `knip.config.ts`           |
-| [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://zizmor.sh/) | GitHub Actions workflows: syntax and expressions, then security (injection, permissions, pinning). Run in CI only | `.github/workflows/ci.yml` |
-| [Prettier](https://prettier.io/)                                                   | Formatting of every file above. For code it runs inside ESLint, so `eslint --fix` formats it                      | `.prettierrc.json`         |
+| Tool                                                                               | Checks                                                                                                                       | Config                     |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| [ESLint 9](https://eslint.org/)                                                    | TypeScript and JavaScript, with the rule sets below                                                                          | `eslint.config.js`         |
+| [Stylelint](https://stylelint.io/)                                                 | SCSS: unknown or duplicate properties, invalid values, redundant shorthands                                                  | `stylelint.config.js`      |
+| [knip](https://knip.dev/)                                                          | Files, exports and dependencies that nothing uses                                                                            | `knip.config.ts`           |
+| [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://zizmor.sh/) | GitHub Actions workflows: syntax and expressions, then security (injection, permissions, pinning). Run in CI only            | `.github/workflows/ci.yml` |
+| [Prettier](https://prettier.io/)                                                   | Formatting of code, SCSS, Markdown, workflows and `index.html`. For code it runs inside ESLint, so `eslint --fix` formats it |                            | `.prettierrc.json` |
 
 ### ESLint rule sets
 
