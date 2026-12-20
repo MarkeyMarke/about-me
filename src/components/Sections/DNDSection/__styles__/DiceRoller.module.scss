@@ -1,6 +1,7 @@
 @use 'src/constants/scss/primitives';
 @use 'src/constants/scss/colors' as colors;
 @use 'src/constants/scss/focus';
+@use 'src/constants/scss/fonts' as fonts;
 
 $dice-size: 150px;
 $number-size: 50px;
@@ -12,6 +13,24 @@ $dice-pressed: primitives.$white;
 
 // Keeps the rolled number above the die
 $number-z-index: 100;
+
+// The chat bubble under the die. Its space is fixed so it never covers text
+// and nothing moves between rolls. $bubble-lines must fit the longest
+// reaction allowed by MAX_ROLL_RESPONSE_LENGTH in
+// src/constants/data/diceRollResponses.ts: change one, check the other.
+$bubble-width: 230px;
+$bubble-lines: 3;
+$bubble-font-size: fonts.$body-size-narrow;
+$bubble-line-height: 1.3;
+$bubble-padding-y: 8px;
+$bubble-padding-x: 14px;
+$bubble-border: 2px;
+$bubble-height: $bubble-lines * $bubble-font-size * $bubble-line-height + 2 *
+    ($bubble-padding-y + $bubble-border);
+$bubble-radius: 16px;
+$bubble-tail-size: 16px;
+// How far the tail pokes out above the bubble
+$bubble-tail-overhang: 10px;
 
 .dice-roller-button {
     display: flex;
@@ -90,5 +109,53 @@ $number-z-index: 100;
     }
     to {
         transform: rotate(360deg);
+    }
+}
+
+.bubble-space {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: $bubble-width;
+    height: $bubble-height;
+    margin-top: $bubble-tail-overhang;
+}
+
+.bubble {
+    position: relative;
+    max-width: 100%;
+    margin: 0;
+    padding: $bubble-padding-y $bubble-padding-x;
+    border: $bubble-border solid colors.$on-surface;
+    border-radius: $bubble-radius;
+    background-color: colors.$surface-inset;
+    color: colors.$on-surface;
+    box-shadow: 0 3px 8px rgba(colors.$shadow, 0.35);
+    font-size: $bubble-font-size;
+    line-height: $bubble-line-height;
+    text-align: center;
+    transform-origin: top center;
+    transition:
+        opacity 0.2s,
+        transform 0.2s;
+
+    // The tail: a square turned on its corner, showing only its top half
+    &::after {
+        content: '';
+        position: absolute;
+        top: -$bubble-tail-overhang;
+        left: calc(50% - $bubble-tail-size / 2);
+        width: $bubble-tail-size;
+        height: $bubble-tail-size;
+        border-top: $bubble-border solid colors.$on-surface;
+        border-left: $bubble-border solid colors.$on-surface;
+        background-color: colors.$surface-inset;
+        transform: rotate(45deg);
+    }
+
+    // Hidden while the die spins, keeping its space
+    &.rolling {
+        opacity: 0;
+        transform: scale(0.85);
     }
 }
