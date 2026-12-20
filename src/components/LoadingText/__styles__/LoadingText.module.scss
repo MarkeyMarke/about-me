@@ -4,8 +4,8 @@
 @include fadeIn.keyframes;
 @include shimmer.keyframes;
 
-// The paragraph's own text, drawn as bars: each line wraps exactly where
-// the real text will, so nothing moves when the text appears
+// The placeholder text, drawn as bars: each line wraps where similar real
+// text will, so little moves when the text appears
 .placeholder {
     color: transparent;
     border-radius: 4px;
@@ -20,6 +20,6 @@
     }
 }
 
-.stats-text {
+.loaded {
     @include fadeIn.fade-in;
 }

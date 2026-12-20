@@ -1,5 +1,5 @@
-import { Suspense, use } from 'react';
 import { InlineLink } from '../../InlineLink';
+import { LoadingText } from '../../LoadingText';
 import { ANIME_STATS_FALLBACK } from '../../../constants/data/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,
@@ -7,11 +7,6 @@ import {
     type AniListProfile,
 } from '../../../services/anilist';
 import type { AnimeStats } from '../../../types';
-import styles from './__styles__/WatchHistory.module.scss';
-
-interface WatchHistoryProps {
-    profile: Promise<AniListProfile | null>;
-}
 
 function WatchHistoryText({ stats }: { stats: AnimeStats }) {
     const { shows, episodes, days } = formatAnimeStats(stats);
@@ -29,38 +24,23 @@ function WatchHistoryText({ stats }: { stats: AnimeStats }) {
     );
 }
 
-function LiveWatchHistory({ profile }: WatchHistoryProps) {
-    return (
-        <span className={styles.statsText}>
-            <WatchHistoryText
-                stats={use(profile)?.stats ?? ANIME_STATS_FALLBACK}
-            />
-        </span>
-    );
-}
-
 /**
- * The intro's first paragraph, with Mark's live AniList numbers. Until AniList
- * answers, it shows as shimmering bars shaped like its text, so the text
- * appears once and never changes.
+ * The intro's first paragraph, with Mark's live AniList numbers. The saved
+ * numbers shape the placeholder, so it's about as long as the live text.
  */
-export function WatchHistory({ profile }: WatchHistoryProps) {
+export function WatchHistory({
+    profile,
+}: {
+    profile: Promise<AniListProfile | null>;
+}) {
     return (
-        <Suspense
-            fallback={
-                <span aria-busy="true">
-                    <span
-                        className={styles.placeholder}
-                        aria-hidden="true"
-                        inert
-                    >
-                        <WatchHistoryText stats={ANIME_STATS_FALLBACK} />
-                    </span>
-                    <span className="visually-hidden">Loading</span>
-                </span>
-            }
+        <LoadingText
+            data={profile}
+            placeholder={<WatchHistoryText stats={ANIME_STATS_FALLBACK} />}
         >
-            <LiveWatchHistory profile={profile} />
-        </Suspense>
+            {(live) => (
+                <WatchHistoryText stats={live?.stats ?? ANIME_STATS_FALLBACK} />
+            )}
+        </LoadingText>
     );
 }
