@@ -10,7 +10,7 @@ interface QuoteOfTheDayProps {
 }
 
 export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
-    const { index, isToday, showNext } = useQuoteRotation(quotes.length);
+    const { index, showNext } = useQuoteRotation(quotes.length);
     const quote = quotes[index];
 
     if (!quote) {
@@ -23,9 +23,7 @@ export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
     // must be the figure's first or last child
     return (
         <div className={styles.quoteOfTheDay}>
-            <span className={styles.badge}>
-                {isToday ? "Today's quote" : 'Bonus quote'}
-            </span>
+            <span className={styles.badge}>Quote of the day</span>
             <figure
                 className={styles.quote}
                 aria-live="polite"

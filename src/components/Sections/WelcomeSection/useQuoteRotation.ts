@@ -12,7 +12,6 @@ export function useQuoteRotation(count: number) {
 
     return {
         index: rotation.order[position] ?? 0,
-        isToday: position === rotation.start,
         showNext: () => {
             setPosition((current) => (current + 1) % count);
         },

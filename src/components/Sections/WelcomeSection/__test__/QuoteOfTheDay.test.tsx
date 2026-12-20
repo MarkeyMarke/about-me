@@ -67,7 +67,7 @@ describe('QuoteOfTheDay', () => {
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
         expect(screen.getByText(quoteAfter(QUOTES).text)).toBeInTheDocument();
-        expect(screen.getByText("Today's quote")).toBeInTheDocument();
+        expect(screen.getByText('Quote of the day')).toBeInTheDocument();
     });
 
     test('credits the character and links the work', () => {
@@ -89,7 +89,7 @@ describe('QuoteOfTheDay', () => {
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });
 
-    test('shows a new quote and a bonus badge on press', async () => {
+    test('shows a new quote on press, under the same badge', async () => {
         const user = userEvent.setup();
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
@@ -101,7 +101,7 @@ describe('QuoteOfTheDay', () => {
         expect(
             screen.queryByText(quoteAfter(QUOTES).text),
         ).not.toBeInTheDocument();
-        expect(screen.getByText('Bonus quote')).toBeInTheDocument();
+        expect(screen.getByText('Quote of the day')).toBeInTheDocument();
         expect(newQuoteButton()).toHaveFocus();
     });
 
@@ -119,7 +119,7 @@ describe('QuoteOfTheDay', () => {
 
         expect(new Set(shown).size).toBe(QUOTES.length);
         expect(screen.getByText(quoteAfter(QUOTES).text)).toBeInTheDocument();
-        expect(screen.getByText("Today's quote")).toBeInTheDocument();
+        expect(screen.getByText('Quote of the day')).toBeInTheDocument();
     });
 
     test('reads the new quote out politely', async () => {
@@ -165,6 +165,6 @@ describe('QuoteOfTheDay', () => {
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
         expect(screen.getByText(quoteAfter(QUOTES).text)).toBeInTheDocument();
-        expect(screen.getByText("Today's quote")).toBeInTheDocument();
+        expect(screen.getByText('Quote of the day')).toBeInTheDocument();
     });
 });

@@ -82,7 +82,7 @@ describe('WelcomeSection', () => {
         await renderSection();
 
         expect(screen.queryByText(/Mark Twain/)).not.toBeInTheDocument();
-        expect(screen.getByText("Today's quote")).toBeInTheDocument();
+        expect(screen.getByText('Quote of the day')).toBeInTheDocument();
         expect(
             screen.getByRole('button', { name: 'New quote' }),
         ).toBeInTheDocument();

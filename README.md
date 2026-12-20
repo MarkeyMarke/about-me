@@ -42,7 +42,7 @@ Next to the picture is a quote from an anime or game I like, the same for every 
 
 - **Updating:** ask Claude. The rules for the quotes are in `.claude/skills/update-page-data/SKILL.md`.
 - **How it's picked:** the visitor's local date picks the quote, with no storage or server. The days run in stretches as long as the list, and each stretch shuffles the list into an order seeded by the stretch's number, so every quote shows once per stretch and every browser gets the same order. Adding or removing a quote reshuffles the order.
-- **New quote button:** shows the next quote in the current order, and the badge changes from "Today's quote" to "Bonus quote". Nothing is saved, so a reload goes back to the quote of the day.
+- **New quote button:** shows the next quote in the current order. Nothing is saved, so a reload goes back to the quote of the day.
 
 ## Anime section data
 
