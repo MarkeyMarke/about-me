@@ -72,7 +72,7 @@ Code, stylesheets and workflows each have their own linter. Prettier formats tho
 | [Stylelint](https://stylelint.io/)                                                 | SCSS: unknown or duplicate properties, invalid values, redundant shorthands                                                  | `stylelint.config.js`      |
 | [knip](https://knip.dev/)                                                          | Files, exports and dependencies that nothing uses                                                                            | `knip.config.ts`           |
 | [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://zizmor.sh/) | GitHub Actions workflows: syntax and expressions, then security (injection, permissions, pinning). Run in CI only            | `.github/workflows/ci.yml` |
-| [Prettier](https://prettier.io/)                                                   | Formatting of code, SCSS, Markdown, workflows and `index.html`. For code it runs inside ESLint, so `eslint --fix` formats it |                            | `.prettierrc.json` |
+| [Prettier](https://prettier.io/)                                                   | Formatting of code, SCSS, Markdown, workflows and `index.html`. For code it runs inside ESLint, so `eslint --fix` formats it | `.prettierrc.json`         |
 
 ### ESLint rule sets
 
