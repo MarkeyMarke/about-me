@@ -1,6 +1,6 @@
 # Publishes each pull request's build as a preview at
-# https://www.markcasapao.dev/pr-preview/pr-<number>/ and comments the link on
-# the PR. The preview is updated on every push and removed when the PR closes.
+# https://www.markcasapao.dev/pr-preview/pr-<number>/ and, once it is live,
+# comments the link on the PR (or a link to the logs if it failed). The preview is updated on every push and removed when the PR closes.
 name: PR preview
 
 on:
@@ -73,10 +73,11 @@ jobs:
           # that build, even though the newer build publishes this preview
           # too. The next step waits for the preview itself instead.
           wait-for-pages-deployment: false
-          qr-code: false
+          # The last two steps comment instead, once the result is known
+          comment: false
 
       # Passes once the live preview serves this commit, whichever Pages build
-      # published it, so the posted link works. Gives up after 5 minutes.
+      # published it. Gives up after 5 minutes.
       - name: Wait for the preview to go live
         env:
           COMMIT_URL: ${{ steps.preview.outputs.preview-url }}preview-commit.txt
@@ -93,6 +94,23 @@ jobs:
           done
           echo "::error::The preview didn't go live within 5 minutes."
           exit 1
+
+      # Both comment steps use the action's header, so each replaces the last
+      # result, and closing the PR replaces them with the removal notice.
+      - name: Comment the preview link
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          message: |
+            :rocket: The preview of the latest push is live at ${{ steps.preview.outputs.preview-url }}
+
+      - name: Comment that the preview failed
+        if: failure()
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          message: |
+            :x: The preview of the latest push failed. See [the logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
   remove-preview:
     name: Remove preview
