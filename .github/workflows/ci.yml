@@ -1,7 +1,7 @@
 # Runs the checks on every pull request and on pushes to main: type-check,
-# lint, tests and the production build. A push to main (a merged pull
-# request) then publishes that build to the gh-pages branch, which GitHub
-# Pages serves. PR previews are in preview.yml.
+# lint, tests and the production build, plus a lint of these workflow files.
+# A push to main (a merged pull request) then publishes that build to the
+# gh-pages branch, which GitHub Pages serves. PR previews are in preview.yml.
 name: CI
 
 on:
@@ -56,9 +56,33 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  workflows:
+    name: Lint the GitHub Actions workflows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Syntax, expressions, and the shell scripts in run steps
+      - name: Check workflow syntax with actionlint
+        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        with:
+          args: -color
+
+      # Security: script injection, broad permissions, unpinned actions
+      - name: Check workflow security with zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          # Report findings in the log and fail the job, instead of uploading
+          # them to GitHub's code scanning
+          advanced-security: false
+
   deploy:
     name: Deploy to GitHub Pages
-    needs: checks
+    needs: [checks, workflows]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     # Pushes the build to the gh-pages branch, which GitHub Pages serves.

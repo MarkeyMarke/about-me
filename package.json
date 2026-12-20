@@ -20,8 +20,8 @@
     "lint:markdown": "markdownlint-cli2",
     "lint:html": "html-validate index.html",
     "lint:unused": "knip",
-    "format:check": "prettier --check \"src/**/*.scss\" \"**/*.md\" index.html",
-    "format": "prettier --write \"src/**/*.scss\" \"**/*.md\" index.html",
+    "format:check": "prettier --check \"src/**/*.scss\" \"**/*.md\" \".github/**/*.yml\" index.html",
+    "format": "prettier --write \"src/**/*.scss\" \"**/*.md\" \".github/**/*.yml\" index.html",
     "build": "tsc -b && vite build"
   },
   "dependencies": {
