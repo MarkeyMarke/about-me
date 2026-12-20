@@ -9,6 +9,8 @@ export interface CoverCardProps {
 }
 
 interface CoverCardLinkProps extends CoverCardProps {
+    /** Where the link goes, as said in its accessible name */
+    siteName: string;
     /** Set by CoverGrid, which lets only one card be a Tab stop */
     tabIndex?: number;
     onKeyDown?: KeyboardEventHandler<HTMLAnchorElement>;
@@ -20,6 +22,7 @@ export function CoverCard({
     href,
     imageSrc,
     imageSrcSet,
+    siteName,
     tabIndex,
     onKeyDown,
     onFocus,
@@ -30,7 +33,7 @@ export function CoverCard({
             href={href}
             rel="noopener noreferrer"
             target="_blank"
-            aria-label={`${title} on Steam (opens in a new tab)`}
+            aria-label={`${title} on ${siteName} (opens in a new tab)`}
             tabIndex={tabIndex}
             onKeyDown={onKeyDown}
             onFocus={onFocus}

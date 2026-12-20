@@ -10,6 +10,10 @@ interface CoverGridProps {
     covers: readonly Cover[];
     /** Names the list for screen readers */
     label: string;
+    /** Where the cards link to, named in each card's accessible name */
+    siteName: string;
+    /** Covers per row on phones */
+    phoneColumns?: 2 | 3;
 }
 
 // How many cards are in the first row, found from where they sit on screen.
@@ -25,7 +29,12 @@ const countColumns = (cards: HTMLElement[]) => {
  * last card, and Tab leaves the grid. Coming back with Tab returns to the
  * card that was focused last.
  */
-export function CoverGrid({ covers, label }: CoverGridProps) {
+export function CoverGrid({
+    covers,
+    label,
+    siteName,
+    phoneColumns = 3,
+}: CoverGridProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const listRef = useRef<HTMLUListElement>(null);
 
@@ -57,7 +66,15 @@ export function CoverGrid({ covers, label }: CoverGridProps) {
     };
 
     return (
-        <ul className={styles.coverGrid} aria-label={label} ref={listRef}>
+        <ul
+            className={
+                phoneColumns === 2
+                    ? `${styles.coverGrid} ${styles.twoPhoneColumns}`
+                    : styles.coverGrid
+            }
+            aria-label={label}
+            ref={listRef}
+        >
             {covers.map(({ id, title, href, imageSrc, imageSrcSet }, index) => (
                 <li key={id}>
                     <CoverCard
@@ -65,6 +82,7 @@ export function CoverGrid({ covers, label }: CoverGridProps) {
                         href={href}
                         imageSrc={imageSrc}
                         imageSrcSet={imageSrcSet}
+                        siteName={siteName}
                         tabIndex={index === activeIndex ? 0 : -1}
                         onKeyDown={handleKeyDown}
                         onFocus={() => {

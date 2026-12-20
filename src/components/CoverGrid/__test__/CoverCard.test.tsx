@@ -17,6 +17,7 @@ describe('CoverCard', () => {
                 href={props.href}
                 imageSrc={props.imageSrc}
                 imageSrcSet={props.imageSrcSet}
+                siteName="Steam"
             />,
         );
 
@@ -48,5 +49,23 @@ describe('CoverCard', () => {
 
         const link = screen.getByRole('link');
         expect(within(link).getByText('Elden Ring')).toBeInTheDocument();
+    });
+
+    test('name the link after the site it opens', () => {
+        render(
+            <CoverCard
+                title="Frieren"
+                href="https://anilist.co/anime/154587"
+                imageSrc="frieren.jpg"
+                imageSrcSet="frieren.jpg 1x, frieren_2x.jpg 2x"
+                siteName="AniList"
+            />,
+        );
+
+        expect(
+            screen.getByRole('link', {
+                name: 'Frieren on AniList (opens in a new tab)',
+            }),
+        ).toBeInTheDocument();
     });
 });

@@ -57,7 +57,11 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
             </div>
             <div className={styles.favoriteGamesContainer}>
                 <h3>Favorite Games</h3>
-                <CoverGrid covers={FAVORITE_GAMES} label="Favorite games" />
+                <CoverGrid
+                    covers={FAVORITE_GAMES}
+                    label="Favorite games"
+                    siteName="Steam"
+                />
             </div>
         </PageSection>
     );

@@ -1,6 +1,9 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CoverGrid, type Cover } from '../CoverGrid';
+import styles from '../__styles__/CoverGrid.module.scss';
+
+const { twoPhoneColumns } = styles as Record<'twoPhoneColumns', string>;
 
 const makeGames = (count: number): Cover[] =>
     Array.from({ length: count }, (_, i) => ({
@@ -43,7 +46,13 @@ describe('CoverGrid', () => {
                     'persona-5-royal.jpg 1x, persona-5-royal_2x.jpg 2x',
             },
         ];
-        render(<CoverGrid covers={games} label="Favorite games" />);
+        render(
+            <CoverGrid
+                covers={games}
+                label="Favorite games"
+                siteName="Steam"
+            />,
+        );
 
         const list = screen.getByRole('list', { name: 'Favorite games' });
         const items = within(list).getAllByRole('listitem');
@@ -65,7 +74,9 @@ describe('CoverGrid', () => {
     });
 
     test('render empty list', () => {
-        render(<CoverGrid covers={[]} label="Favorite games" />);
+        render(
+            <CoverGrid covers={[]} label="Favorite games" siteName="Steam" />,
+        );
 
         const list = screen.getByRole('list');
         expect(within(list).queryAllByRole('listitem')).toHaveLength(0);
@@ -75,7 +86,11 @@ describe('CoverGrid', () => {
         render(
             <>
                 <button type="button">Before</button>
-                <CoverGrid covers={makeGames(6)} label="Favorite games" />
+                <CoverGrid
+                    covers={makeGames(6)}
+                    label="Favorite games"
+                    siteName="Steam"
+                />
                 <button type="button">After</button>
             </>,
         );
@@ -101,7 +116,13 @@ describe('CoverGrid', () => {
         ['Home', 4, 0],
         ['End', 1, 5],
     ])('%s from card %i moves to card %i', async (key, from, to) => {
-        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
+        render(
+            <CoverGrid
+                covers={makeGames(6)}
+                label="Favorite games"
+                siteName="Steam"
+            />,
+        );
         layOutInRows(3);
         card(from).focus();
 
@@ -118,7 +139,13 @@ describe('CoverGrid', () => {
         ['ArrowRight', 5],
         ['ArrowDown', 4],
     ])('%s at the edge of the grid stays on card %i', async (key, at) => {
-        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
+        render(
+            <CoverGrid
+                covers={makeGames(6)}
+                label="Favorite games"
+                siteName="Steam"
+            />,
+        );
         layOutInRows(3);
         card(at).focus();
 
@@ -128,7 +155,13 @@ describe('CoverGrid', () => {
     });
 
     test('ignore other keys', async () => {
-        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
+        render(
+            <CoverGrid
+                covers={makeGames(6)}
+                label="Favorite games"
+                siteName="Steam"
+            />,
+        );
         card(2).focus();
 
         await userEvent.keyboard('a');
@@ -139,7 +172,11 @@ describe('CoverGrid', () => {
     test('come back to the last focused card', async () => {
         render(
             <>
-                <CoverGrid covers={makeGames(6)} label="Favorite games" />
+                <CoverGrid
+                    covers={makeGames(6)}
+                    label="Favorite games"
+                    siteName="Steam"
+                />
                 <button type="button">After</button>
             </>,
         );
@@ -151,5 +188,30 @@ describe('CoverGrid', () => {
         await userEvent.tab({ shift: true });
 
         expect(card(3)).toHaveFocus();
+    });
+
+    test('use two columns on phones when asked', () => {
+        render(
+            <CoverGrid
+                covers={makeGames(2)}
+                label="Favorite anime"
+                siteName="AniList"
+                phoneColumns={2}
+            />,
+        );
+
+        expect(screen.getByRole('list')).toHaveClass(twoPhoneColumns);
+    });
+
+    test('use three columns on phones by default', () => {
+        render(
+            <CoverGrid
+                covers={makeGames(2)}
+                label="Favorite games"
+                siteName="Steam"
+            />,
+        );
+
+        expect(screen.getByRole('list')).not.toHaveClass(twoPhoneColumns);
     });
 });
