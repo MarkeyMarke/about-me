@@ -20,6 +20,16 @@ describe('WelcomeSection', () => {
         );
     });
 
+    test('shows a quote of the day instead of Mark Twain', () => {
+        render(<WelcomeSection sectionRef={createRef()} />);
+
+        expect(screen.queryByText(/Mark Twain/)).not.toBeInTheDocument();
+        expect(screen.getByText("Today's quote")).toBeInTheDocument();
+        expect(
+            screen.getByRole('button', { name: 'New quote' }),
+        ).toBeInTheDocument();
+    });
+
     test('link to LinkedIn, GitHub and email', () => {
         render(<WelcomeSection sectionRef={createRef()} />);
 
