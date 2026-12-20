@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { faDiceD20 } from '@fortawesome/free-solid-svg-icons/faDiceD20';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getRandomNumber } from '../../../services/random';
+import { ROLL_PROMPT } from '../../../constants/data/diceRollResponses';
+import { getRollResponse } from './utils/getRollResponse';
 import styles from './__styles__/DiceRoller.module.scss';
 
 export function DiceRoller() {
@@ -10,13 +12,23 @@ export function DiceRoller() {
     const [diceText, setDiceText] = useState('20');
     const [isRolling, setIsRolling] = useState(false);
     const [announcement, setAnnouncement] = useState('');
+    const [response, setResponse] = useState<string>(ROLL_PROMPT);
+    // The last reaction, read when picking the next. A ref rather than a
+    // state updater, which StrictMode runs twice and would draw twice.
+    const lastResponseRef = useRef<string>(undefined);
 
     useEffect(() => {
         const dice = diceRef.current;
         const handleAnimationEnd = () => {
             const newNumber = getRandomNumber(1, 20);
+            const newResponse = getRollResponse(
+                newNumber,
+                lastResponseRef.current,
+            );
+            lastResponseRef.current = newResponse;
             setDiceText(String(newNumber));
-            setAnnouncement(`You rolled ${newNumber}`);
+            setResponse(newResponse);
+            setAnnouncement(`You rolled ${newNumber}. ${newResponse}`);
             setIsRolling(false);
         };
         dice?.addEventListener('animationend', handleAnimationEnd, true);
@@ -58,7 +70,13 @@ export function DiceRoller() {
                     ref={diceRef}
                 />
             </button>
-            {/* Read out each new roll */}
+            {/* Keeps the bubble's space so nothing moves between rolls */}
+            <div className={styles.bubbleSpace}>
+                <p className={cn(styles.bubble, isRolling && styles.rolling)}>
+                    {response}
+                </p>
+            </div>
+            {/* Read out each new roll with its reaction */}
             <div className="visually-hidden" aria-live="polite">
                 {announcement}
             </div>
