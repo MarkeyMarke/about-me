@@ -7,9 +7,9 @@ import { Tabs, type TabItem } from '../../Tab';
 import { CoverGrid } from '../../CoverGrid';
 import { sectionData } from '../../../constants/sectionData';
 import {
-    ANILIST_AVATAR_URL,
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
+    SAVED_AVATAR_SRC,
 } from '../../../constants/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,
@@ -99,7 +99,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             <div className={styles.animeDescriptionContainer}>
                 <ImageLink
                     href={ANILIST_PROFILE_URL}
-                    image={ANILIST_AVATAR_URL}
+                    image={SAVED_AVATAR_SRC}
                     imageAltText="Mark's AniList avatar"
                     subText="AniList"
                     imageFit="photo"
