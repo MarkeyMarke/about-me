@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc -b",
     "anime:update": "node scripts/favoriteAnime/updateFavoriteAnime.ts",
-    "lint": "eslint src scripts vite.config.ts eslint.config.js",
+    "lint": "eslint src scripts eslint vite.config.ts eslint.config.js --max-warnings 0",
     "format:check": "prettier --check \"src/**/*.scss\"",
     "format": "prettier --write \"src/**/*.scss\"",
     "build": "tsc -b && vite build"

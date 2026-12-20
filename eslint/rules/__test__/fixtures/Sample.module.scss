@@ -1,0 +1,22 @@
+// Loaded through the rule's loadPaths, like src/constants/scss in the site
+@use 'eslint/rules/__test__/fixtures/shared/sizes';
+
+/* .commented-out is not a class */
+.image-link {
+    gap: sizes.$gap;
+    background: url('picture.png');
+
+    .inner-part {
+        color: red;
+    }
+
+    @media (max-width: 37.5em) {
+        &.narrow-only {
+            gap: 0;
+        }
+    }
+}
+
+.fadeIn {
+    opacity: 1;
+}

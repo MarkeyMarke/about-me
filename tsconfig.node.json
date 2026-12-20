@@ -1,5 +1,5 @@
 {
-    // Config files that run in Node at build time.
+    // Config files and lint rules that run in Node at build time.
     "compilerOptions": {
         "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
         "target": "ES2023",
@@ -21,5 +21,5 @@
         "noUncheckedSideEffectImports": true,
         "forceConsistentCasingInFileNames": true
     },
-    "include": ["vite.config.ts"]
+    "include": ["vite.config.ts", "eslint"]
 }

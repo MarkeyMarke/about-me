@@ -5,8 +5,11 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import tseslint from 'typescript-eslint';
 import { configs as airbnb } from 'eslint-config-airbnb-extended/legacy';
+import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
+const appFiles = ['src/**/*.{ts,tsx}'];
+const projectRoot = import.meta.dirname;
 
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
@@ -30,6 +33,23 @@ export default [
         rules: reactHooks.configs['recommended-latest'].rules,
     },
     prettierRecommended,
+
+    {
+        // TypeScript types a CSS module as any string key, so this rule checks
+        // that each `styles.someClass` exists in its stylesheet.
+        files: appFiles,
+        plugins: {
+            local: {
+                rules: { 'no-undefined-style-class': noUndefinedStyleClass },
+            },
+        },
+        rules: {
+            'local/no-undefined-style-class': [
+                'error',
+                { loadPaths: [projectRoot] },
+            ],
+        },
+    },
 
     {
         files: ['**/*.{js,jsx,ts,tsx}'],
@@ -130,6 +150,22 @@ export default [
         languageOptions: {
             globals: {
                 ...globals.vitest,
+            },
+        },
+        rules: {
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+        },
+    },
+
+    {
+        // Lint rules made for this project, run by ESLint in Node.
+        files: ['eslint/**/*.ts'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
             },
         },
         rules: {
