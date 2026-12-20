@@ -62,3 +62,10 @@ For both to work, GitHub Pages must stay set to **Deploy from a branch** (`gh-pa
 - [GitHub Pages](https://pages.github.com/), published from GitHub Actions to the `gh-pages` branch, with a preview for each pull request
 
 Every dependency is pinned to an exact version, and `.npmrc` keeps new installs pinned too (`save-exact`) and refuses to install on an unsupported Node version (`engine-strict`).
+
+## Pull requests
+
+A new pull request starts from one of two templates:
+
+- **My own change** (the default, `.github/pull_request_template.md`): why, what changed, how I checked it.
+- **Fixing an issue** (`.github/PULL_REQUEST_TEMPLATE/issue.md`): starts with a `Closes #` line, so merging closes the issue and links the two. To use it, add `?template=issue.md` to the "Open a pull request" page's address, e.g. `https://github.com/MarkeyMarke/about-me/compare/main...my-branch?template=issue.md`.
