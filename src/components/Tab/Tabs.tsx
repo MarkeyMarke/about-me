@@ -1,4 +1,4 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import cn from 'classnames';
 import { useRef, useState } from 'react';
 import { Tab } from './Tab';
@@ -19,6 +19,13 @@ interface TabsProps {
     /** Names the tab list for screen readers */
     label: string;
     className?: string;
+    /** Set with onSelect to choose the shown tab from outside */
+    selectedId?: string;
+    /** Called with a tab's id when it is clicked or activated by keyboard */
+    onSelect?: (id: string) => void;
+    size?: 'regular' | 'small';
+    /** Gives the parent the tab list, to measure the tabs inside it */
+    tabListRef?: RefObject<HTMLDivElement | null>;
 }
 
 /**
@@ -27,14 +34,28 @@ interface TabsProps {
  * Home and End jump to the first and last tab, and a tab's content shows only
  * once it is clicked or Enter or Space is pressed on it.
  */
-export function Tabs({ tabData, label, className }: TabsProps) {
-    const [selectedTab, setSelectedTab] = useState(tabData[0].id);
-    const tabListRef = useRef<HTMLDivElement>(null);
+export function Tabs({
+    tabData,
+    label,
+    className,
+    selectedId,
+    onSelect,
+    size = 'regular',
+    tabListRef: parentTabListRef,
+}: TabsProps) {
+    const [ownSelectedTab, setOwnSelectedTab] = useState(tabData[0].id);
+    const ownTabListRef = useRef<HTMLDivElement>(null);
+    const tabListRef = parentTabListRef ?? ownTabListRef;
+    const selectedTab = selectedId ?? ownSelectedTab;
 
     const tabsClassName = cn(styles.tabs, className);
 
     const handleSelectTab = (_event: unknown, id: string) => {
-        setSelectedTab(id);
+        if (onSelect) {
+            onSelect(id);
+        } else {
+            setOwnSelectedTab(id);
+        }
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -78,6 +99,7 @@ export function Tabs({ tabData, label, className }: TabsProps) {
                         onClick={handleSelectTab}
                         onKeyDown={handleKeyDown}
                         className={tabClassName}
+                        small={size === 'small'}
                     />
                 ))}
             </div>

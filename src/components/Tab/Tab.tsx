@@ -9,6 +9,7 @@ interface TabProps {
     selected: boolean;
     id: string;
     className?: string;
+    small?: boolean;
 }
 
 export function Tab({
@@ -18,8 +19,9 @@ export function Tab({
     selected,
     id,
     className,
+    small = false,
 }: TabProps) {
-    const tabClassName = cn(styles.tab, className);
+    const tabClassName = cn(styles.tab, small && styles.small, className);
     const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
         onClick(e, id);
     };

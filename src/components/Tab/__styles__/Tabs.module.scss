@@ -6,6 +6,7 @@
 @use 'src/constants/pressed';
 
 $tab-font-size: primitives.$font-size-20;
+$small-tab-font-size: primitives.$font-size-16;
 $selected-tab-color: primitives.$white;
 
 .tabs {
@@ -47,6 +48,12 @@ $selected-tab-color: primitives.$white;
 
         &:last-of-type {
             border-radius: 0 8px 0 0;
+        }
+
+        // For when the regular tabs don't fit on one line
+        &.small {
+            font-size: $small-tab-font-size;
+            padding: 10px 14px;
         }
     }
 }
