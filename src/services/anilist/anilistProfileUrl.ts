@@ -1,4 +1,5 @@
 import { ANILIST_BASE_URL } from './anilistBaseUrl';
+import { ANILIST_USER_NAME } from './anilistUserName';
 
 /** Mark's AniList profile */
-export const ANILIST_PROFILE_URL = `${ANILIST_BASE_URL}/user/FiNalStaR/`;
+export const ANILIST_PROFILE_URL = `${ANILIST_BASE_URL}/user/${ANILIST_USER_NAME}/`;
