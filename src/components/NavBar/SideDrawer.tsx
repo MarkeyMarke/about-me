@@ -84,7 +84,7 @@ export function SideDrawer({
             drawerRef.current?.offsetWidth;
             // This has to run after the layout read above, so it can't move
             // out of the effect.
-            // eslint-disable-next-line react-hooks/set-state-in-effect
+            // eslint-disable-next-line @eslint-react/set-state-in-effect
             setIsVisible(true);
         }
     }, [show, isMounted, isVisible]);

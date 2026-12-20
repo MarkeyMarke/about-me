@@ -1,0 +1,1 @@
+export { AnimeSection } from './AnimeSection';

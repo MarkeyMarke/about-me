@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Tabs, type TabItem } from '../Tabs';
@@ -103,5 +104,72 @@ describe('Tabs', () => {
 
         expect(one).toHaveAttribute('aria-selected', 'true');
         expect(one).toHaveFocus();
+    });
+
+    test('show the tab chosen by the parent', () => {
+        render(<Tabs tabData={tabData} label="Numbers" selectedId="two" />);
+
+        expect(screen.getByRole('tab', { name: 'Two' })).toHaveAttribute(
+            'aria-selected',
+            'true',
+        );
+        expect(screen.getByRole('tabpanel')).toHaveTextContent('Second panel');
+    });
+
+    test('report a click to the parent instead of switching', async () => {
+        const onSelect = vi.fn();
+        render(
+            <Tabs
+                tabData={tabData}
+                label="Numbers"
+                selectedId="one"
+                onSelect={onSelect}
+            />,
+        );
+
+        await userEvent.click(screen.getByRole('tab', { name: 'Two' }));
+
+        expect(onSelect).toHaveBeenCalledWith('two');
+        expect(screen.getByRole('tab', { name: 'One' })).toHaveAttribute(
+            'aria-selected',
+            'true',
+        );
+    });
+
+    test('switch and report a click when the parent only listens', async () => {
+        const onSelect = vi.fn();
+        render(<Tabs tabData={tabData} label="Numbers" onSelect={onSelect} />);
+
+        await userEvent.click(screen.getByRole('tab', { name: 'Two' }));
+
+        expect(onSelect).toHaveBeenCalledWith('two');
+        expect(screen.getByRole('tab', { name: 'Two' })).toHaveAttribute(
+            'aria-selected',
+            'true',
+        );
+    });
+
+    test('report Enter on a focused tab to the parent', async () => {
+        const onSelect = vi.fn();
+        render(
+            <Tabs
+                tabData={tabData}
+                label="Numbers"
+                selectedId="one"
+                onSelect={onSelect}
+            />,
+        );
+        screen.getByRole('tab', { name: 'One' }).focus();
+
+        await userEvent.keyboard('{ArrowRight}{Enter}');
+
+        expect(onSelect).toHaveBeenCalledWith('two');
+    });
+
+    test('pass the tab list to the parent', () => {
+        const ref = createRef<HTMLDivElement>();
+        render(<Tabs tabData={tabData} label="Numbers" tabListRef={ref} />);
+
+        expect(ref.current).toBe(screen.getByRole('tablist'));
     });
 });

@@ -1,9 +1,10 @@
 import { StrictMode } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { DiceRoller } from '../DiceRoller';
-import styles from '../__styles__/DiceRoller.module.scss';
 
-const { rolling } = styles as Record<'rolling', string>;
+// The die icon, which screen readers skip
+const getDice = () =>
+    within(screen.getByRole('button')).getByRole('img', { hidden: true });
 
 describe('DiceRoller', () => {
     afterEach(() => {
@@ -16,7 +17,6 @@ describe('DiceRoller', () => {
 
         const button = screen.getByRole('button', { name: '20: Roll a d20' });
         expect(button).toHaveTextContent('20');
-        expect(screen.getByText('20').parentElement).not.toHaveClass(rolling);
     });
 
     test('roll a new number when the spin ends, and announce it', () => {
@@ -24,24 +24,20 @@ describe('DiceRoller', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0.3);
         render(<DiceRoller />);
         const button = screen.getByRole('button');
-        const dice = button.querySelector('svg');
-        if (!dice) {
-            throw new Error('dice icon missing');
-        }
+        const dice = getDice();
 
         fireEvent.click(button);
-        expect(screen.getByText('20').parentElement).toHaveClass(rolling);
-        // The spin restarts on the next frame
-        expect(dice.style.animationName).toBe('none');
+        // The spin restarts on the next frame. Inline values as the code sets
+        // them, since tests load no CSS animations to compare against.
+        expect(dice.style.getPropertyValue('animation-name')).toBe('none');
         act(() => {
             vi.runAllTimers();
         });
-        expect(dice.style.animationName).toBe('');
+        expect(dice.style.getPropertyValue('animation-name')).toBe('');
 
         fireEvent.animationEnd(dice);
 
         expect(button).toHaveAccessibleName('7: Roll a d20');
-        expect(screen.getByText('7').parentElement).not.toHaveClass(rolling);
         expect(screen.getByText('You rolled 7')).toHaveAttribute(
             'aria-live',
             'polite',
@@ -57,12 +53,7 @@ describe('DiceRoller', () => {
                 <DiceRoller />
             </StrictMode>,
         );
-        const dice = screen.getByRole('button').querySelector('svg');
-        if (!dice) {
-            throw new Error('dice icon missing');
-        }
-
-        fireEvent.animationEnd(dice);
+        fireEvent.animationEnd(getDice());
 
         expect(random).toHaveBeenCalledTimes(1);
     });

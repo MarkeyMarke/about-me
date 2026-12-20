@@ -1,0 +1,47 @@
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/deviceDimensions' as dimensions;
+@use 'src/constants/scss/fonts' as fonts;
+
+.anime-page-section {
+    .anime-description-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        @media (max-width: dimensions.$narrow-viewport-min-width) {
+            flex-direction: column;
+
+            .anilist-link {
+                order: 2;
+            }
+        }
+
+        .description {
+            h3 {
+                margin-top: 0;
+            }
+        }
+    }
+
+    .favorite-anime-container {
+        margin-top: 20px;
+
+        h3 {
+            font-size: fonts.$heading-size;
+            margin: 0 0 20px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid colors.$heading-underline;
+
+            @media (max-width: dimensions.$narrow-viewport-min-width) {
+                font-size: fonts.$heading-size-narrow;
+            }
+        }
+    }
+
+    // Holds the chosen genre's covers below the dropdown
+    .genre-panel {
+        background-color: colors.$surface-inset;
+        padding: 10px;
+        border-radius: 0 0 8px 8px;
+    }
+}

@@ -5,7 +5,7 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
 import { PageSection } from '../../PageSection';
 import { Paragraph } from '../../Paragraph';
 import markProfile from '../../../images/markProfile.png';
-import { sectionData } from '../../../constants/sectionData';
+import { sectionData } from '../../../constants/data/sectionData';
 import { IconButton } from '../../IconButton';
 import styles from './__styles__/WelcomeSection.module.scss';
 

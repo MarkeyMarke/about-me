@@ -1,6 +1,6 @@
-@use 'src/constants/colors' as colors;
-@use 'src/constants/focus';
-@use 'src/constants/pressed';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
 
 $icon-size: 40px;
 

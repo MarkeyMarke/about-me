@@ -1,0 +1,25 @@
+@use 'src/constants/scss/fadeIn';
+@use 'src/constants/scss/shimmer';
+
+@include fadeIn.keyframes;
+@include shimmer.keyframes;
+
+// The placeholder text, drawn as bars: each line wraps where similar real
+// text will, so little moves when the text appears
+.placeholder {
+    color: transparent;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    user-select: none;
+    @include shimmer.shimmer;
+
+    a {
+        color: transparent;
+        text-decoration: none;
+    }
+}
+
+.loaded {
+    @include fadeIn.fade-in;
+}

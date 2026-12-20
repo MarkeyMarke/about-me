@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { EDUCATION } from '../../../../constants/education';
-import { WORK_EXPERIENCE } from '../../../../constants/workExperience';
+import { EDUCATION } from '../../../../constants/data/education';
+import { WORK_EXPERIENCE } from '../../../../constants/data/workExperience';
 import { EducationPanel } from '../EducationPanel';
 import { WorkPanel } from '../WorkPanel';
 
@@ -10,9 +10,7 @@ describe('WorkPanel', () => {
 
         WORK_EXPERIENCE.forEach(
             ({ company, href, role, dates, highlights }) => {
-                const section = screen
-                    .getByRole('heading', { name: company })
-                    .closest('section') as HTMLElement;
+                const section = screen.getByRole('article', { name: company });
                 expect(within(section).getByRole('link')).toHaveAttribute(
                     'href',
                     href,
@@ -32,9 +30,7 @@ describe('EducationPanel', () => {
         render(<EducationPanel />);
 
         EDUCATION.forEach(({ name, href, summary, honors }) => {
-            const section = screen
-                .getByRole('heading', { name })
-                .closest('section') as HTMLElement;
+            const section = screen.getByRole('article', { name });
             expect(within(section).getByRole('link')).toHaveAttribute(
                 'href',
                 href,

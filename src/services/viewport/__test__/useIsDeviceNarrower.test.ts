@@ -25,6 +25,17 @@ describe('useIsDeviceNarrower', () => {
         );
     });
 
+    test('answer correctly from the first render', () => {
+        setViewportWidth(1400);
+        const answers: boolean[] = [];
+
+        renderHook(() => {
+            answers.push(useIsDeviceNarrower(1180));
+        });
+
+        expect(answers).not.toContain(true);
+    });
+
     test('update when the window is resized', () => {
         setViewportWidth(1400);
         const { result } = renderHook(() => useIsDeviceNarrower(1180));

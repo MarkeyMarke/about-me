@@ -1,5 +1,5 @@
-@use 'src/constants/primitives';
-@use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/deviceDimensions' as dimensions;
 
 $page-background: primitives.$gray-100;
 

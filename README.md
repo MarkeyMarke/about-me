@@ -15,19 +15,28 @@ npm start
 
 ## Scripts
 
-| Command                | What it does                                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes               |
-| `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                      |
-| `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging  |
-| `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier |
-| `npm run typecheck`    | Type-checks with TypeScript only                                                                            |
-| `npm run lint`         | Lints with ESLint only, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files          |
-| `npm run format:check` | Checks that the SCSS files are formatted with Prettier, without changing them                               |
-| `npm run format`       | Formats the SCSS files with Prettier                                                                        |
-| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                         |
-| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                        |
-| `npm run build`        | Type-checks, then builds the production site into `build/`                                                  |
+| Command                | What it does                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                                                          |
+| `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                                                                 |
+| `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging                                             |
+| `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier                                            |
+| `npm run typecheck`    | Type-checks with TypeScript only                                                                                                                       |
+| `npm run lint`         | Lints `src`, `scripts` and `eslint` with ESLint only, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files. Warnings fail it too |
+| `npm run format:check` | Checks that the SCSS files are formatted with Prettier, without changing them                                                                          |
+| `npm run format`       | Formats the SCSS files with Prettier                                                                                                                   |
+| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                                                    |
+| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                                                                   |
+| `npm run build`        | Type-checks, then builds the production site into `build/`                                                                                             |
+| `npm run anime:update` | Refreshes the Anime section's saved data from AniList (see below)                                                                                      |
+
+## Anime section data
+
+The Anime section shows favorite anime by genre, my AniList statistics and my AniList avatar.
+
+- **Which anime show:** the picks for each genre tab are in `scripts/favoriteAnime/picks.ts`. Edit that file, then run `npm run anime:update`.
+- **What the update does:** it reads my list from AniList and checks the picks (10 per tab, no duplicates, no adult titles, each one scored on my list). Then it orders the covers by my score and the tabs by their average score, and writes `src/constants/data/favoriteAnime.ts`. It also downloads my avatar into `src/images/anilistAvatar.<type>` and prints anime I rated highly that aren't picked yet. If anything fails, it explains why and changes nothing. Don't edit `favoriteAnime.ts` by hand: the next update overwrites it.
+- **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved by the last update.
 
 ## Continuous Integration and deployment
 
@@ -44,9 +53,10 @@ For both to work, GitHub Pages must stay set to **Deploy from a branch** (`gh-pa
 - [React 19](https://react.dev/) for the UI
 - [TypeScript](https://www.typescriptlang.org/) in strict mode, so props and data are checked as you write them (also with `noUncheckedIndexedAccess`)
 - [Vite](https://vite.dev/) is the dev server and build tool (the site was originally bootstrapped with Create React App)
-- [Sass](https://sass-lang.com/) with [CSS modules](https://github.com/css-modules/css-modules): each component has a `*.module.scss` file in its `__styles__` folder, and its class names are scoped to that component. Shared colors, fonts and sizes live in the partials in `src/constants`, and page-wide styles are in `src/styles/global.scss`
+- [Sass](https://sass-lang.com/) with [CSS modules](https://github.com/css-modules/css-modules): each component has a `*.module.scss` file in its `__styles__` folder, and its class names are scoped to that component. Shared colors, fonts and sizes live in the partials in `src/constants/scss`, and page-wide styles are in `src/styles/global.scss`
 - [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for unit tests, which focus on what the user sees and on accessibility rather than implementation details
-- [ESLint 9](https://eslint.org/) with the Airbnb style rules ([eslint-config-airbnb-extended](https://github.com/NishargShah/eslint-config-airbnb-extended)), [typescript-eslint](https://typescript-eslint.io/)'s strict type-checked rules, and the React Hooks rules for React 19
+- [ESLint 9](https://eslint.org/) with the Airbnb style rules ([eslint-config-airbnb-extended](https://github.com/NishargShah/eslint-config-airbnb-extended)), [typescript-eslint](https://typescript-eslint.io/)'s strict type-checked rules, the React Hooks rules for React 19, and [ESLint React](https://eslint-react.xyz/)'s strict rules. Tests are also checked by [eslint-plugin-testing-library](https://github.com/testing-library/eslint-plugin-testing-library), [eslint-plugin-jest-dom](https://github.com/testing-library/eslint-plugin-jest-dom) and [@vitest/eslint-plugin](https://github.com/vitest-dev/eslint-plugin-vitest), and may not import stylesheets: they test what people and screen readers can observe
+- A local lint rule in `eslint/rules/` checks that every `styles.someClass` exists in its stylesheet, which TypeScript can't catch
 - [Prettier](https://prettier.io/) for formatting, with its settings in `.prettierrc.json`. For `.ts`, `.tsx` and `.js` files it runs as an ESLint rule, so `eslint --fix` formats them. SCSS files are checked by `npm run format:check` and formatted by `npm run format`. Both are part of `npm run check`, so badly formatted files fail it. JSON and Markdown files are not checked
 - [Font Awesome](https://fontawesome.com/) for icons
 - [GitHub Pages](https://pages.github.com/), published from GitHub Actions to the `gh-pages` branch, with a preview for each pull request

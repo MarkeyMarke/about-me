@@ -2,7 +2,7 @@ import { faLaptopCode } from '@fortawesome/free-solid-svg-icons/faLaptopCode';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { NavItem } from './NavItem';
 import styles from './__styles__/NavBar.module.scss';
-import { sectionData } from '../../constants/sectionData';
+import { sectionData } from '../../constants/data/sectionData';
 import { useIsDeviceNarrower } from '../../services/viewport';
 import { HamburgerNavBar } from './HamburgerNavBar';
 import { DESKTOP_VIEWPORT_MIN_WIDTH_PX } from '../../constants/deviceDimensions';
@@ -24,7 +24,7 @@ export function NavBar({ scrollSpyIndex }: NavBarProps) {
         <nav className={styles.desktopNav} aria-label="Sections">
             <header className={styles.navTitle}>
                 <FontAwesomeIcon icon={faLaptopCode} size="2x" />
-                <div className={styles.navTitleNames}>
+                <div>
                     <span>Mark</span>
                     <span>Casapao</span>
                 </div>

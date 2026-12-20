@@ -1,4 +1,4 @@
-import { EDUCATION } from '../../../constants/education';
+import { EDUCATION } from '../../../constants/data/education';
 import { EducationPanelSection } from './EducationPanelSection';
 
 export function EducationPanel() {

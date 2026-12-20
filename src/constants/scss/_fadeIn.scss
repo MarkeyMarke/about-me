@@ -1,0 +1,21 @@
+// Content that has just finished loading fades in once.
+// Include `keyframes` once at the top level of a module that uses `fade-in`.
+@mixin keyframes {
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+@mixin fade-in {
+    animation: fade-in 0.25s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}

@@ -2,10 +2,6 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useIsDeviceNarrower } from '../../../services/viewport';
 import { NavBar } from '../NavBar';
-import styles from '../__styles__/NavBar.module.scss';
-
-// CSS module classes are typed as possibly missing, but this one exists.
-const { scrollspyActive } = styles as Record<'scrollspyActive', string>;
 
 vi.mock('../../../services/viewport');
 
@@ -20,7 +16,8 @@ describe('NavBar', () => {
         expect(within(nav).queryByRole('heading')).not.toBeInTheDocument();
 
         const navItems = within(nav).getAllByRole('link');
-        const [welcome, experience, dnd, games] = navItems as [
+        const [welcome, experience, dnd, games, anime] = navItems as [
+            HTMLElement,
             HTMLElement,
             HTMLElement,
             HTMLElement,
@@ -49,7 +46,11 @@ describe('NavBar', () => {
         const gamesIcon = within(games).getByRole('img', { hidden: true });
         expect(gamesIcon).toHaveAttribute('data-icon', 'gamepad');
 
-        expect(experience).toHaveClass(scrollspyActive);
+        expect(anime).toHaveTextContent('Anime');
+        expect(anime).toHaveAttribute('href', '#anime');
+        const animeIcon = within(anime).getByRole('img', { hidden: true });
+        expect(animeIcon).toHaveAttribute('data-icon', 'tv');
+
         expect(experience).toHaveAttribute('aria-current', 'location');
         expect(welcome).not.toHaveAttribute('aria-current');
     });
@@ -90,7 +91,8 @@ describe('NavBar', () => {
             name: 'Sections',
         });
         const navItems = within(nav).getAllByRole('link');
-        const [welcome, experience, dnd, games] = navItems as [
+        const [welcome, experience, dnd, games, anime] = navItems as [
+            HTMLElement,
             HTMLElement,
             HTMLElement,
             HTMLElement,
@@ -118,6 +120,11 @@ describe('NavBar', () => {
         expect(games).toHaveAttribute('href', '#game-dev');
         const gamesIcon = within(games).getByRole('img', { hidden: true });
         expect(gamesIcon).toHaveAttribute('data-icon', 'gamepad');
+
+        expect(anime).toHaveTextContent('Anime');
+        expect(anime).toHaveAttribute('href', '#anime');
+        const animeIcon = within(anime).getByRole('img', { hidden: true });
+        expect(animeIcon).toHaveAttribute('data-icon', 'tv');
 
         // Picking a section closes the menu
         await userEvent.click(dnd);

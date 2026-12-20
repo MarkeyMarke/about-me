@@ -1,0 +1,48 @@
+@use 'sass:color';
+@use 'sass:string';
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fonts' as fonts;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
+
+$label-size: 14px;
+$select-hover: primitives.$navy-950;
+// The arrow is an SVG in a data URI, where # has to be written as %23.
+// ie-hex-str always gives #AARRGGBB, whatever form the colour is written in.
+$chevron-color: '%23' + string.slice(color.ie-hex-str(primitives.$white), 4);
+$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='#{$chevron-color}' stroke-width='2'/%3E%3C/svg%3E");
+
+.genre-select {
+    background-color: colors.$surface-inset;
+    padding: 10px;
+    border-radius: 8px 8px 0 0;
+
+    .label {
+        display: block;
+        font-size: $label-size;
+        margin-bottom: 6px;
+    }
+
+    .select {
+        width: 100%;
+        font: inherit;
+        font-size: fonts.$body-size-narrow;
+        padding: 10px 40px 10px 12px;
+        border: 2px solid colors.$on-surface;
+        border-radius: 6px;
+        color: colors.$on-surface;
+        appearance: none;
+        background: colors.$hover-background $chevron no-repeat right 14px
+            center / 14px 10px;
+        cursor: pointer;
+
+        &:hover,
+        &:focus {
+            background-color: $select-hover;
+        }
+
+        @include focus.ring(2px);
+        @include pressed.pressed;
+    }
+}

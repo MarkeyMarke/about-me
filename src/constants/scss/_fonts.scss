@@ -1,0 +1,16 @@
+@use 'src/constants/scss/primitives';
+
+// Shared type roles. A font or size only one component uses is a local
+// variable in its module. "Narrow" sizes apply below the narrow breakpoint.
+
+// The page's base font
+$body-family: primitives.$font-arial;
+
+$heading-size: primitives.$font-size-40;
+$heading-size-narrow: primitives.$font-size-28;
+$body-size: primitives.$font-size-20;
+$body-size-narrow: primitives.$font-size-16;
+
+// The desktop nav and the hamburger menu share their look
+$nav-family: primitives.$font-impact;
+$nav-item-size: primitives.$font-size-20;

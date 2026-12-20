@@ -1,6 +1,6 @@
-@use 'src/constants/colors' as colors;
-@use 'src/constants/deviceDimensions' as dimensions;
-@use 'src/constants/fonts' as fonts;
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/deviceDimensions' as dimensions;
+@use 'src/constants/scss/fonts' as fonts;
 
 .game-dev-page-section {
     .game-development-description-container {

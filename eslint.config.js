@@ -5,8 +5,16 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import tseslint from 'typescript-eslint';
 import { configs as airbnb } from 'eslint-config-airbnb-extended/legacy';
+import eslintReact from '@eslint-react/eslint-plugin';
+import testingLibrary from 'eslint-plugin-testing-library';
+import jestDom from 'eslint-plugin-jest-dom';
+import vitest from '@vitest/eslint-plugin';
+import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
+const appFiles = ['src/**/*.{ts,tsx}'];
+const testFiles = ['**/__test__/**'];
+const projectRoot = import.meta.dirname;
 
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
@@ -29,7 +37,86 @@ export default [
         plugins: { 'react-hooks': reactHooks },
         rules: reactHooks.configs['recommended-latest'].rules,
     },
+    // React best practices that know React 19, with type information. It
+    // replaces eslint-plugin-react's rules that check the same things; the
+    // official react-hooks rules above stay on.
+    ...[
+        eslintReact.configs['strict-type-checked'],
+        eslintReact.configs['disable-conflict-eslint-plugin-react'],
+    ].map((config) => ({ ...config, files: appFiles })),
+    {
+        // One rule per check: each rule here is off because another rule that
+        // is on already catches everything it does.
+        rules: {
+            // @eslint-react has the same checks as these React Hooks rules,
+            // and also follows setState through helper functions. React Hooks
+            // keeps the checks only it has (refs, immutability, globals...).
+            'react-hooks/rules-of-hooks': 'off',
+            'react-hooks/exhaustive-deps': 'off',
+            'react-hooks/static-components': 'off',
+            'react-hooks/use-memo': 'off',
+            'react-hooks/void-use-memo': 'off',
+            'react-hooks/purity': 'off',
+            'react-hooks/set-state-in-effect': 'off',
+            'react-hooks/set-state-in-render': 'off',
+            'react-hooks/error-boundaries': 'off',
+            'react-hooks/unsupported-syntax': 'off',
+            // Covered by @eslint-react/static-components
+            '@eslint-react/no-nested-component-definitions': 'off',
+            // Covered by @eslint-react/no-unused-props
+            'react/no-unused-prop-types': 'off',
+            // Covered by @eslint-react/no-class-component
+            'react/prefer-stateless-function': 'off',
+            // Covered by core no-script-url, which checks every string
+            '@eslint-react/dom-no-script-url': 'off',
+            // Covered by @eslint-react/dom-no-dangerously-set-innerhtml
+            '@eslint-react/dom-no-dangerously-set-innerhtml-with-children':
+                'off',
+            // Deprecated in favour of core no-loss-of-precision
+            '@typescript-eslint/no-loss-of-precision': 'off',
+        },
+    },
+    {
+        files: appFiles,
+        rules: {
+            // An effect missing a dependency reads stale values: a bug, not style
+            '@eslint-react/exhaustive-deps': 'error',
+        },
+    },
+    // Tests use Testing Library and jest-dom the way they're meant to: by what
+    // people and screen readers can observe, not the page's HTML structure.
+    { ...testingLibrary.configs['flat/react'], files: ['src/**/__test__/**'] },
+    {
+        files: ['src/**/__test__/**'],
+        rules: {
+            // React 19 needs an awaited act around a render that suspends, so
+            // only act calls that wrap nothing but Testing Library are flagged.
+            'testing-library/no-unnecessary-act': [
+                'error',
+                { isStrict: false },
+            ],
+        },
+    },
+    { ...jestDom.configs['flat/recommended'], files: ['src/**/__test__/**'] },
+    { ...vitest.configs.recommended, files: testFiles },
     prettierRecommended,
+
+    {
+        // TypeScript types a CSS module as any string key, so this rule checks
+        // that each `styles.someClass` exists in its stylesheet.
+        files: appFiles,
+        plugins: {
+            local: {
+                rules: { 'no-undefined-style-class': noUndefinedStyleClass },
+            },
+        },
+        rules: {
+            'local/no-undefined-style-class': [
+                'error',
+                { loadPaths: [projectRoot] },
+            ],
+        },
+    },
 
     {
         files: ['**/*.{js,jsx,ts,tsx}'],
@@ -56,6 +143,13 @@ export default [
                 { functions: 'defaultArguments' },
             ],
             'prefer-arrow-callback': 'error',
+            // A label may either wrap its control or point to it with htmlFor.
+            // Airbnb asks for both, but wrapping a select adds the chosen
+            // option to the select's name. 'either' is the plugin's default.
+            'jsx-a11y/label-has-associated-control': [
+                'error',
+                { assert: 'either' },
+            ],
             // Every export is named, including from index barrel files.
             'import/no-default-export': 'error',
             'import/prefer-default-export': 'off',
@@ -91,6 +185,26 @@ export default [
     },
 
     {
+        // Scripts run directly by Node, which needs each import's real file
+        // name, so their imports keep the .ts extension.
+        files: ['scripts/**/*.ts'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
+            },
+        },
+        rules: {
+            'import/extensions': ['error', 'ignorePackages', { ts: 'always' }],
+            // Scripts report to the terminal.
+            'no-console': 'off',
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+        },
+    },
+
+    {
         files: ['**/*.{js,jsx}'],
         languageOptions: {
             // The Airbnb configs set an older ecmaVersion here.
@@ -103,6 +217,44 @@ export default [
         languageOptions: {
             globals: {
                 ...globals.vitest,
+            },
+        },
+        rules: {
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+        },
+    },
+
+    {
+        files: testFiles,
+        rules: {
+            // A class is how something is drawn, not what it does, and a test
+            // can't see styles anyway: it has no real browser. Tests check what
+            // people and screen readers can observe; looks get checked in a
+            // browser.
+            'no-restricted-imports': [
+                'error',
+                {
+                    patterns: [
+                        {
+                            group: ['**/*.module.scss'],
+                            message:
+                                'Test what people and screen readers can observe, not stylesheet classes.',
+                        },
+                    ],
+                },
+            ],
+        },
+    },
+
+    {
+        // Lint rules made for this project, run by ESLint in Node.
+        files: ['eslint/**/*.ts'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
             },
         },
         rules: {

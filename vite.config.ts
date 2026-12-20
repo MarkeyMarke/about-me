@@ -49,7 +49,7 @@ export default defineConfig(({ command }) => ({
         },
         preprocessorOptions: {
             scss: {
-                // Lets SCSS files use paths like `@use 'src/constants/fonts'`.
+                // Lets SCSS files use paths like `@use 'src/constants/scss/fonts'`.
                 loadPaths: [projectRoot],
             },
         },
@@ -61,9 +61,13 @@ export default defineConfig(({ command }) => ({
         css: false,
         coverage: {
             provider: 'v8',
-            include: ['src/**/*.{ts,tsx}'],
+            include: ['src/**/*.{ts,tsx}', 'scripts/**/*.ts', 'eslint/**/*.ts'],
             exclude: [
                 'src/**/__test__/**',
+                'scripts/**/__test__/**',
+                'eslint/**/__test__/**',
+                // Only reads, fetches and writes; its helpers are tested.
+                'scripts/favoriteAnime/updateFavoriteAnime.ts',
                 'src/setupTests.ts',
                 // Only mounts the app; App itself is tested.
                 'src/index.tsx',

@@ -9,6 +9,7 @@ export function MovingCircle({ spawnDelay = 0 }: MovingCircleProps) {
     return (
         <div
             className={styles.wallpaperCircle}
+            data-testid="wallpaper-circle"
             style={{
                 backgroundColor: getRandomColor(),
                 height: getRandomRadius(),

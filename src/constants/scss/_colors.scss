@@ -1,0 +1,38 @@
+@use 'src/constants/scss/primitives';
+
+// Shared color roles: colors several components use that should change
+// together. A color only one component uses is a local variable in its module.
+// Text on each surface meets WCAG AA contrast (4.5:1).
+
+// The base blue that page sections and the nav sit on
+$surface: primitives.$blue-500;
+// Lighter boxes on a surface: paragraphs, the game grid, experience entries
+$surface-raised: primitives.$blue-600;
+// Darker areas set into a surface: tabs and their panels, icon buttons
+$surface-inset: primitives.$blue-750;
+
+// Text, icons and focus rings on any surface
+$on-surface: primitives.$white;
+// The line under a section's headings
+$heading-underline: primitives.$white;
+// The round frame around profile and logo images
+$image-frame: primitives.$white;
+// Content that is still loading, and the lighter band that sweeps across it
+$placeholder: $surface-inset;
+$placeholder-shimmer: primitives.$blue-400;
+// Drop shadows under the nav, sections and cards
+$shadow: primitives.$black;
+
+// Every link, in text or as a card
+$link: primitives.$cyan-50;
+
+// Hovered or focused, a control turns deep navy: far enough from each
+// resting blue to notice, and white text on it still reads easily
+$hover-background: primitives.$navy-900;
+// The nav, the menu button and the menu's close X sit on the surface blue,
+// so their hover is a lighter navy
+$nav-hover-background: primitives.$blue-800;
+
+// While pressed, a control turns soft blue with navy on top
+$pressed-background: primitives.$blue-300;
+$pressed-foreground: $hover-background;

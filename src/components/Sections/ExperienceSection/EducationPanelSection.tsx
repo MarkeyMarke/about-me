@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 import { ImageLink } from '../../ImageLink';
 import type { Education } from '../../../types';
 import styles from './__styles__/EducationPanel.module.scss';
@@ -8,13 +8,18 @@ interface EducationPanelSectionProps {
 }
 
 export function EducationPanelSection({ school }: EducationPanelSectionProps) {
+    const headingId = useId();
     const { name, href, logo, logoAltText, summary, honors } = school;
 
     return (
-        <section className={styles.educationPanelSection}>
+        // A self-contained entry, named by its heading for screen readers
+        <article
+            className={styles.educationPanelSection}
+            aria-labelledby={headingId}
+        >
             <ImageLink href={href} image={logo} imageAltText={logoAltText} />
             <div className={styles.educationPanelSchoolDetails}>
-                <h3>{name}</h3>
+                <h3 id={headingId}>{name}</h3>
                 <div className={styles.educationPanelSchoolDescription}>
                     <span>
                         <i>{summary}</i>
@@ -29,6 +34,6 @@ export function EducationPanelSection({ school }: EducationPanelSectionProps) {
                     </dl>
                 </div>
             </div>
-        </section>
+        </article>
     );
 }
