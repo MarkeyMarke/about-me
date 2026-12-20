@@ -26,6 +26,10 @@ yarn-error.log*
 /docs/superpowers/
 /.superpowers/
 
+# Claude Code's local files (settings, worktrees) stay local; project skills are shared
+/.claude/*
+!/.claude/skills/
+
 # secrets: keep every .env file out of git, except the committed example
 .env
 .env.*

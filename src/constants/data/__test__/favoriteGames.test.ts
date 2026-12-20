@@ -6,6 +6,10 @@ import {
 } from '../../../services/steam';
 
 describe('favoriteGames', () => {
+    test('show exactly 20 games, mirroring the Discord profile', () => {
+        expect(FAVORITE_GAMES).toHaveLength(20);
+    });
+
     test('every game has a unique id and app ID', () => {
         const ids = FAVORITE_GAMES.map(({ id }) => id);
         const appIds = FAVORITE_GAMES.map(({ steamAppId }) => steamAppId);

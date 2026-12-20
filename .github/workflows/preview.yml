@@ -1,6 +1,6 @@
 # Publishes each pull request's build as a preview at
-# https://www.markcasapao.dev/pr-preview/pr-<number>/ and comments the link on
-# the PR. The preview is updated on every push and removed when the PR closes.
+# https://www.markcasapao.dev/pr-preview/pr-<number>/ and, once it is live,
+# comments the link on the PR (or a link to the logs if it failed). The preview is updated on every push and removed when the PR closes.
 name: PR preview
 
 on:
@@ -27,8 +27,6 @@ jobs:
       contents: write
       # Post the preview's link as a comment
       pull-requests: write
-      # Wait for the Pages deployment
-      deployments: read
     steps:
       - name: Check out the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,7 +53,14 @@ jobs:
       - name: Leave the CNAME file out of the preview
         run: rm -f build/CNAME
 
+      # Lets the last step tell this run's preview from an older one
+      - name: Stamp the preview with this commit
+        env:
+          COMMIT: ${{ github.sha }}
+        run: echo "$COMMIT" > build/preview-commit.txt
+
       - name: Publish the preview
+        id: preview
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
         with:
           # Set, not left to the action's auto mode, which skips reopened PRs
@@ -63,9 +68,52 @@ jobs:
           source-dir: build
           preview-branch: gh-pages
           pages-base-url: www.markcasapao.dev
-          # Wait for Pages before posting the link, so it works when clicked
-          wait-for-pages-deployment: true
-          qr-code: false
+          # The action waits for the Pages build of its own push, and fails
+          # when a newer push to gh-pages (another PR or a deploy) cancels
+          # that build, even though the newer build publishes this preview
+          # too. The next step waits for the preview itself instead.
+          wait-for-pages-deployment: false
+          # The last two steps comment instead, once the result is known
+          comment: false
+
+      # Passes once the live preview serves this commit, whichever Pages build
+      # published it. Gives up after 5 minutes.
+      - name: Wait for the preview to go live
+        env:
+          COMMIT_URL: ${{ steps.preview.outputs.preview-url }}preview-commit.txt
+          COMMIT: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 30); do
+            # A new query string each time skips copies cached by the CDN
+            live=$(curl -fsS "$COMMIT_URL?attempt=$attempt" || true)
+            if [ "$live" = "$COMMIT" ]; then
+              echo "The preview is live."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The preview didn't go live within 5 minutes."
+          exit 1
+
+      # Both comment steps use the action's header and delete the last result
+      # before posting, so each push gets a fresh comment (and a notification).
+      # Closing the PR edits the latest one into the removal notice.
+      - name: Comment the preview link
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          recreate: true
+          message: |
+            :rocket: The preview of the latest push is live at ${{ steps.preview.outputs.preview-url }}
+
+      - name: Comment that the preview failed
+        if: failure()
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          recreate: true
+          message: |
+            :x: The preview of the latest push failed. See [the logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
   remove-preview:
     name: Remove preview

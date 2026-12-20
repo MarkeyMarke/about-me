@@ -31,15 +31,17 @@ npm start
 | `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                |
 | `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                               |
 | `npm run build`        | Type-checks, then builds the production site into `build/`                                                         |
-| `npm run anime:update` | Refreshes the Anime section's saved data from AniList (see below)                                                  |
+
+## Profile picture
+
+The picture at the top of the page is my GitHub avatar, loaded straight from GitHub's fixed avatar address (no API call), so changing it on GitHub changes it here without a rebuild. The circle shimmers until the picture has loaded. If GitHub fails or takes more than 3 seconds, the page shows the copy saved in `src/images/githubAvatar.png`. To refresh that copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
 
 ## Anime section data
 
 The Anime section shows favorite anime by genre, my AniList statistics and my AniList avatar.
 
-- **Which anime show:** the picks for each genre tab are in `scripts/favoriteAnime/picks.ts`. Edit that file, then run `npm run anime:update`.
-- **What the update does:** it reads my list from AniList and checks the picks (10 per tab, no duplicates, no adult titles, each one scored on my list). Then it orders the covers by my score and the tabs by their average score, and writes `src/constants/data/favoriteAnime.ts`. It also downloads my avatar into `src/images/anilistAvatar.<type>` and prints anime I rated highly that aren't picked yet. If anything fails, it explains why and changes nothing. Don't edit `favoriteAnime.ts` by hand: the next update overwrites it.
-- **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved by the last update.
+- **Updating:** ask Claude. The steps and rules for every data file on the page are in `.claude/skills/update-page-data/SKILL.md`.
+- **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved in the project.
 
 ## Continuous Integration and deployment
 

@@ -30,54 +30,7 @@ describe('ImageLink', () => {
         expect(container).toHaveTextContent('Sub text');
     });
 
-    test('stand in for the image, marked busy, until the promise settles', () => {
-        render(
-            <ImageLink
-                href="#profile"
-                image={
-                    new Promise<string | null>(() => {
-                        // Never settles
-                    })
-                }
-                imageAltText="Avatar"
-            />,
-        );
-
-        const link = screen.getByRole('link', { name: 'Avatar' });
-        const standIn = within(link).getByRole('img', { name: 'Avatar' });
-        expect(standIn).toHaveAttribute('aria-busy', 'true');
-        expect(standIn).not.toHaveAttribute('src');
-    });
-
-    test('show the image a promise resolves to', async () => {
-        await renderSettled(
-            <ImageLink
-                href="#profile"
-                image={Promise.resolve('avatar.png')}
-                imageAltText="Avatar"
-            />,
-        );
-
-        expect(screen.getByRole('img', { name: 'Avatar' })).toHaveAttribute(
-            'src',
-            'avatar.png',
-        );
-    });
-
-    test('stop loading with no picture when the promise has no image', async () => {
-        await renderSettled(
-            <ImageLink
-                href="#profile"
-                image={Promise.resolve(null)}
-                imageAltText="Avatar"
-            />,
-        );
-
-        const standIn = screen.getByRole('img', { name: 'Avatar' });
-        expect(standIn).not.toHaveAttribute('aria-busy');
-        expect(standIn).not.toHaveAttribute('src');
-    });
-
+    // How the picture loads is LoadingImage's job, tested there
     test('keep the same link while its image loads, so focus stays on it', async () => {
         let resolveImage: (src: string) => void = () => undefined;
         await renderSettled(

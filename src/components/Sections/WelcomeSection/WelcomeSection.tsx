@@ -4,10 +4,11 @@ import { faLinkedin } from '@fortawesome/free-brands-svg-icons/faLinkedin';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
 import { PageSection } from '../../PageSection';
 import { Paragraph } from '../../Paragraph';
-import markProfile from '../../../images/markProfile.png';
 import { sectionData } from '../../../constants/data/sectionData';
 import { FAVORITE_QUOTES } from '../../../constants/data/favoriteQuotes';
 import { IconButton } from '../../IconButton';
+import { LoadingImage } from '../../LoadingImage';
+import { getProfilePictureSrc } from './utils/getProfilePictureSrc';
 import { QuoteOfTheDay } from './QuoteOfTheDay';
 import styles from './__styles__/WelcomeSection.module.scss';
 
@@ -26,7 +27,10 @@ export function WelcomeSection({ sectionRef }: WelcomeSectionProps) {
         >
             <div className={styles.quoteContainer}>
                 <div className={styles.profilePicBorder}>
-                    <img src={markProfile} alt="Profile of Mark Casapao" />
+                    <LoadingImage
+                        image={getProfilePictureSrc()}
+                        alt="Profile of Mark Casapao"
+                    />
                 </div>
                 <QuoteOfTheDay quotes={FAVORITE_QUOTES} />
             </div>
