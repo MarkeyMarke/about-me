@@ -89,7 +89,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                     imageAltText="Mark's AniList avatar"
                     subText="AniList"
                     imageFit="photo"
-                    className={styles.aniListLink}
+                    className={styles.anilistLink}
                 />
                 <div className={styles.description}>
                     <Paragraph title="Why I Watch Anime">

@@ -13,6 +13,7 @@ import {
     SAVED_AVATAR_SRC,
 } from '../../../../constants/data/favoriteAnime';
 import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
+import styles from '../__styles__/AnimeSection.module.scss';
 
 vi.mock('../useTabsLayout');
 // Pictures load at once; the test environment never loads images
@@ -36,6 +37,7 @@ const stillLoading = () =>
     });
 
 const { small } = tabStyles as Record<'small', string>;
+const { anilistLink } = styles as Record<'anilistLink', string>;
 
 const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
@@ -90,6 +92,18 @@ describe('AnimeSection', () => {
         expect(
             screen.getByRole('link', { name: "Mark's AniList avatar" }),
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
+    });
+
+    test('mark the avatar so narrow screens can put it below the text', async () => {
+        await renderSection();
+
+        const avatarLink = screen.getByRole('link', {
+            name: "Mark's AniList avatar",
+        });
+        // The ImageLink's outer box, which the section's stylesheet reorders
+        expect(avatarLink.parentElement?.parentElement).toHaveClass(
+            anilistLink,
+        );
     });
 
     test('shimmer the avatar while AniList loads', async () => {
