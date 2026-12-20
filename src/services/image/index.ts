@@ -1,1 +1,1 @@
-export { loadImage } from './loadImage';
+export { loadFirstImage } from './loadFirstImage';

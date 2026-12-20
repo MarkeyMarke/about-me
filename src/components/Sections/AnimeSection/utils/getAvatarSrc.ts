@@ -3,7 +3,7 @@ import {
     SAVED_AVATAR_SRC,
 } from '../../../../constants/data/favoriteAnime';
 import type { AniListProfile } from '../../../../services/anilist';
-import { loadImage } from '../../../../services/image';
+import { loadFirstImage } from '../../../../services/image';
 
 // One answer per AniList request, so use() gets the same promise every render
 const avatarSrcs = new WeakMap<
@@ -16,14 +16,10 @@ const chooseAvatarSrc = async (
 ): Promise<string | null> => {
     const liveUrl = (await profile)?.avatarUrl;
     // The live avatar only needs loading when it differs from the saved copy
-    if (
-        liveUrl !== undefined &&
-        liveUrl !== SAVED_AVATAR_SOURCE_URL &&
-        (await loadImage(liveUrl))
-    ) {
-        return liveUrl;
-    }
-    return (await loadImage(SAVED_AVATAR_SRC)) ? SAVED_AVATAR_SRC : null;
+    const isNew = liveUrl !== undefined && liveUrl !== SAVED_AVATAR_SOURCE_URL;
+    return loadFirstImage(
+        isNew ? [liveUrl, SAVED_AVATAR_SRC] : [SAVED_AVATAR_SRC],
+    );
 };
 
 /**
