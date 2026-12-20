@@ -46,7 +46,6 @@ export function DNDSection({ sectionRef }: DNDSectionProps) {
             <div className={styles.dndDescriptionContainer}>
                 <div className={styles.initiativeRollerContainer}>
                     <DiceRoller />
-                    <span>Roll for initiative!</span>
                 </div>
                 <div className={styles.description}>
                     <Paragraph title="Why I Play D&D">

@@ -18,6 +18,10 @@ describe('DNDSection', () => {
         expect(
             within(section).getByRole('button', { name: /Roll a d20/ }),
         ).toBeInTheDocument();
+        // Once, in the dice roller's bubble
+        expect(
+            within(section).getByText('Roll for initiative!'),
+        ).toBeInTheDocument();
 
         [
             'Foundry Virtual Tabletop logo',
