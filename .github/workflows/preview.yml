@@ -95,12 +95,14 @@ jobs:
           echo "::error::The preview didn't go live within 5 minutes."
           exit 1
 
-      # Both comment steps use the action's header, so each replaces the last
-      # result, and closing the PR replaces them with the removal notice.
+      # Both comment steps use the action's header and delete the last result
+      # before posting, so each push gets a fresh comment (and a notification).
+      # Closing the PR edits the latest one into the removal notice.
       - name: Comment the preview link
         uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
         with:
           header: pr-preview
+          recreate: true
           message: |
             :rocket: The preview of the latest push is live at ${{ steps.preview.outputs.preview-url }}
 
@@ -109,6 +111,7 @@ jobs:
         uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
         with:
           header: pr-preview
+          recreate: true
           message: |
             :x: The preview of the latest push failed. See [the logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
