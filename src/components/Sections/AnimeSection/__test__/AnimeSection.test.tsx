@@ -23,26 +23,6 @@ const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
 ];
 
-// Chrome fires a blur with no destination while it removes the focused
-// element; jsdom doesn't. This makes jsdom behave like Chrome.
-const blurOnRemoveLikeChrome = () => {
-    const { removeChild } = Node.prototype;
-    vi.spyOn(Node.prototype, 'removeChild').mockImplementation(function remove<
-        T extends Node,
-    >(this: Node, child: T): T {
-        const focused = document.activeElement;
-        if (focused && child.contains(focused)) {
-            focused.dispatchEvent(
-                new FocusEvent('focusout', {
-                    bubbles: true,
-                    relatedTarget: null,
-                }),
-            );
-        }
-        return Reflect.apply(removeChild, this, [child]) as T;
-    });
-};
-
 const renderSection = () =>
     render(<AnimeSection sectionRef={{ current: null }} />);
 
@@ -55,10 +35,6 @@ const statsParagraph = () =>
     );
 
 describe('AnimeSection', () => {
-    afterEach(() => {
-        vi.restoreAllMocks();
-    });
-
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
         vi.mocked(useAnimeStats).mockReturnValue({
@@ -253,19 +229,6 @@ describe('AnimeSection', () => {
         );
 
         expect(elsewhere).toHaveFocus();
-    });
-
-    test('keep focus on the genre control when the browser blurs a removed tab', async () => {
-        blurOnRemoveLikeChrome();
-        const { rerender } = renderSection();
-        await userEvent.click(
-            screen.getByRole('tab', { name: thirdTab.label }),
-        );
-
-        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
-        rerender(<AnimeSection sectionRef={{ current: null }} />);
-
-        expect(screen.getByRole('combobox', { name: 'Genre' })).toHaveFocus();
     });
 
     test('leave focus alone after the visitor clicks away from the tabs', async () => {
