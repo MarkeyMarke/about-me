@@ -1,6 +1,6 @@
 ---
 name: update-page-data
-description: Use when Mark asks to update, refresh or change the page's data - his GitHub profile picture, favorite anime, AniList avatar or statistics, favorite games, work experience, education or skills - or asks what anime to add.
+description: Use when Mark asks to update, refresh or change the page's data - his GitHub profile picture, favorite anime, AniList avatar or statistics, favorite games, work experience, education, skills or the quotes for the quote of the day - or asks what anime or quotes to add.
 ---
 
 # Updating the page's data
@@ -133,9 +133,27 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 - The array order is the order on narrow screens (one column); `column` (1 or 2) places the skill on wide screens, keeping the array order within a column.
 - `icon` is a Font Awesome icon imported by its own path (`@fortawesome/free-brands-svg-icons/faJs`), or one from `src/images/customFontAwesomeIcons.ts`.
 
+## Quotes for the quote of the day
+
+**File:** `src/constants/data/favoriteQuotes.ts`
+
+**Source:** Mark picks the quotes. When he asks for ideas, draft candidates, but list them for him to approve before adding any. Check each line's wording against a source and use the most common English translation; tell Mark when translations differ, and don't add a line you can't find a source for.
+
+**Rules** (the data test checks the first four):
+
+- At least 15 quotes, and no quote twice.
+- The text is at most `MAX_QUOTE_LENGTH` characters (160) and the credit, `Character, Work`, at most `MAX_QUOTE_CREDIT_LENGTH` (60). Shorten a quote by picking a shorter line, never by raising a cap.
+- At most two quotes from the same work.
+- `href` is `getAniListAnimeUrl(<id>)` for anime or `getSteamStoreUrl(<app id>)` for games, or left out when the work is on neither. For anime, use the AniList entry for the season the line is said in.
+- Only from anime and games Mark likes, and safe for work.
+- Leave out lines that could read, out of context, like Mark's own mean or selfish view.
+- Prefer lines that make sense to someone who hasn't seen the show or played the game.
+
+Adding or removing a quote reshuffles the daily order for everyone (the order is shuffled per run of as many days as there are quotes). That's expected; mention it to Mark.
+
 ## Not covered
 
-The Welcome section's quote, About Me text and contact links live in its component and rarely change. Edit them there if Mark asks.
+The About Me text and contact links live in the Welcome section's component and rarely change. Edit them there if Mark asks.
 
 ## Checks after any update
 
