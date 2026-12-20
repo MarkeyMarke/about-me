@@ -21,6 +21,7 @@ const appFiles = ['src/**/*.{ts,tsx}'];
 const testFiles = ['**/__test__/**'];
 const configFiles = [
     'vite.config.ts',
+    'knip.config.ts',
     'eslint.config.js',
     'stylelint.config.js',
 ];
