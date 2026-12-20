@@ -1,12 +1,12 @@
-## Welcome!
+# About me
 
-I started this project to showcase my skills from the years of experience I've culminated from school and work. Please feel free to reach out to me for any questions or feedback!
+Welcome! I started this project to showcase my skills from the years of experience I've culminated from school and work. Please feel free to reach out to me for any questions or feedback!
 
 ## Getting Started
 
 The site needs Node.js 26 (the exact version is in `.nvmrc`). With [nvm-windows](https://github.com/coreybutler/nvm-windows) or [nvm](https://github.com/nvm-sh/nvm):
 
-```
+```sh
 nvm install 26.15.0
 nvm use 26.15.0
 npm ci
@@ -18,8 +18,8 @@ npm start
 | Command                | What it does                                                                                                                                           |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                                                          |
-| `npm start`            | Runs the site at http://localhost:3000 with live reload while you edit                                                                                 |
-| `npm run preview`      | Builds the site, then serves that production build at http://localhost:3000 for a last look before merging                                             |
+| `npm start`            | Runs the site at <http://localhost:3000> with live reload while you edit                                                                               |
+| `npm run preview`      | Builds the site, then serves that production build at <http://localhost:3000> for a last look before merging                                           |
 | `npm run check`        | Type-checks with TypeScript, lints with ESLint, then checks that the SCSS files are formatted with Prettier                                            |
 | `npm run typecheck`    | Type-checks with TypeScript only                                                                                                                       |
 | `npm run lint`         | Lints `src`, `scripts` and `eslint` with ESLint only, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files. Warnings fail it too |
@@ -42,7 +42,7 @@ The Anime section shows favorite anime by genre, my AniList statistics and my An
 
 Every pull request, and every push to `main`, runs the checks on GitHub Actions: type-check, lint, tests (with the 90% coverage threshold) and the production build. The workflow is in `.github/workflows/ci.yml`.
 
-Merging into `main` deploys the site: once the checks pass on `main`, the workflow publishes that build to the `gh-pages` branch, which GitHub Pages serves at https://www.markcasapao.dev. Nothing is published if a check fails. To redeploy without a new commit, run the CI workflow on `main` from the repository's Actions tab.
+Merging into `main` deploys the site: once the checks pass on `main`, the workflow publishes that build to the `gh-pages` branch, which GitHub Pages serves at <https://www.markcasapao.dev>. Nothing is published if a check fails. To redeploy without a new commit, run the CI workflow on `main` from the repository's Actions tab.
 
 Every pull request also gets a preview of its build at `https://www.markcasapao.dev/pr-preview/pr-<number>/`, linked in a comment on the PR. It updates on every push and is removed when the PR is closed or merged. The workflow is in `.github/workflows/preview.yml` and uses [pr-preview-action](https://github.com/rossjrw/pr-preview-action). The build uses relative file paths (`base: './'` in `vite.config.ts`) so the same build works in a preview's subfolder.
 
