@@ -1,8 +1,8 @@
-@use 'src/constants/primitives';
-@use 'src/constants/colors' as colors;
-@use 'src/constants/fonts' as fonts;
-@use 'src/constants/pressed';
-@use 'src/constants/shimmer';
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fonts' as fonts;
+@use 'src/constants/scss/pressed';
+@use 'src/constants/scss/shimmer';
 
 @include shimmer.keyframes;
 

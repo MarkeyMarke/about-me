@@ -1,6 +1,6 @@
-@use 'src/constants/primitives';
-@use 'src/constants/colors' as colors;
-@use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/deviceDimensions' as dimensions;
 
 $quote-family: primitives.$font-georgia;
 $quote-size: 26px;

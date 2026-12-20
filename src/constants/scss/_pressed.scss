@@ -1,4 +1,4 @@
-@use 'src/constants/colors' as colors;
+@use 'src/constants/scss/colors' as colors;
 
 // The pressed look: soft blue with navy on top. It shows at once and fades
 // back on release. Include it last, after the hover and focus styles.

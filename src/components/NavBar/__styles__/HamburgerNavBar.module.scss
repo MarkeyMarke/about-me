@@ -1,10 +1,10 @@
-@use 'src/constants/primitives';
-@use 'src/constants/colors' as colors;
-@use 'src/constants/fonts' as fonts;
-@use 'src/constants/zIndex' as zIndex;
-@use 'src/constants/deviceDimensions' as dimensions;
-@use 'src/constants/focus';
-@use 'src/constants/pressed';
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fonts' as fonts;
+@use 'src/constants/scss/zIndex' as zIndex;
+@use 'src/constants/scss/deviceDimensions' as dimensions;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
 
 $title-size: primitives.$font-size-30;
 // The menu's close X

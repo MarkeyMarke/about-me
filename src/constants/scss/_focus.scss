@@ -1,4 +1,4 @@
-@use 'src/constants/colors' as colors;
+@use 'src/constants/scss/colors' as colors;
 
 // A thin ring that shows only for keyboard focus, not on mouse clicks.
 // A negative offset draws it inside the element, for full-width items.

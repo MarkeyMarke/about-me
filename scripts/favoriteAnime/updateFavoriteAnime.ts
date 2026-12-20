@@ -12,7 +12,7 @@ import { renderDataFile } from './utils/renderDataFile.ts';
 
 const ANILIST_USER = 'FiNalStaR';
 const OUTPUT_PATH = fileURLToPath(
-    new URL('../../src/constants/favoriteAnime.ts', import.meta.url),
+    new URL('../../src/constants/data/favoriteAnime.ts', import.meta.url),
 );
 const IMAGES_URL = new URL('../../src/images/', import.meta.url);
 const AVATAR_NAME = 'anilistAvatar';

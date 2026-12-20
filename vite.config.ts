@@ -49,7 +49,7 @@ export default defineConfig(({ command }) => ({
         },
         preprocessorOptions: {
             scss: {
-                // Lets SCSS files use paths like `@use 'src/constants/fonts'`.
+                // Lets SCSS files use paths like `@use 'src/constants/scss/fonts'`.
                 loadPaths: [projectRoot],
             },
         },

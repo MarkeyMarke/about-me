@@ -1,6 +1,6 @@
-@use 'src/constants/colors' as colors;
-@use 'src/constants/focus';
-@use 'src/constants/pressed';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
 
 // A faint underline marks inline links at rest
 $underline: rgba(colors.$link, 0.5);

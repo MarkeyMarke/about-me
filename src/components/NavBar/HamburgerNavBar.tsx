@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLaptopCode } from '@fortawesome/free-solid-svg-icons/faLaptopCode';
 import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
-import { sectionData } from '../../constants/sectionData';
+import { sectionData } from '../../constants/data/sectionData';
 import { NavItem } from './NavItem';
 import { SideDrawer } from './SideDrawer';
 import styles from './__styles__/HamburgerNavBar.module.scss';

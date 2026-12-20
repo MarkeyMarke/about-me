@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { EDUCATION } from '../../../../constants/education';
-import { WORK_EXPERIENCE } from '../../../../constants/workExperience';
+import { EDUCATION } from '../../../../constants/data/education';
+import { WORK_EXPERIENCE } from '../../../../constants/data/workExperience';
 import { EducationPanel } from '../EducationPanel';
 import { WorkPanel } from '../WorkPanel';
 

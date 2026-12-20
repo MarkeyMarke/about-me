@@ -1,6 +1,6 @@
-import veevaSystemsLogo from '../images/veevaSystemsLogo.jpg';
-import peerConnectionsLogo from '../images/peerConnectionsLogo.png';
-import type { WorkExperience } from '../types';
+import veevaSystemsLogo from '../../images/veevaSystemsLogo.jpg';
+import peerConnectionsLogo from '../../images/peerConnectionsLogo.png';
+import type { WorkExperience } from '../../types';
 
 /* Jobs, most recent first. */
 export const WORK_EXPERIENCE: readonly WorkExperience[] = [

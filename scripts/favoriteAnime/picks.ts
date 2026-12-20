@@ -2,7 +2,7 @@ import type { PickTab } from './types.ts';
 
 /**
  * The shows in each tab, by AniList ID. Edit this list, then run
- * `npm run anime:update` to rebuild src/constants/favoriteAnime.ts. Each tab
+ * `npm run anime:update` to rebuild src/constants/data/favoriteAnime.ts. Each tab
  * needs exactly 10 picks. `title` replaces AniList's title on the card, for
  * series names shorter than the season the cover comes from.
  */

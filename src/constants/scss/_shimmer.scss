@@ -1,4 +1,4 @@
-@use 'src/constants/colors' as colors;
+@use 'src/constants/scss/colors' as colors;
 
 // The loading look: a placeholder with a lighter band sweeping across it.
 // Include `keyframes` once at the top level of a module that uses `shimmer`.

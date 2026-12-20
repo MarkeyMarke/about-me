@@ -11,7 +11,7 @@ import {
     FAVORITE_ANIME_TABS,
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
-} from '../../../../constants/favoriteAnime';
+} from '../../../../constants/data/favoriteAnime';
 import tabStyles from '../../../Tab/__styles__/Tabs.module.scss';
 import watchHistoryStyles from '../__styles__/WatchHistory.module.scss';
 

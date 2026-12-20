@@ -1,9 +1,9 @@
-@use 'src/constants/primitives';
-@use 'src/constants/colors' as colors;
-@use 'src/constants/fonts' as fonts;
-@use 'src/constants/deviceDimensions' as dimensions;
-@use 'src/constants/focus';
-@use 'src/constants/pressed';
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fonts' as fonts;
+@use 'src/constants/scss/deviceDimensions' as dimensions;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
 
 $tab-font-size: primitives.$font-size-20;
 $small-tab-font-size: primitives.$font-size-16;

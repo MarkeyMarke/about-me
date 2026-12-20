@@ -3,7 +3,7 @@ import {
     getSteamCoverSrcSet,
     getSteamCoverUrl,
     getSteamStoreUrl,
-} from '../../services/steam';
+} from '../../../services/steam';
 
 describe('favoriteGames', () => {
     test('every game has a unique id and app ID', () => {

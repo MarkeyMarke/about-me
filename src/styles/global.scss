@@ -1,7 +1,7 @@
 // Styles for the whole page, rather than for one component. Everything else
 // lives in a CSS module next to the component it styles.
 @use 'reset';
-@use 'src/constants/fonts';
+@use 'src/constants/scss/fonts';
 
 html {
     scroll-behavior: smooth;

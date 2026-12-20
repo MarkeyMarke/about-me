@@ -3,7 +3,7 @@ import { ImageLink } from '../../ImageLink';
 import {
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
-} from '../../../constants/favoriteAnime';
+} from '../../../constants/data/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,
     type AniListProfile,

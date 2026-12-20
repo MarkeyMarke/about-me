@@ -31,7 +31,7 @@ describe('renderDataFile', () => {
         const source = renderDataFile(tabs, avatar, stats);
 
         expect(source).toContain(
-            "import savedAvatar from '../images/anilistAvatar.png';",
+            "import savedAvatar from '../../images/anilistAvatar.png';",
         );
         expect(source).toContain(
             'export const SAVED_AVATAR_SRC = savedAvatar;',

@@ -1,5 +1,5 @@
-@use 'src/constants/colors' as colors;
-@use 'src/constants/deviceDimensions' as dimensions;
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/deviceDimensions' as dimensions;
 
 $phone-viewport-max-width: 600px;
 

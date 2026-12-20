@@ -1,6 +1,6 @@
 import { Suspense, use } from 'react';
 import { InlineLink } from '../../InlineLink';
-import { ANIME_STATS_FALLBACK } from '../../../constants/favoriteAnime';
+import { ANIME_STATS_FALLBACK } from '../../../constants/data/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,
     formatAnimeStats,
