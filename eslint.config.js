@@ -9,6 +9,7 @@ import eslintReact from '@eslint-react/eslint-plugin';
 import testingLibrary from 'eslint-plugin-testing-library';
 import jestDom from 'eslint-plugin-jest-dom';
 import vitest from '@vitest/eslint-plugin';
+import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
@@ -18,6 +19,18 @@ const projectRoot = import.meta.dirname;
 
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
+    // A disable comment that no longer hides a problem fails the lint, so it
+    // gets removed before it can hide the next real problem on that line.
+    { linterOptions: { reportUnusedDisableDirectives: 'error' } },
+    // Each disable comment names the rules it turns off and says why after
+    // `--`, and a block disable is closed again, so every exception is
+    // visible and explained.
+    eslintComments.recommended,
+    {
+        rules: {
+            '@eslint-community/eslint-comments/require-description': 'error',
+        },
+    },
 
     // The same rule sets the old .eslintrc.json extended, in the same order:
     // airbnb, eslint:recommended, plugin:react/recommended and
@@ -72,6 +85,8 @@ export default [
             // Covered by @eslint-react/dom-no-dangerously-set-innerhtml
             '@eslint-react/dom-no-dangerously-set-innerhtml-with-children':
                 'off',
+            // Covered by linterOptions.reportUnusedDisableDirectives
+            '@eslint-community/eslint-comments/no-unused-enable': 'off',
             // Deprecated in favour of core no-loss-of-precision
             '@typescript-eslint/no-loss-of-precision': 'off',
         },
