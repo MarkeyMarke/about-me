@@ -60,7 +60,7 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(101338),
     },
     {
-        text: "You have no enemies. No one has any enemies. There is no one that it's okay to hurt.",
+        text: "You have no enemies. No one has any enemies. There's no one it's okay to hurt.",
         character: 'Thors',
         work: 'Vinland Saga',
         href: getAniListAnimeUrl(101348),
