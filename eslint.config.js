@@ -13,6 +13,7 @@ import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/conf
 import regexp from 'eslint-plugin-regexp';
 import unicorn from 'eslint-plugin-unicorn';
 import node from 'eslint-plugin-n';
+import jsdoc from 'eslint-plugin-jsdoc';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
@@ -113,6 +114,20 @@ export default [
         eslintReact.configs['strict-type-checked'],
         eslintReact.configs['disable-conflict-eslint-plugin-react'],
     ].map((config) => ({ ...config, files: appFiles })),
+    // Doc comments that exist are well formed: real tags, parameter names
+    // that match the function, and no types, which TypeScript already has.
+    { ...jsdoc.configs['flat/recommended-typescript-error'], files: tsFiles },
+    {
+        files: tsFiles,
+        rules: {
+            // Doc comments are prose where a name and type don't say enough,
+            // not something every function or parameter has to have.
+            'jsdoc/require-jsdoc': 'off',
+            'jsdoc/require-param': 'off',
+            'jsdoc/require-returns': 'off',
+            'jsdoc/require-property': 'off',
+        },
+    },
     // Code that runs in Node (scripts, local lint rules, config files) only
     // uses Node APIs that exist in the version package.json's engines allows,
     // and none that are deprecated.
