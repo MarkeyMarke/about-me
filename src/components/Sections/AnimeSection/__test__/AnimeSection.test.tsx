@@ -23,6 +23,26 @@ const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
     (typeof FAVORITE_ANIME_TABS)[number],
 ];
 
+// Chrome fires a blur with no destination while it removes the focused
+// element; jsdom doesn't. This makes jsdom behave like Chrome.
+const blurOnRemoveLikeChrome = () => {
+    const { removeChild } = Node.prototype;
+    vi.spyOn(Node.prototype, 'removeChild').mockImplementation(function remove<
+        T extends Node,
+    >(this: Node, child: T): T {
+        const focused = document.activeElement;
+        if (focused && child.contains(focused)) {
+            focused.dispatchEvent(
+                new FocusEvent('focusout', {
+                    bubbles: true,
+                    relatedTarget: null,
+                }),
+            );
+        }
+        return Reflect.apply(removeChild, this, [child]) as T;
+    });
+};
+
 const renderSection = () =>
     render(<AnimeSection sectionRef={{ current: null }} />);
 
@@ -35,6 +55,10 @@ const statsParagraph = () =>
     );
 
 describe('AnimeSection', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
         vi.mocked(useAnimeStats).mockReturnValue({
@@ -166,5 +190,95 @@ describe('AnimeSection', () => {
         expect(
             screen.getByRole('list', { name: thirdTab.label }),
         ).toBeInTheDocument();
+    });
+
+    test('start each genre at its first card in the dropdown', async () => {
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        renderSection();
+        const [, secondCard] = within(
+            screen.getByRole('list', { name: firstTab.label }),
+        ).getAllByRole('link');
+        secondCard?.focus();
+
+        await userEvent.selectOptions(
+            screen.getByRole('combobox', { name: 'Genre' }),
+            thirdTab.id,
+        );
+
+        const [firstCard] = within(
+            screen.getByRole('list', { name: thirdTab.label }),
+        ).getAllByRole('link');
+        expect(firstCard).toHaveAttribute('tabindex', '0');
+    });
+
+    test('keep focus on the genre control when the tabs become a dropdown', async () => {
+        const { rerender } = renderSection();
+        await userEvent.click(
+            screen.getByRole('tab', { name: thirdTab.label }),
+        );
+
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        rerender(<AnimeSection sectionRef={{ current: null }} />);
+
+        expect(screen.getByRole('combobox', { name: 'Genre' })).toHaveFocus();
+    });
+
+    test('keep focus on the genre control when the dropdown becomes tabs', () => {
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        const { rerender } = renderSection();
+        screen.getByRole('combobox', { name: 'Genre' }).focus();
+
+        vi.mocked(useTabsLayout).mockReturnValue('regular');
+        rerender(<AnimeSection sectionRef={{ current: null }} />);
+
+        expect(screen.getByRole('tab', { name: firstTab.label })).toHaveFocus();
+    });
+
+    test('leave focus alone when it is outside the genre control', () => {
+        const { rerender } = render(
+            <>
+                <button type="button">Elsewhere</button>
+                <AnimeSection sectionRef={{ current: null }} />
+            </>,
+        );
+        const elsewhere = screen.getByRole('button', { name: 'Elsewhere' });
+        elsewhere.focus();
+
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        rerender(
+            <>
+                <button type="button">Elsewhere</button>
+                <AnimeSection sectionRef={{ current: null }} />
+            </>,
+        );
+
+        expect(elsewhere).toHaveFocus();
+    });
+
+    test('keep focus on the genre control when the browser blurs a removed tab', async () => {
+        blurOnRemoveLikeChrome();
+        const { rerender } = renderSection();
+        await userEvent.click(
+            screen.getByRole('tab', { name: thirdTab.label }),
+        );
+
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        rerender(<AnimeSection sectionRef={{ current: null }} />);
+
+        expect(screen.getByRole('combobox', { name: 'Genre' })).toHaveFocus();
+    });
+
+    test('leave focus alone after the visitor clicks away from the tabs', async () => {
+        const { rerender } = renderSection();
+        await userEvent.click(
+            screen.getByRole('tab', { name: thirdTab.label }),
+        );
+        // Clicking blank page moves focus to nothing in particular
+        await userEvent.click(document.body);
+
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        rerender(<AnimeSection sectionRef={{ current: null }} />);
+
+        expect(document.body).toHaveFocus();
     });
 });

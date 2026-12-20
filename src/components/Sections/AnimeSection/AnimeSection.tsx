@@ -1,4 +1,4 @@
-import { useRef, useState, type Ref } from 'react';
+import { useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { PageSection } from '../../PageSection';
 import { ImageLink } from '../../ImageLink';
 import { Paragraph } from '../../Paragraph';
@@ -47,6 +47,29 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const tabListRef = useRef<HTMLDivElement>(null);
     const layout = useTabsLayout(containerRef, tabListRef);
+    // Whether keyboard focus is on the tabs or the dropdown. Removing the
+    // focused element fires no blur, so this stays true across a switch.
+    const focusInside = useRef(false);
+
+    // Switching between tabs and the dropdown removes the focused control,
+    // which would drop focus to the page. Hand it to the new control instead.
+    useLayoutEffect(() => {
+        const container = containerRef.current;
+        if (
+            !container ||
+            !focusInside.current ||
+            container.contains(document.activeElement)
+        ) {
+            return;
+        }
+        container
+            .querySelector<HTMLElement>(
+                layout === 'dropdown'
+                    ? 'select'
+                    : '[role="tab"][aria-selected="true"]',
+            )
+            ?.focus();
+    }, [layout]);
     const { loading, stats } = useAnimeStats(ANIME_STATS_FALLBACK);
     const { shows, episodes, days } = formatAnimeStats(stats);
     const selectedTab =
@@ -123,7 +146,18 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                     </Paragraph>
                 </div>
             </div>
-            <div className={styles.favoriteAnimeContainer} ref={containerRef}>
+            <div
+                className={styles.favoriteAnimeContainer}
+                ref={containerRef}
+                onFocus={() => {
+                    focusInside.current = true;
+                }}
+                onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                        focusInside.current = false;
+                    }
+                }}
+            >
                 <h3>Favorite Anime</h3>
                 {layout === 'dropdown' ? (
                     <>
@@ -132,7 +166,11 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                             selectedId={selectedId}
                             onSelect={setSelectedId}
                         />
-                        <div className={styles.genrePanel}>
+                        {/* Keyed by genre, so each genre starts at its first card */}
+                        <div
+                            className={styles.genrePanel}
+                            key={selectedTab?.id}
+                        >
                             {selectedTab && coverGrid(selectedTab)}
                         </div>
                     </>
