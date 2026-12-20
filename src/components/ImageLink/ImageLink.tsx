@@ -9,6 +9,8 @@ interface ImageLinkProps {
     subText?: string;
     /** Extra classes for the outer container, so a parent can place it */
     className?: string;
+    /** 'logo' keeps the whole image inside the circle; 'photo' fills it */
+    imageFit?: 'logo' | 'photo';
 }
 
 export function ImageLink({
@@ -17,6 +19,7 @@ export function ImageLink({
     imageAltText,
     subText = '',
     className,
+    imageFit = 'logo',
 }: ImageLinkProps) {
     return (
         <div className={cn(styles.imageLinkContainer, className)}>
@@ -25,7 +28,11 @@ export function ImageLink({
                     <div className={styles.imageLinkOverlay} aria-hidden="true">
                         More info
                     </div>
-                    <img src={image} alt={imageAltText} />
+                    <img
+                        src={image}
+                        alt={imageAltText}
+                        className={cn(imageFit === 'photo' && styles.photo)}
+                    />
                 </a>
             </div>
             {subText && <span>{subText}</span>}
