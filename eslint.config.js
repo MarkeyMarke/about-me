@@ -256,6 +256,21 @@ export default [
             // Optional props are typed as possibly undefined, so they don't
             // need a default. typescript-eslint flags `= undefined` defaults.
             'react/require-default-props': 'off',
+            // A switch on a union type lists every member, so adding one shows
+            // each switch that needs a new case. Only a switch on a wider type,
+            // like string, needs a default. This replaces Airbnb's
+            // default-case, whose default on a union would hide a missing case.
+            '@typescript-eslint/switch-exhaustiveness-check': [
+                'error',
+                { requireDefaultForNonUnion: true },
+            ],
+            'default-case': 'off',
+            // verbatimModuleSyntax already makes type imports say `type`.
+            // These pick one way to write it: `import type { A }` when
+            // everything imported is a type, and `import { b, type A }` when
+            // values and types come from the same file.
+            '@typescript-eslint/no-import-type-side-effects': 'error',
+            'import/no-duplicates': ['error', { 'prefer-inline': true }],
             // Numbers read fine in template strings, like `${radius}vh`.
             '@typescript-eslint/restrict-template-expressions': [
                 'error',

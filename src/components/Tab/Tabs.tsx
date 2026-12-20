@@ -1,6 +1,11 @@
-import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import {
+    useRef,
+    useState,
+    type KeyboardEvent,
+    type ReactNode,
+    type RefObject,
+} from 'react';
 import cn from 'classnames';
-import { useRef, useState } from 'react';
 import { Tab } from './Tab';
 import { TabPanel } from './TabPanel';
 import styles from './__styles__/Tabs.module.scss';
