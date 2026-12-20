@@ -1,11 +1,11 @@
 ---
 name: update-page-data
-description: Use when Mark asks to update, refresh or change the page's data - favorite anime, AniList avatar or statistics, favorite games, work experience, education or skills - or asks what anime to add.
+description: Use when Mark asks to update, refresh or change the page's data - his GitHub profile picture, favorite anime, AniList avatar or statistics, favorite games, work experience, education or skills - or asks what anime to add.
 ---
 
 # Updating the page's data
 
-The page's content lives in `src/constants/data/` and `src/images/`. Nothing regenerates it: each file is edited by hand, following the section below for that data. Change only what Mark asked for, keep each file's existing style, and run the checks at the end.
+The page's content lives in `src/constants/data/` and `src/images/`. Nothing regenerates it: each file is edited by hand, following the section below for that data. Change only the content Mark asked about (which picks, games or entries), but bring everything derived from a live source up to date, as the anime section says. Keep each file's existing style, and run the checks at the end.
 
 Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
@@ -20,6 +20,8 @@ Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 ## Anime
 
 **Files:** `src/constants/data/favoriteAnime.ts`, `src/images/anilistAvatar.<type>`
+
+**Every anime update is a full rebuild**, even for one swapped pick: query AniList fresh and recompute the whole file from the current picks (the cards in the file, plus Mark's changes). Scores, cover addresses (they're hashed and change when AniList replaces a cover), card order, tab order, statistics and the avatar can all have changed since the last update, and a partial edit leaves them stale or broken.
 
 **Source:** Mark's AniList, user `FiNalStaR` (the same name as `src/services/anilist/anilistUserName.ts`). Ask AniList's public GraphQL API, no key needed: `POST https://graphql.anilist.co` with `Content-Type: application/json`, body `{ "query": QUERY, "variables": { "userName": "FiNalStaR" } }`:
 
