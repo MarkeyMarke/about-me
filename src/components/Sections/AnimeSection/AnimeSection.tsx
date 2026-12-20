@@ -39,8 +39,9 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const tabListRef = useRef<HTMLDivElement>(null);
     const layout = useTabsLayout(containerRef, tabListRef);
-    // Whether keyboard focus is on the tabs or the dropdown. Removing the
-    // focused element fires no blur, so this stays true across a switch.
+    // Whether keyboard focus is on the tabs or the dropdown. The browser does
+    // fire a blur when the focused control is removed, but React ignores
+    // events during its commit, so this stays true across a switch.
     const focusInside = useRef(false);
 
     // Switching between tabs and the dropdown removes the focused control,

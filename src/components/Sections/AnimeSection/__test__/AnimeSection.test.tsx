@@ -2,7 +2,10 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnimeSection } from '../AnimeSection';
 import { useTabsLayout } from '../useTabsLayout';
-import { getAniListProfile } from '../../../../services/anilist';
+import {
+    getAniListProfile,
+    type AniListProfile,
+} from '../../../../services/anilist';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
@@ -17,6 +20,11 @@ vi.mock('../../../../services/anilist', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../services/anilist')>()),
     getAniListProfile: vi.fn(),
 }));
+
+// Like the real helper, every call gets the same promise
+const answerWith = (profile: AniListProfile | null) => {
+    vi.mocked(getAniListProfile).mockReturnValue(Promise.resolve(profile));
+};
 
 // AniList hasn't answered yet
 const stillLoading = () =>
@@ -58,7 +66,7 @@ const statsParagraph = () =>
 describe('AnimeSection', () => {
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
-        vi.mocked(getAniListProfile).mockResolvedValue(null);
+        answerWith(null);
     });
 
     test('render the intro', async () => {
@@ -90,7 +98,7 @@ describe('AnimeSection', () => {
     });
 
     test('show the saved avatar when AniList has the same one', async () => {
-        vi.mocked(getAniListProfile).mockResolvedValue({
+        answerWith({
             avatarUrl: SAVED_AVATAR_SOURCE_URL,
             stats: ANIME_STATS_FALLBACK,
         });
@@ -102,7 +110,7 @@ describe('AnimeSection', () => {
     });
 
     test('show a new avatar from AniList', async () => {
-        vi.mocked(getAniListProfile).mockResolvedValue({
+        answerWith({
             avatarUrl: 'https://s4.anilist.co/avatar/new.png',
             stats: ANIME_STATS_FALLBACK,
         });
@@ -114,7 +122,7 @@ describe('AnimeSection', () => {
     });
 
     test('use the saved numbers and avatar when AniList fails', async () => {
-        vi.mocked(getAniListProfile).mockResolvedValue(null);
+        answerWith(null);
         await renderSection();
 
         expect(statsParagraph()).toHaveTextContent(
@@ -126,7 +134,7 @@ describe('AnimeSection', () => {
     });
 
     test('show the statistics in the paragraph', async () => {
-        vi.mocked(getAniListProfile).mockResolvedValue({
+        answerWith({
             avatarUrl: SAVED_AVATAR_SOURCE_URL,
             stats: {
                 count: 1234,
@@ -158,6 +166,8 @@ describe('AnimeSection', () => {
         );
         const bars = paragraph.querySelector(`.${placeholder}`);
         expect(bars).toHaveAttribute('aria-hidden', 'true');
+        // Keeps the placeholder's hidden AniList link out of the Tab order
+        expect(bars).toHaveAttribute('inert');
         expect(
             screen.queryByRole('link', { name: 'AniList' }),
         ).not.toBeInTheDocument();
@@ -226,6 +236,36 @@ describe('AnimeSection', () => {
         );
         expect(
             screen.getByRole('list', { name: thirdTab.label }),
+        ).toBeInTheDocument();
+    });
+
+    test('keep the chosen genre when the dropdown becomes tabs', async () => {
+        vi.mocked(useTabsLayout).mockReturnValue('dropdown');
+        const { rerender } = await renderSection();
+        await userEvent.selectOptions(
+            screen.getByRole('combobox', { name: 'Genre' }),
+            fourthTab.id,
+        );
+
+        vi.mocked(useTabsLayout).mockReturnValue('regular');
+        rerender(<AnimeSection sectionRef={{ current: null }} />);
+
+        expect(
+            screen.getByRole('tab', { name: fourthTab.label }),
+        ).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('keep the statistics showing after choosing a genre', async () => {
+        await renderSection();
+        await userEvent.click(
+            screen.getByRole('tab', { name: thirdTab.label }),
+        );
+
+        expect(
+            statsParagraph().querySelector('[aria-busy]'),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.getByRole('img', { name: "Mark's AniList avatar" }),
         ).toBeInTheDocument();
     });
 
