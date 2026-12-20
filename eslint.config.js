@@ -101,6 +101,8 @@ export default [
         },
         rules: {
             'import/extensions': ['error', 'ignorePackages', { ts: 'always' }],
+            // Scripts report to the terminal.
+            'no-console': 'off',
             'import/no-extraneous-dependencies': [
                 'error',
                 { devDependencies: true },
