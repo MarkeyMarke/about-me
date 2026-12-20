@@ -4,9 +4,9 @@ import {
 } from '../../../../../constants/data/favoriteAnime';
 import type { AniListProfile } from '../../../../../services/anilist';
 import { getAvatarSrc } from '../getAvatarSrc';
-import { loadImage } from '../loadImage';
+import { loadImage } from '../../../../../services/image';
 
-vi.mock('../loadImage');
+vi.mock('../../../../../services/image');
 
 const NEW_AVATAR = 'https://s4.anilist.co/avatar/new.png';
 const stats = { count: 900, episodesWatched: 10000, minutesWatched: 250000 };

@@ -3,7 +3,7 @@ import {
     SAVED_AVATAR_SRC,
 } from '../../../../constants/data/favoriteAnime';
 import type { AniListProfile } from '../../../../services/anilist';
-import { loadImage } from './loadImage';
+import { loadImage } from '../../../../services/image';
 
 // One answer per AniList request, so use() gets the same promise every render
 const avatarSrcs = new WeakMap<

@@ -15,7 +15,7 @@ import {
 
 vi.mock('../useTabsLayout');
 // Pictures load at once; the test environment never loads images
-vi.mock('../utils/loadImage', () => ({
+vi.mock('../../../../services/image', () => ({
     loadImage: () => Promise.resolve(true),
 }));
 vi.mock('../../../../services/anilist', async (importOriginal) => ({
