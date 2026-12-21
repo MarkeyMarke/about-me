@@ -1,22 +1,9 @@
-import {
-    useRef,
-    useState,
-    type KeyboardEvent,
-    type ReactNode,
-    type RefObject,
-} from 'react';
+import { useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import cn from 'classnames';
 import { Tab } from './Tab';
 import { TabPanel } from './TabPanel';
+import type { TabItem } from './types';
 import styles from './__styles__/Tabs.module.scss';
-
-export interface TabItem {
-    id: string;
-    label: string;
-    content: ReactNode;
-    tabClassName?: string;
-    tabPanelClassName?: string;
-}
 
 interface TabsProps {
     /** At least one tab. The first one starts selected. */

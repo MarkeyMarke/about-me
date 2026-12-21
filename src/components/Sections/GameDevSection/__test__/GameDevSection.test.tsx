@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { GameDevSection } from '../GameDevSection';
-import { FAVORITE_GAMES } from '../../../../constants/data/favoriteGames';
+import { FAVORITE_GAMES } from '../constants/favoriteGames';
 
 describe('GameDevSection', () => {
     const renderSection = () =>

@@ -1,26 +1,34 @@
 import { useLayoutEffect, useRef, useState, type Ref } from 'react';
-import { PageSection } from '../../PageSection';
-import { ImageLink } from '../../ImageLink';
-import { Paragraph } from '../../Paragraph';
-import { Tabs, type TabItem } from '../../Tab';
-import { CoverGrid } from '../../CoverGrid';
-import { sectionData } from '../../../constants/data/sectionData';
-import { FAVORITE_ANIME_TABS } from '../../../constants/data/favoriteAnime';
-import {
-    ANILIST_PROFILE_URL,
-    getAniListProfile,
-} from '../../../services/anilist';
-import type { AnimeTab } from '../../../types';
+import { PageSection } from '@/components/PageSection';
+import { ImageLink } from '@/components/ImageLink';
+import { Paragraph } from '@/components/Paragraph';
+import { Tabs, type TabItem } from '@/components/Tab';
+import { CoverGrid, type Cover } from '@/components/CoverGrid';
+import { sectionData } from '@/constants/sectionData';
+import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
+import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
+import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
+import { getAniListProfile } from './utils/getAniListProfile';
+import type { AnimeTab, FavoriteAnime } from './types';
 import { GenreSelect } from './GenreSelect';
-import { useTabsLayout } from './useTabsLayout';
+import { useTabsLayout } from './utils/useTabsLayout';
 import { WatchHistory } from './WatchHistory';
 import { getAvatarSrc } from './utils/getAvatarSrc';
-import { toCover } from './utils/toCover';
+import { getAniListCoverSrcSet } from './utils/getAniListCoverSrcSet';
 import styles from './__styles__/AnimeSection.module.scss';
 
 interface AnimeSectionProps {
     sectionRef: Ref<HTMLElement>;
 }
+
+/** A favorite anime as a card in the cover grid. */
+const toCover = (anime: FavoriteAnime): Cover => ({
+    id: String(anime.anilistId),
+    title: anime.title,
+    href: getAniListAnimeUrl(anime.anilistId),
+    imageSrc: anime.coverUrl,
+    imageSrcSet: getAniListCoverSrcSet(anime),
+});
 
 const coverGrid = ({ label, anime }: AnimeTab) => (
     <CoverGrid

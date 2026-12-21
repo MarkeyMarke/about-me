@@ -15,6 +15,7 @@ import unicorn from 'eslint-plugin-unicorn';
 import node from 'eslint-plugin-n';
 import jsdoc from 'eslint-plugin-jsdoc';
 import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
+import { importPathStyle } from './eslint/rules/importPathStyle.ts';
 
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
@@ -209,13 +210,22 @@ export default [
         files: appFiles,
         plugins: {
             local: {
-                rules: { 'no-undefined-style-class': noUndefinedStyleClass },
+                rules: {
+                    'no-undefined-style-class': noUndefinedStyleClass,
+                    'import-path-style': importPathStyle,
+                },
             },
         },
         rules: {
             'local/no-undefined-style-class': [
                 'error',
                 { loadPaths: [projectRoot] },
+            ],
+            // Imports that leave a barrel use the @/ alias; imports inside it
+            // stay relative, so a barrel moves as a unit.
+            'local/import-path-style': [
+                'error',
+                { srcRoot: `${projectRoot}/src` },
             ],
         },
     },

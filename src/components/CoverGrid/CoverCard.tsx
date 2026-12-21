@@ -1,12 +1,6 @@
 import type { FocusEventHandler, KeyboardEventHandler } from 'react';
+import type { CoverCardProps } from './types';
 import styles from './__styles__/CoverCard.module.scss';
-
-export interface CoverCardProps {
-    title: string;
-    href: string;
-    imageSrc: string;
-    imageSrcSet: string;
-}
 
 interface CoverCardLinkProps extends CoverCardProps {
     /** Where the link goes, as said in its accessible name */

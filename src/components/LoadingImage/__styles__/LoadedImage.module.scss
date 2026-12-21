@@ -1,0 +1,16 @@
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fadeIn';
+@use 'src/constants/scss/fillParent';
+
+@include fadeIn.keyframes;
+
+// The stand-in shown when there's no image
+.missing {
+    @include fillParent.fill-parent;
+
+    background-color: colors.$placeholder;
+}
+
+.fade-in {
+    @include fadeIn.fade-in;
+}

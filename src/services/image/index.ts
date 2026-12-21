@@ -1,1 +1,0 @@
-export { loadFirstImage } from './loadFirstImage';

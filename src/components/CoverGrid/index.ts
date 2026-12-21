@@ -1,1 +1,2 @@
-export { CoverGrid, type Cover } from './CoverGrid';
+export { CoverGrid } from './CoverGrid';
+export type { Cover } from './types';

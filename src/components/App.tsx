@@ -1,15 +1,15 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { Scrollspy } from '@makotot/ghostui';
-import { NavBar } from './NavBar';
-import { WelcomeSection } from './Sections/WelcomeSection';
-import { ExperienceSection } from './Sections/ExperienceSection';
-import { DNDSection } from './Sections/DNDSection';
-import { GameDevSection } from './Sections/GameDevSection';
-import { AnimeSection } from './Sections/AnimeSection';
-import { AnimatedWallpaper } from './AnimatedWallpaper';
+import { NavBar } from '@/components/NavBar';
+import { WelcomeSection } from '@/components/Sections/WelcomeSection';
+import { ExperienceSection } from '@/components/Sections/ExperienceSection';
+import { DNDSection } from '@/components/Sections/DNDSection';
+import { GameDevSection } from '@/components/Sections/GameDevSection';
+import { AnimeSection } from '@/components/Sections/AnimeSection';
+import { AnimatedWallpaper } from '@/components/AnimatedWallpaper';
 // Loaded after the components' styles, like the old App.scss, so the cascade
 // stays the same.
-import '../styles/global.scss';
+import '@/styles/global.scss';
 import styles from './__styles__/App.module.scss';
 
 export function App() {

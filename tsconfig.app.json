@@ -13,6 +13,9 @@
         "skipLibCheck": true,
         "verbatimModuleSyntax": true,
         "erasableSyntaxOnly": true,
+        // `@/` is src/, for imports from outside the current barrel. Vite has
+        // the same alias in vite.config.ts.
+        "paths": { "@/*": ["./src/*"] },
 
         "strict": true,
         "noUncheckedIndexedAccess": true,

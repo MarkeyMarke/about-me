@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { LoadingImage } from '../LoadingImage';
+import { LoadingImage } from '@/components/LoadingImage';
 import styles from './__styles__/ImageLink.module.scss';
 
 type ImageFit = 'logo' | 'photo';

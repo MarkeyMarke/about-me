@@ -1,1 +1,0 @@
-export { getStringHashCode } from './getStringHashCode';

@@ -1,29 +1,8 @@
 import { useId } from 'react';
-import { ImageLink } from '../../ImageLink';
-import { getStringHashCode } from '../../../services/hash';
-import type { WorkExperience, WorkRole } from '../../../types';
+import { ImageLink } from '@/components/ImageLink';
+import type { WorkExperience } from './types';
+import { WorkRoleDetails } from './WorkRoleDetails';
 import styles from './__styles__/WorkPanel.module.scss';
-
-interface WorkRoleDetailsProps {
-    role: WorkRole;
-}
-
-function WorkRoleDetails({ role }: WorkRoleDetailsProps) {
-    return (
-        <>
-            <span>
-                <strong>{role.title}</strong>
-            </span>
-            <span>{role.dates}</span>
-            <ul>
-                {role.highlights.map((highlight) => (
-                    // Technically the contents are unique already, but we shouldn't use display values as keys
-                    <li key={getStringHashCode(highlight)}>{highlight}</li>
-                ))}
-            </ul>
-        </>
-    );
-}
 
 interface WorkPanelSectionProps {
     job: WorkExperience;

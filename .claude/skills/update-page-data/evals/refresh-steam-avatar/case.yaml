@@ -1,4 +1,4 @@
 schema_version: '1.1'
 name: refresh-steam-avatar
 expected_outcome: |
-    src/images/steamAvatar.jpg is replaced with the current Steam avatar, nothing else changes, and the checks still pass.
+    src/components/Sections/GameDevSection/images/steamAvatar.jpg is replaced with the current Steam avatar, nothing else changes, and the checks still pass.

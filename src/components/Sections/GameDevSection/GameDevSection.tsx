@@ -1,13 +1,13 @@
 import type { Ref } from 'react';
-import { PageSection } from '../../PageSection';
-import { sectionData } from '../../../constants/data/sectionData';
-import { ImageLink } from '../../ImageLink';
-import steamAvatar from '../../../images/steamAvatar.jpg';
+import { PageSection } from '@/components/PageSection';
+import { sectionData } from '@/constants/sectionData';
+import { ImageLink } from '@/components/ImageLink';
+import { Paragraph } from '@/components/Paragraph';
+import { InlineLink } from '@/components/InlineLink';
+import { CoverGrid } from '@/components/CoverGrid';
 import styles from './__styles__/GameDevSection.module.scss';
-import { Paragraph } from '../../Paragraph';
-import { InlineLink } from '../../InlineLink';
-import { CoverGrid } from '../../CoverGrid';
-import { FAVORITE_GAMES } from '../../../constants/data/favoriteGames';
+import steamAvatar from './images/steamAvatar.jpg';
+import { FAVORITE_GAMES } from './constants/favoriteGames';
 
 const steamProfileHref = 'https://steamcommunity.com/id/finaistar/';
 

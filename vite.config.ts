@@ -19,6 +19,10 @@ const hashClassName = (className: string, filePath: string) =>
 
 export default defineConfig(({ command }) => ({
     plugins: [react()],
+    resolve: {
+        // `@/` is src/, as in tsconfig.app.json
+        alias: [{ find: /^@\//, replacement: `${projectRoot}src/` }],
+    },
     // Relative file paths in the build, so the same build works at the site's
     // root and in a PR preview's subfolder (/pr-preview/pr-N/).
     base: './',

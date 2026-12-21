@@ -1,5 +1,5 @@
-import savedAvatar from '../../../../images/githubAvatar.png';
-import { loadFirstImage } from '../../../../services/image';
+import { loadFirstImage } from '@/utils/loadFirstImage';
+import savedAvatar from '../images/githubAvatar.png';
 
 // GitHub serves the current avatar at this fixed address, at up to 400px (2x
 // the 200px circle). The address stays the same when the picture changes.

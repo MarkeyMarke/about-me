@@ -1,5 +1,5 @@
-import { getRandomNumber } from '../../../services/random';
-import { CIRCLE_HEX_COLORS } from './circleHexColors';
+import { getRandomNumber } from '@/utils/getRandomNumber';
+import { CIRCLE_HEX_COLORS } from '../constants/circleHexColors';
 
 /** Picks one of the circle colors at random. */
 export const getRandomColor = (): string => {

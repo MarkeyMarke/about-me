@@ -1,11 +1,11 @@
-import { SkillsPanelSection } from './SkillsPanelSection';
-import { useIsDeviceNarrower } from '../../../services/viewport';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import {
     NAV_WIDTH_PX,
     MAIN_PAGE_HORIZONTAL_PADDING_PX,
-} from '../../../constants/deviceDimensions';
-import { SKILLS } from '../../../constants/data/skills';
-import type { Skill } from '../../../types';
+} from '@/constants/deviceDimensions';
+import { SkillsPanelSection } from './SkillsPanelSection';
+import { SKILLS } from './constants/skills';
+import type { Skill } from './types';
 import styles from './__styles__/SkillsPanel.module.scss';
 
 const DOUBLE_COLUMN_PANEL_MIN_WIDTH_PX = 1200;

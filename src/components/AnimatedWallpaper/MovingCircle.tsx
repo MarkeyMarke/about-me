@@ -1,4 +1,6 @@
-import { getRandomColor, getRandomRadius, getRandomCoords } from './utils';
+import { getRandomColor } from './utils/getRandomColor';
+import { getRandomRadius } from './utils/getRandomRadius';
+import { getRandomCoords } from './utils/getRandomCoords';
 import styles from './__styles__/AnimatedWallpaper.module.scss';
 
 interface MovingCircleProps {

@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CoverGrid, type Cover } from '../CoverGrid';
+import { CoverGrid } from '../CoverGrid';
+import type { Cover } from '../types';
 
 const makeGames = (count: number): Cover[] =>
     Array.from({ length: count }, (_, i) => ({
