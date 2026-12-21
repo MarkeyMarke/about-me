@@ -100,6 +100,12 @@ $bubble-tail-overhang: 10px;
         animation-play-state: paused;
         color: $dice;
         transition: color 0.5s;
+
+        // No visible spin, but the animation still ends, which is what
+        // reveals the roll. `animation: none` would leave it rolling forever.
+        @media (prefers-reduced-motion: reduce) {
+            animation-duration: 1ms;
+        }
     }
 }
 
@@ -157,5 +163,12 @@ $bubble-tail-overhang: 10px;
     &.rolling {
         opacity: 0;
         transform: scale(0.85);
+    }
+
+    // Only fades, without shrinking, for users who asked for reduced motion
+    @media (prefers-reduced-motion: reduce) {
+        &.rolling {
+            transform: none;
+        }
     }
 }
