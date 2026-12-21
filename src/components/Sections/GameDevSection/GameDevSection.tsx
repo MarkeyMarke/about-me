@@ -7,7 +7,7 @@ import styles from './__styles__/GameDevSection.module.scss';
 import { Paragraph } from '../../Paragraph';
 import { InlineLink } from '../../InlineLink';
 import { CoverGrid } from '../../CoverGrid';
-import { FAVORITE_GAMES } from '../../../constants/data/favoriteGames';
+import { FAVORITE_GAMES } from './constants/favoriteGames';
 
 const steamProfileHref = 'https://steamcommunity.com/id/finaistar/';
 

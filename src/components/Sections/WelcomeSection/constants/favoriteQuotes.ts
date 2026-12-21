@@ -1,6 +1,6 @@
-import type { FavoriteQuote } from '../../types';
-import { getAniListAnimeUrl } from '../../services/anilist';
-import { getSteamStoreUrl } from '../../services/steam';
+import type { FavoriteQuote } from '../../../../types';
+import { getAniListAnimeUrl } from '../../../../services/anilist';
+import { getSteamStoreUrl } from '../../../../services/steam';
 
 /*
     The longest a quote's text and its credit ("Character, Work") may be, so

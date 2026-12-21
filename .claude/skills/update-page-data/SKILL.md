@@ -5,7 +5,7 @@ description: Use when Mark asks to update, refresh or change the page's data - h
 
 # Updating the page's data
 
-The page's content lives in `src/constants/data/` and `src/images/`. Nothing regenerates it: each file is edited by hand, following the section below for that data. Change only the content Mark asked about (which picks, games or entries), but bring everything derived from a live source up to date, as the anime section says. Keep each file's existing style, and run the checks at the end.
+The page's content lives in the `constants/` folder of the section that shows it (`src/components/Sections/<Section>/constants/`) and in `src/images/`. Nothing regenerates it: each file is edited by hand, following the section below for that data. Change only the content Mark asked about (which picks, games or entries), but bring everything derived from a live source up to date, as the anime section says. Keep each file's existing style, and run the checks at the end.
 
 Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
@@ -19,7 +19,7 @@ Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
 ## Anime
 
-**Files:** `src/constants/data/favoriteAnime.ts`, `src/images/anilistAvatar.<type>`
+**Files:** `src/components/Sections/AnimeSection/constants/favoriteAnime.ts`, `src/images/anilistAvatar.<type>`
 
 **Every anime update is a full rebuild**, even for one swapped pick: query AniList fresh and recompute the whole file from the current picks (the cards in the file, plus Mark's changes). Scores, cover addresses (they're hashed and change when AniList replaces a cover), card order, tab order, statistics and the avatar can all have changed since the last update, and a partial edit leaves them stale or broken.
 
@@ -100,7 +100,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 ## Favorite games
 
-**File:** `src/constants/data/favoriteGames.ts`
+**File:** `src/components/Sections/GameDevSection/constants/favoriteGames.ts`
 
 **Source:** the favorite games on Mark's Discord profile, which holds 20. You can't read Discord: ask Mark for the list (names or a screenshot).
 
@@ -120,7 +120,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 ## Work experience and education
 
-**Files:** `src/constants/data/workExperience.ts`, `src/constants/data/education.ts`, logos in `src/images/`
+**Files:** `src/components/Sections/ExperienceSection/constants/workExperience.ts`, `src/components/Sections/ExperienceSection/constants/education.ts`, logos in `src/images/`
 
 **Source:** Mark gives the content (it comes from his LinkedIn, which you can't read).
 
@@ -132,7 +132,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 ## Skills
 
-**File:** `src/constants/data/skills.ts`
+**File:** `src/components/Sections/ExperienceSection/constants/skills.ts`
 
 **Source:** Mark gives the content.
 
@@ -143,7 +143,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 ## Quotes for the quote of the day
 
-**File:** `src/constants/data/favoriteQuotes.ts`
+**File:** `src/components/Sections/WelcomeSection/constants/favoriteQuotes.ts`
 
 **Source:** Mark picks the quotes. When he asks for ideas, draft candidates, but list them for him to approve before adding any. Check each line's wording against a source and use the most common English translation; tell Mark when translations differ, and don't add a line you can't find a source for.
 

@@ -1,7 +1,7 @@
 import {
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
-} from '../../../../constants/data/favoriteAnime';
+} from '../constants/favoriteAnime';
 import type { AniListProfile } from '../../../../services/anilist';
 import { loadFirstImage } from '../../../../services/image';
 

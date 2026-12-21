@@ -1,6 +1,6 @@
 import { InlineLink } from '../../InlineLink';
 import { LoadingText } from '../../LoadingText';
-import { ANIME_STATS_FALLBACK } from '../../../constants/data/favoriteAnime';
+import { ANIME_STATS_FALLBACK } from './constants/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,
     formatAnimeStats,

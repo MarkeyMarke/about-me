@@ -11,7 +11,7 @@ import {
     FAVORITE_ANIME_TABS,
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
-} from '../../../../constants/data/favoriteAnime';
+} from '../constants/favoriteAnime';
 
 vi.mock('../useTabsLayout');
 // The first picture tried loads at once; the test environment never loads images

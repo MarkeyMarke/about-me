@@ -5,7 +5,7 @@ import { Paragraph } from '../../Paragraph';
 import { Tabs, type TabItem } from '../../Tab';
 import { CoverGrid } from '../../CoverGrid';
 import { sectionData } from '../../../constants/data/sectionData';
-import { FAVORITE_ANIME_TABS } from '../../../constants/data/favoriteAnime';
+import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,
     getAniListProfile,

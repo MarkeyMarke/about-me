@@ -1,6 +1,6 @@
 // Updated by hand: see .claude/skills/update-page-data/SKILL.md for where each value comes from and the rules to keep.
-import type { AnimeStats, AnimeTab } from '../../types';
-import savedAvatar from '../../images/anilistAvatar.png';
+import type { AnimeStats, AnimeTab } from '../../../../types';
+import savedAvatar from '../../../../images/anilistAvatar.png';
 
 /** Mark's AniList avatar, saved into the project as the fallback */
 export const SAVED_AVATAR_SRC = savedAvatar;

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { useIsDeviceNarrower } from '../../../../services/viewport';
-import { SKILLS } from '../../../../constants/data/skills';
+import { SKILLS } from '../constants/skills';
 import { SkillsPanel } from '../SkillsPanel';
 
 vi.mock('../../../../services/viewport');

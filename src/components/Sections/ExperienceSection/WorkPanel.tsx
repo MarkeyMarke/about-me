@@ -1,4 +1,4 @@
-import { WORK_EXPERIENCE } from '../../../constants/data/workExperience';
+import { WORK_EXPERIENCE } from './constants/workExperience';
 import { WorkPanelSection } from './WorkPanelSection';
 
 export function WorkPanel() {

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { faDiceD20 } from '@fortawesome/free-solid-svg-icons/faDiceD20';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getRandomNumber } from '../../../services/random';
-import { ROLL_PROMPT } from '../../../constants/data/diceRollResponses';
+import { ROLL_PROMPT } from './constants/diceRollResponses';
 import { getRollResponse } from './utils/getRollResponse';
 import styles from './__styles__/DiceRoller.module.scss';
 

@@ -4,7 +4,7 @@ import {
     NAV_WIDTH_PX,
     MAIN_PAGE_HORIZONTAL_PADDING_PX,
 } from '../../../constants/deviceDimensions';
-import { SKILLS } from '../../../constants/data/skills';
+import { SKILLS } from './constants/skills';
 import type { Skill } from '../../../types';
 import styles from './__styles__/SkillsPanel.module.scss';
 

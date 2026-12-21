@@ -1,4 +1,4 @@
-import { DICE_ROLL_RESPONSES } from '../../../../constants/data/diceRollResponses';
+import { DICE_ROLL_RESPONSES } from '../constants/diceRollResponses';
 import { getRandomNumber } from '../../../../services/random';
 
 /**

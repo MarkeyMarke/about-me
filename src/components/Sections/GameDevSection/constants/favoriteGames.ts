@@ -2,7 +2,7 @@ import {
     getSteamCoverSrcSet,
     getSteamCoverUrl,
     getSteamStoreUrl,
-} from '../../services/steam';
+} from '../../../../services/steam';
 
 /*
     Favorite games, in display order.

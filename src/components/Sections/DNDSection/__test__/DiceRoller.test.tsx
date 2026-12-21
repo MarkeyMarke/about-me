@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { DICE_ROLL_RESPONSES } from '../../../../constants/data/diceRollResponses';
+import { DICE_ROLL_RESPONSES } from '../constants/diceRollResponses';
 import { DiceRoller } from '../DiceRoller';
 
 // The die icon, which screen readers skip

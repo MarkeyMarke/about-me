@@ -5,7 +5,7 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
 import { PageSection } from '../../PageSection';
 import { Paragraph } from '../../Paragraph';
 import { sectionData } from '../../../constants/data/sectionData';
-import { FAVORITE_QUOTES } from '../../../constants/data/favoriteQuotes';
+import { FAVORITE_QUOTES } from './constants/favoriteQuotes';
 import { IconButton } from '../../IconButton';
 import { LoadingImage } from '../../LoadingImage';
 import { getProfilePictureSrc } from './utils/getProfilePictureSrc';

@@ -17,7 +17,7 @@ $number-z-index: 100;
 // The chat bubble under the die. Its space is fixed so it never covers text
 // and nothing moves between rolls. $bubble-lines must fit the longest
 // reaction allowed by MAX_ROLL_RESPONSE_LENGTH in
-// src/constants/data/diceRollResponses.ts: change one, check the other.
+// ../constants/diceRollResponses.ts: change one, check the other.
 $bubble-width: 230px;
 $bubble-lines: 3;
 $bubble-font-size: fonts.$body-size-narrow;
