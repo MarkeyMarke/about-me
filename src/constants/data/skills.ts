@@ -54,7 +54,7 @@ export const SKILLS: readonly Skill[] = [
         id: 'localization',
         title: 'Localization',
         icon: faLanguage,
-        column: 2,
+        column: 1,
         items: [
             'Keeping time zones current with IANA tzdb updates, such as new zones and daylight saving time changes',
             'Formatting dates, times, numbers and currencies for any locale using Unicode CLDR',
@@ -66,7 +66,7 @@ export const SKILLS: readonly Skill[] = [
         id: 'leadership',
         title: 'Leadership',
         icon: faUsers,
-        column: 1,
+        column: 2,
         items: [
             'Planning projects and leading teams of developers',
             'Designing and reviewing the architecture of complex UI features',
