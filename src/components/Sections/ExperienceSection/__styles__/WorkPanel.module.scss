@@ -2,6 +2,11 @@
 @use 'src/constants/scss/fonts' as fonts;
 @use 'src/constants/scss/deviceDimensions' as dimensions;
 
+$timeline-dot-size: 12px;
+$timeline-line-width: 2px;
+$timeline-indent: 28px;
+$timeline-role-gap: 20px;
+
 .work-tab-panel {
     display: flex;
     flex-direction: column;
@@ -47,6 +52,53 @@
 
                 ul {
                     margin: 0;
+                }
+            }
+
+            // Several roles at one job: a dot per role, joined by a line
+            .work-panel-role-timeline {
+                list-style: none;
+                margin: 0;
+                gap: $timeline-role-gap;
+
+                .work-panel-timeline-role {
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    padding-left: $timeline-indent;
+
+                    // Browsers give lists nested in a list hollow bullets;
+                    // keep them matching a single role's
+                    ul {
+                        list-style-type: disc;
+                    }
+
+                    // The dot, centred on the title's first line
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: calc(0.5lh - #{$timeline-dot-size} / 2);
+                        width: $timeline-dot-size;
+                        height: $timeline-dot-size;
+                        border-radius: 50%;
+                        background-color: colors.$on-surface;
+                    }
+
+                    // The line down to the next role's dot
+                    &:not(:last-child)::after {
+                        content: '';
+                        position: absolute;
+                        left: calc(
+                            #{$timeline-dot-size} / 2 -
+                                #{$timeline-line-width} / 2
+                        );
+                        top: calc(0.5lh + #{$timeline-dot-size} / 2);
+                        bottom: calc(-1 * #{$timeline-role-gap});
+                        width: $timeline-line-width;
+                        background-color: colors.$on-surface;
+                        opacity: 0.5;
+                    }
                 }
             }
         }
