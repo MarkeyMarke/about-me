@@ -44,27 +44,27 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
                 <div className={styles.description}>
                     <Paragraph title="Why I Play Games">
                         Like most people, I got into games because my friends
-                        and family played them, and they were fun. That&apos;s
-                        still the first thing I look for. Sometimes the fun is a
-                        moving story, sometimes it&apos;s combat that keeps me
-                        hooked, and sometimes it&apos;s just quality time with
+                        and family played them, and I found them fun. Fun is
+                        still the first thing I look for. Sometimes it comes
+                        from a moving story, sometimes from combat that keeps me
+                        hooked, and sometimes just from quality time with
                         friends. I play every day, about half the week on my own
                         and the other half with friends. To me, games are an art
-                        that goes beyond what anime or TV can offer: instead of
-                        watching a story, you live a whole experience
-                        that&apos;s yours.
+                        form that goes beyond what anime or TV can offer:
+                        instead of watching a story, you live an experience
+                        that&apos;s your own.
                         <br />
                         <br />
                         Right before my last year of college, a few friends and
                         I made a game in {unityLink} as a passion project. I
-                        worked on the menus, my first time building them for a
-                        real project. I learned how tricky it is to support both
-                        keyboard and mouse, and to animate the transitions
-                        between every menu. Looking back, it was a silly first
-                        try, but you can still find it on {shootyLink}. I
-                        don&apos;t make games anymore, though maybe I&apos;ll
-                        have fun making one again when I retire. Here are some
-                        of my favorite games.
+                        worked on the menus, the first I had ever built for a
+                        real project, and learned how tricky it is to support
+                        both keyboard and mouse and to animate the transitions
+                        between menus. Looking back, it was a silly first try,
+                        but you can still find it on {shootyLink}. I don&apos;t
+                        make games anymore, though maybe I&apos;ll have fun
+                        making one again when I retire. Here are some of my
+                        favorite games.
                     </Paragraph>
                 </div>
             </div>
