@@ -1,6 +1,6 @@
 ---
 name: update-page-data
-description: Use when Mark asks to update, refresh or change the page's data - his GitHub profile picture, favorite anime, AniList avatar or statistics, favorite games, work experience, education, skills or the quotes for the quote of the day - or asks what anime or quotes to add.
+description: Use when Mark asks to update, refresh or change the page's data - his GitHub profile picture, favorite anime, AniList avatar or statistics, Steam avatar, favorite games, work experience, education, skills or the quotes for the quote of the day - or asks what anime or quotes to add.
 ---
 
 # Updating the page's data
@@ -109,6 +109,14 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 - Exactly 20 games (a test checks this), in the same order as on Discord.
 - Each game needs its Steam app ID: covers and links come from Steam. Find it with `https://store.steampowered.com/api/storesearch/?term=<name>&cc=us` and confirm it on `https://store.steampowered.com/app/<id>/`. If a game isn't on Steam, stop and ask Mark.
 - `id` is a short unique abbreviation, like the existing ones (`BG3`, `CO:E33`); `title` is the store's name for the edition.
+
+## Steam avatar
+
+**File:** `src/images/steamAvatar.<type>` (the page only shows this saved copy: Steam doesn't let a browser read profile data from another site, so there's no live avatar)
+
+**Source:** Mark's Steam profile, `https://steamcommunity.com/id/finaistar/` (the same address as `steamProfileHref` in `src/components/Sections/GameDevSection/GameDevSection.tsx`). Its public XML, `https://steamcommunity.com/id/finaistar/?xml=1`, needs no key; the avatar's address is in `<avatarFull>`. If `<privacyState>` isn't `public`, stop and ask Mark to make the profile public.
+
+**Steps:** download the `<avatarFull>` address over `src/images/steamAvatar.<type>` and look at it. Steam serves JPEG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the old file, and update the import in `GameDevSection.tsx`.
 
 ## Work experience and education
 
