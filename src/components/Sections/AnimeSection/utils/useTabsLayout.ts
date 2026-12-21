@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
-import { pickTabsLayout, type TabsLayout } from './utils/pickTabsLayout';
+import { pickTabsLayout, type TabsLayout } from './pickTabsLayout';
 
 interface TabWidths {
     regular?: number;

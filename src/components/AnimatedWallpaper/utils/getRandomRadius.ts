@@ -1,4 +1,4 @@
-import { getRandomNumber } from '../../../services/random';
+import { getRandomNumber } from '../../../utils/getRandomNumber';
 
 /** A random circle size, from 10vh to 35vh. */
 export const getRandomRadius = (): string => {

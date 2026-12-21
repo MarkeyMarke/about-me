@@ -23,7 +23,7 @@ Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
 **Every anime update is a full rebuild**, even for one swapped pick: query AniList fresh and recompute the whole file from the current picks (the cards in the file, plus Mark's changes). Scores, cover addresses (they're hashed and change when AniList replaces a cover), card order, tab order, statistics and the avatar can all have changed since the last update, and a partial edit leaves them stale or broken.
 
-**Source:** Mark's AniList, user `FiNalStaR` (the same name as `src/services/anilist/constants/anilistUserName.ts`). Ask AniList's public GraphQL API, no key needed: `POST https://graphql.anilist.co` with `Content-Type: application/json`, body `{ "query": QUERY, "variables": { "userName": "FiNalStaR" } }`:
+**Source:** Mark's AniList, user `FiNalStaR` (the same name as `src/components/Sections/AnimeSection/constants/anilistUserName.ts`). Ask AniList's public GraphQL API, no key needed: `POST https://graphql.anilist.co` with `Content-Type: application/json`, body `{ "query": QUERY, "variables": { "userName": "FiNalStaR" } }`:
 
 ```graphql
 query ($userName: String) {

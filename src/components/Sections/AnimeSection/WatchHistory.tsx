@@ -1,12 +1,10 @@
 import { InlineLink } from '../../InlineLink';
 import { LoadingText } from '../../LoadingText';
 import { ANIME_STATS_FALLBACK } from './constants/favoriteAnime';
-import {
-    ANILIST_PROFILE_URL,
-    formatAnimeStats,
-    type AniListProfile,
-} from '../../../services/anilist';
-import type { AnimeStats } from '../../../types';
+import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
+import { formatAnimeStats } from './utils/formatAnimeStats';
+import type { AniListProfile } from '../../../services/anilist/types';
+import type { AnimeStats } from '../../../types/anime';
 
 function WatchHistoryText({ stats }: { stats: AnimeStats }) {
     const { shows, episodes, days } = formatAnimeStats(stats);

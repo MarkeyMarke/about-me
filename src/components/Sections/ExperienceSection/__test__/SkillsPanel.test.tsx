@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import { useIsDeviceNarrower } from '../../../../services/viewport';
+import { useIsDeviceNarrower } from '../../../../utils/useIsDeviceNarrower';
 import { SKILLS } from '../constants/skills';
 import { SkillsPanel } from '../SkillsPanel';
 
-vi.mock('../../../../services/viewport');
+vi.mock('../../../../utils/useIsDeviceNarrower');
 
 // Skill titles in the order screen readers reach them
 const headingOrder = () =>

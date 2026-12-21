@@ -1,4 +1,4 @@
-import { getRandomNumber } from '../../../services/random';
+import { getRandomNumber } from '../../../utils/getRandomNumber';
 
 /** Where a circle starts and ends its drift, as CSS variables. */
 export type CircleCoords = Record<

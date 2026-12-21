@@ -1,9 +1,7 @@
 import { FAVORITE_GAMES } from '../favoriteGames';
-import {
-    getSteamCoverSrcSet,
-    getSteamCoverUrl,
-    getSteamStoreUrl,
-} from '../../../../../services/steam';
+import { getSteamCoverSrcSet } from '../../utils/getSteamCoverSrcSet';
+import { getSteamCoverUrl } from '../../utils/getSteamCoverUrl';
+import { getSteamStoreUrl } from '../../../../../utils/getSteamStoreUrl';
 
 describe('favoriteGames', () => {
     test('show exactly 20 games, mirroring the Discord profile', () => {

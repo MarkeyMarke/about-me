@@ -1,5 +1,5 @@
 import { SkillsPanelSection } from './SkillsPanelSection';
-import { useIsDeviceNarrower } from '../../../services/viewport';
+import { useIsDeviceNarrower } from '../../../utils/useIsDeviceNarrower';
 import {
     NAV_WIDTH_PX,
     MAIN_PAGE_HORIZONTAL_PADDING_PX,

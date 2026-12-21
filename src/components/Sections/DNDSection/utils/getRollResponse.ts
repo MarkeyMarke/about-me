@@ -1,5 +1,5 @@
 import { DICE_ROLL_RESPONSES } from '../constants/diceRollResponses';
-import { getRandomNumber } from '../../../../services/random';
+import { getRandomNumber } from '../../../../utils/getRandomNumber';
 
 /**
  * Picks what the DM says about a d20 roll: a random line from the roll's

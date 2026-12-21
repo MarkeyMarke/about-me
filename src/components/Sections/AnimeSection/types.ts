@@ -1,4 +1,4 @@
-import type { FavoriteAnime } from '../../../types';
+import type { FavoriteAnime } from '../../../types/anime';
 
 /** A genre tab of favorite anime */
 export interface AnimeTab {

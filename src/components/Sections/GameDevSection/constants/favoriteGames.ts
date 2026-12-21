@@ -1,8 +1,6 @@
-import {
-    getSteamCoverSrcSet,
-    getSteamCoverUrl,
-    getSteamStoreUrl,
-} from '../../../../services/steam';
+import { getSteamCoverSrcSet } from '../utils/getSteamCoverSrcSet';
+import { getSteamCoverUrl } from '../utils/getSteamCoverUrl';
+import { getSteamStoreUrl } from '../../../../utils/getSteamStoreUrl';
 
 /*
     Favorite games, in display order.

@@ -6,13 +6,11 @@ import { Tabs, type TabItem } from '../../Tab';
 import { CoverGrid } from '../../CoverGrid';
 import { sectionData } from '../../../constants/sectionData';
 import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
-import {
-    ANILIST_PROFILE_URL,
-    getAniListProfile,
-} from '../../../services/anilist';
+import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
+import { getAniListProfile } from './utils/getAniListProfile';
 import type { AnimeTab } from './types';
 import { GenreSelect } from './GenreSelect';
-import { useTabsLayout } from './useTabsLayout';
+import { useTabsLayout } from './utils/useTabsLayout';
 import { WatchHistory } from './WatchHistory';
 import { getAvatarSrc } from './utils/getAvatarSrc';
 import { toCover } from './utils/toCover';

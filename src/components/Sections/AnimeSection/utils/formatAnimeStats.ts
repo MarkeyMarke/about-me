@@ -1,4 +1,4 @@
-import type { AnimeStats } from '../../types';
+import type { AnimeStats } from '../../../../types/anime';
 
 const MINUTES_PER_DAY = 1440;
 

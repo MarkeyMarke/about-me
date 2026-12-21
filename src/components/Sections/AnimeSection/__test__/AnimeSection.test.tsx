@@ -1,11 +1,9 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnimeSection } from '../AnimeSection';
-import { useTabsLayout } from '../useTabsLayout';
-import {
-    getAniListProfile,
-    type AniListProfile,
-} from '../../../../services/anilist';
+import { useTabsLayout } from '../utils/useTabsLayout';
+import { getAniListProfile } from '../utils/getAniListProfile';
+import type { AniListProfile } from '../../../../services/anilist/types';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
@@ -13,14 +11,14 @@ import {
     SAVED_AVATAR_SRC,
 } from '../constants/favoriteAnime';
 
-vi.mock('../useTabsLayout');
+vi.mock('../utils/useTabsLayout');
 // The first picture tried loads at once; the test environment never loads images
-vi.mock('../../../../services/image', () => ({
+vi.mock('../../../../utils/loadFirstImage', () => ({
     loadFirstImage: (srcs: readonly string[]) =>
         Promise.resolve(srcs[0] ?? null),
 }));
-vi.mock('../../../../services/anilist', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('../../../../services/anilist')>()),
+vi.mock('../utils/getAniListProfile', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../utils/getAniListProfile')>()),
     getAniListProfile: vi.fn(),
 }));
 

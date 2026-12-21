@@ -1,4 +1,4 @@
-import { getRandomNumber } from '../../../services/random';
+import { getRandomNumber } from '../../../utils/getRandomNumber';
 
 /** The colors a wallpaper circle can be. */
 export const CIRCLE_HEX_COLORS = [
