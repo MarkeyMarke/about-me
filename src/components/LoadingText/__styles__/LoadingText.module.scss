@@ -1,7 +1,5 @@
-@use 'src/constants/scss/fadeIn';
 @use 'src/constants/scss/shimmer';
 
-@include fadeIn.keyframes;
 @include shimmer.keyframes;
 
 // The placeholder text, drawn as bars: each line wraps where similar real
@@ -18,8 +16,4 @@
         color: transparent;
         text-decoration: none;
     }
-}
-
-.loaded {
-    @include fadeIn.fade-in;
 }

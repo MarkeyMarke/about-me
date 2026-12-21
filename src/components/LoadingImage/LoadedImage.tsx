@@ -1,7 +1,7 @@
 import { use } from 'react';
 import cn from 'classnames';
 import type { LoadingImageProps } from './types';
-import styles from './__styles__/LoadingImage.module.scss';
+import styles from './__styles__/LoadedImage.module.scss';
 
 /** The image once its URL has loaded, or a plain stand-in when there's none */
 export function LoadedImage({ image, alt, className }: LoadingImageProps) {

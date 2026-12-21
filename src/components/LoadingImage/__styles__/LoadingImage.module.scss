@@ -1,27 +1,13 @@
-@use 'src/constants/scss/colors' as colors;
-@use 'src/constants/scss/fadeIn';
 @use 'src/constants/scss/shimmer';
 
-@include fadeIn.keyframes;
 @include shimmer.keyframes;
 
-// Stand-ins that fill the parent while there's no image to show
-.loading,
-.missing {
+// The stand-in that fills the parent while the image loads. Sized like
+// .missing in LoadedImage.module.scss, so nothing moves when it swaps.
+.loading {
     display: block;
     align-self: stretch;
     width: 100%;
     height: 100%;
-}
-
-.loading {
     @include shimmer.shimmer;
-}
-
-.missing {
-    background-color: colors.$placeholder;
-}
-
-.fade-in {
-    @include fadeIn.fade-in;
 }

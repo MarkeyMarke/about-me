@@ -1,0 +1,18 @@
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fadeIn';
+
+@include fadeIn.keyframes;
+
+// The stand-in that fills the parent when there's no image to show. Sized
+// like .loading in LoadingImage.module.scss, so nothing moves when it swaps.
+.missing {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    background-color: colors.$placeholder;
+}
+
+.fade-in {
+    @include fadeIn.fade-in;
+}
