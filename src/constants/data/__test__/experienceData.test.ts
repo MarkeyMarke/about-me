@@ -8,6 +8,11 @@ const idLists: [string, string[]][] = [
     ['skills', ids(SKILLS)],
     ['work experience', ids(WORK_EXPERIENCE)],
     ['education', ids(EDUCATION)],
+    // Role titles are keys, so they must be unique within a job
+    ...WORK_EXPERIENCE.map(({ company, roles }): [string, string[]] => [
+        `${company} roles`,
+        roles.map(({ title }) => title),
+    ]),
     ...EDUCATION.map(({ name, honors, activities }): [string, string[]] => [
         `${name} honors and activities`,
         ids([...honors, ...activities]),
@@ -23,9 +28,11 @@ describe('experience data', () => {
         SKILLS.forEach(({ items }) => {
             expect(items.length).toBeGreaterThan(0);
         });
-        WORK_EXPERIENCE.forEach(({ highlights }) => {
-            expect(highlights.length).toBeGreaterThan(0);
-        });
+        WORK_EXPERIENCE.flatMap(({ roles }) => roles).forEach(
+            ({ highlights }) => {
+                expect(highlights.length).toBeGreaterThan(0);
+            },
+        );
         EDUCATION.forEach(({ honors, activities }) => {
             expect(honors.length + activities.length).toBeGreaterThan(0);
         });

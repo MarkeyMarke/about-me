@@ -1,3 +1,10 @@
+/** One title held at a job, such as before or after a promotion */
+export interface WorkRole {
+    title: string;
+    dates: string;
+    highlights: string[];
+}
+
 export interface WorkExperience {
     id: string;
     company: string;
@@ -6,7 +13,6 @@ export interface WorkExperience {
     logo: string;
     logoAltText: string;
     description: string;
-    role: string;
-    dates: string;
-    highlights: string[];
+    /** Most recent first, at least one */
+    roles: [WorkRole, ...WorkRole[]];
 }
