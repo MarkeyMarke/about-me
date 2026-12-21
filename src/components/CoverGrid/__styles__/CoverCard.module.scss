@@ -67,6 +67,9 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
         box-shadow:
             0 0 0 3px colors.$link,
             0 12px 24px rgba(colors.$shadow, 0.5);
+        // High Contrast mode drops shadows but paints this outline in a
+        // system colour, so the ring still shows there. Invisible otherwise.
+        outline: 3px solid transparent;
     }
 
     // Pressed: the card sinks back a little, with the soft blue pressed look
