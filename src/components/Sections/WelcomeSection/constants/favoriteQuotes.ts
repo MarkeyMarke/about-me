@@ -1,4 +1,4 @@
-import type { FavoriteQuote } from '../../../../types';
+import type { FavoriteQuote } from '../types';
 import { getAniListAnimeUrl } from '../../../../services/anilist';
 import { getSteamStoreUrl } from '../../../../services/steam';
 

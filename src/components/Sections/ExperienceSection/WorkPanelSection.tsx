@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { ImageLink } from '../../ImageLink';
 import { getStringHashCode } from '../../../services/hash';
-import type { WorkExperience, WorkRole } from '../../../types';
+import type { WorkExperience, WorkRole } from './types';
 import styles from './__styles__/WorkPanel.module.scss';
 
 interface WorkRoleDetailsProps {

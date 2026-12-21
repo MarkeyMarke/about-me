@@ -1,5 +1,5 @@
 import type { AnimeStats } from '../../types';
-import { ANILIST_USER_NAME } from './anilistUserName';
+import { ANILIST_USER_NAME } from './constants/anilistUserName';
 import type { AniListProfile } from './types';
 
 const ANILIST_API_URL = 'https://graphql.anilist.co';

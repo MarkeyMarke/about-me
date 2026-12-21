@@ -1,6 +1,6 @@
 import { faArrowRotateRight } from '@fortawesome/free-solid-svg-icons/faArrowRotateRight';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import type { FavoriteQuote } from '../../../types';
+import type { FavoriteQuote } from './types';
 import { InlineLink } from '../../InlineLink';
 import { useQuoteRotation } from './useQuoteRotation';
 import styles from './__styles__/QuoteOfTheDay.module.scss';

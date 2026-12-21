@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { FavoriteQuote } from '../../../../types';
+import type { FavoriteQuote } from '../types';
 import { QuoteOfTheDay } from '../QuoteOfTheDay';
 import { getQuoteRotation } from '../utils/getQuoteRotation';
 
