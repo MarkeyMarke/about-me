@@ -1,0 +1,8 @@
+// Fills the parent's box. Stand-ins that swap for each other use it, so
+// nothing moves when one replaces another.
+@mixin fill-parent {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+}
