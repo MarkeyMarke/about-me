@@ -1,4 +1,4 @@
-export type TabsLayout = 'regular' | 'small' | 'dropdown';
+import type { TabsLayout } from '../types';
 
 /** The biggest layout whose tabs fit on one line, else a dropdown. */
 export const pickTabsLayout = (

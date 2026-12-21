@@ -1,1 +1,2 @@
-export { Tabs, type TabItem } from './Tabs';
+export { Tabs } from './Tabs';
+export type { TabItem } from './types';

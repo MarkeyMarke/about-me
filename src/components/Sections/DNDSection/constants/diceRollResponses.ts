@@ -3,20 +3,9 @@
     from natural 1 to natural 20. A line from the roll's band is picked at
     random, never the same line twice in a row.
     To add a line, put it in its band and keep it within
-    MAX_ROLL_RESPONSE_LENGTH characters.
+    MAX_ROLL_RESPONSE_LENGTH characters (in
+    __test__/diceRollResponses.test.ts).
 */
-
-// Shown in the bubble before the first roll
-export const ROLL_PROMPT = 'Roll for initiative!';
-
-/*
-    Agreed so the longest line fits in the bubble's fixed space under the
-    die: three lines of text at every screen width. Raising it means making
-    that space bigger too ($bubble-lines in DiceRoller.module.scss).
-    Checked with sentence-case lines: capital letters are wider, so a line
-    written mostly in capitals may need a fourth line and spill out.
-*/
-export const MAX_ROLL_RESPONSE_LENGTH = 60;
 
 export const DICE_ROLL_RESPONSES = [
     {

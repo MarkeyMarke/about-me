@@ -1,6 +1,5 @@
-import type { AnimeStats } from '../../../../types/anime';
+import type { AnimeStats, AniListProfile } from '../types';
 import { ANILIST_USER_NAME } from '../constants/anilistUserName';
-import type { AniListProfile } from '../../../../services/anilist/types';
 
 const ANILIST_API_URL = 'https://graphql.anilist.co';
 const QUERY = `query { User(name: "${ANILIST_USER_NAME}") { avatar { large } statistics { anime { count episodesWatched minutesWatched } } } }`;

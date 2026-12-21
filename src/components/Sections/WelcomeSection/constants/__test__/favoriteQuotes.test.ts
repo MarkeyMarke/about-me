@@ -1,8 +1,12 @@
-import {
-    FAVORITE_QUOTES,
-    MAX_QUOTE_CREDIT_LENGTH,
-    MAX_QUOTE_LENGTH,
-} from '../favoriteQuotes';
+import { FAVORITE_QUOTES } from '../favoriteQuotes';
+
+/*
+    The longest a quote's text and its credit ("Character, Work") may be, so
+    a quote reads at a glance and doesn't push the rest of the page far down.
+    Shorten a quote that's too long, or leave it out.
+*/
+const MAX_QUOTE_LENGTH = 160;
+const MAX_QUOTE_CREDIT_LENGTH = 60;
 
 const hrefs = FAVORITE_QUOTES.flatMap(({ href }) =>
     href === undefined ? [] : [href],

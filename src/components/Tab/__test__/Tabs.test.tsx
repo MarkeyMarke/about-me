@@ -1,7 +1,8 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Tabs, type TabItem } from '../Tabs';
+import { Tabs } from '../Tabs';
+import type { TabItem } from '../types';
 
 const tabData: [TabItem, ...TabItem[]] = [
     { id: 'one', label: 'One', content: 'First panel' },

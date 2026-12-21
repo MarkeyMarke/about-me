@@ -1,4 +1,4 @@
-import type { FavoriteAnime } from '../../../../types/anime';
+import type { FavoriteAnime } from '../types';
 
 /** The large cover at 1x, plus the extra large one for 2x screens. */
 export const getAniListCoverSrcSet = ({

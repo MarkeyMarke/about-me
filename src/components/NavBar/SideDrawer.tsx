@@ -10,10 +10,8 @@ import { createPortal } from 'react-dom';
 import cn from 'classnames';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
+import { SIDE_DRAWER_TRANSITION_MS } from './constants/sideDrawerTransitionMs';
 import styles from './__styles__/SideDrawer.module.scss';
-
-// Matches the slide transition in SideDrawer.module.scss
-export const SIDE_DRAWER_TRANSITION_MS = 300;
 
 interface SideDrawerProps {
     /** Names the dialog for screen readers */

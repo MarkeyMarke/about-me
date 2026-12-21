@@ -1,6 +1,5 @@
 // Updated by hand: see .claude/skills/update-page-data/SKILL.md for where each value comes from and the rules to keep.
-import type { AnimeStats } from '../../../../types/anime';
-import type { AnimeTab } from '../types';
+import type { AnimeStats, AnimeTab } from '../types';
 import savedAvatar from '../images/anilistAvatar.png';
 
 /** Mark's AniList avatar, saved into the project as the fallback */

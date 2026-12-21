@@ -139,7 +139,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 **Rules:**
 
 - The array order is the order on narrow screens (one column); `column` (1 or 2) places the skill on wide screens, keeping the array order within a column.
-- `icon` is a Font Awesome icon imported by its own path (`@fortawesome/free-brands-svg-icons/faJs`), or one from `src/components/Sections/ExperienceSection/constants/customFontAwesomeIcons.ts`.
+- `icon` is a Font Awesome icon imported by its own path (`@fortawesome/free-brands-svg-icons/faJs`), or a custom one defined at the top of `skills.ts` (like `faCSharp`).
 
 ## Quotes for the quote of the day
 
@@ -150,7 +150,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 **Rules** (the data test checks the first four):
 
 - At least 15 quotes, and no quote twice.
-- The text is at most `MAX_QUOTE_LENGTH` characters (160) and the credit, `Character, Work`, at most `MAX_QUOTE_CREDIT_LENGTH` (60). Shorten a quote by picking a shorter line, never by raising a cap.
+- The text is at most `MAX_QUOTE_LENGTH` characters (160) and the credit, `Character, Work`, at most `MAX_QUOTE_CREDIT_LENGTH` (60), both set in the data test, `__test__/favoriteQuotes.test.ts`. Shorten a quote by picking a shorter line, never by raising a cap.
 - At most two quotes from the same work.
 - `href` is `getAniListAnimeUrl(<id>)` for anime or `getSteamStoreUrl(<app id>)` for games, or left out when the work is on neither. For anime, use the AniList entry for the season the line is said in.
 - Only from anime and games Mark likes, and safe for work.

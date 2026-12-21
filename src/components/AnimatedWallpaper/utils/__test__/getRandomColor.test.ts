@@ -1,4 +1,5 @@
-import { CIRCLE_HEX_COLORS, getRandomColor } from '../getRandomColor';
+import { getRandomColor } from '../getRandomColor';
+import { CIRCLE_HEX_COLORS } from '../../constants/circleHexColors';
 
 describe('getRandomColor', () => {
     afterEach(() => {

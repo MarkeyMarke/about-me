@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { AnimeSection } from '../AnimeSection';
 import { useTabsLayout } from '../utils/useTabsLayout';
 import { getAniListProfile } from '../utils/getAniListProfile';
-import type { AniListProfile } from '../../../../services/anilist/types';
+import type { AniListProfile } from '../types';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,

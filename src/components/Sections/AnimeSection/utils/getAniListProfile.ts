@@ -1,5 +1,5 @@
 import { fetchAniListProfile } from './fetchAniListProfile';
-import type { AniListProfile } from '../../../../services/anilist/types';
+import type { AniListProfile } from '../types';
 
 // How long the page may show its placeholders before giving up on AniList
 const PROFILE_TIMEOUT_MS = 3000;

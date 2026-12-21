@@ -1,10 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { CoverCard, type CoverCardProps } from './CoverCard';
+import { CoverCard } from './CoverCard';
+import type { Cover } from './types';
 import styles from './__styles__/CoverGrid.module.scss';
-
-export interface Cover extends CoverCardProps {
-    id: string;
-}
 
 interface CoverGridProps {
     covers: readonly Cover[];

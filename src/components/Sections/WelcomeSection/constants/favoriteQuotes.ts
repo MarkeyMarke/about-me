@@ -3,16 +3,9 @@ import { getAniListAnimeUrl } from '../../../../utils/getAniListAnimeUrl';
 import { getSteamStoreUrl } from '../../../../utils/getSteamStoreUrl';
 
 /*
-    The longest a quote's text and its credit ("Character, Work") may be, so
-    a quote reads at a glance and doesn't push the rest of the page far down.
-    Shorten a quote that's too long, or leave it out.
-*/
-export const MAX_QUOTE_LENGTH = 160;
-export const MAX_QUOTE_CREDIT_LENGTH = 60;
-
-/*
     Quotes for the quote of the day, from anime and games Mark likes.
-    To add one: keep it SFW, within the caps above, and at most two per work.
+    To add one: keep it SFW, within the length caps in
+    __test__/favoriteQuotes.test.ts, and at most two per work.
     Leave out lines that could read, out of context, like Mark's own mean or
     selfish view. Adding or removing a quote reshuffles the daily order.
 */

@@ -2,7 +2,7 @@ import {
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
 } from '../../constants/favoriteAnime';
-import type { AniListProfile } from '../../../../../services/anilist/types';
+import type { AniListProfile } from '../../types';
 import { loadFirstImage } from '../../../../../utils/loadFirstImage';
 import { getAvatarSrc } from '../getAvatarSrc';
 

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { SideDrawer, SIDE_DRAWER_TRANSITION_MS } from '../SideDrawer';
+import { SideDrawer } from '../SideDrawer';
+import { SIDE_DRAWER_TRANSITION_MS } from '../constants/sideDrawerTransitionMs';
 
 function DrawerHarness() {
     const [show, setShow] = useState(false);
