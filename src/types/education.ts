@@ -1,6 +1,6 @@
-interface EducationHonor {
+interface EducationItem {
     id: string;
-    term: string;
+    name: string;
     description: string;
 }
 
@@ -11,7 +11,10 @@ export interface Education {
     /** The logo's URL */
     logo: string;
     logoAltText: string;
-    /** Class year and GPA, shown in italics above the honors */
-    summary: string;
-    honors: EducationHonor[];
+    degree: string;
+    classYear: number;
+    /** A string so trailing zeros stay, like 3.70 */
+    gpa: string;
+    honors: EducationItem[];
+    activities: EducationItem[];
 }
