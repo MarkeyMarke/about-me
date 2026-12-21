@@ -2,7 +2,6 @@ import { faJava } from '@fortawesome/free-brands-svg-icons/faJava';
 import { faJs } from '@fortawesome/free-brands-svg-icons/faJs';
 import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
 import { faLanguage } from '@fortawesome/free-solid-svg-icons/faLanguage';
-import { faRobot } from '@fortawesome/free-solid-svg-icons/faRobot';
 import { faUsers } from '@fortawesome/free-solid-svg-icons/faUsers';
 import { faCSharp } from '../../images/customFontAwesomeIcons';
 import type { Skill } from '../../types';
@@ -77,16 +76,6 @@ export const SKILLS: readonly Skill[] = [
             'Designing and reviewing the architecture of complex UI features',
             'Evaluating third party libraries for approval, upgrades and removals',
             'Teaching developers in internal training sessions',
-        ],
-    },
-    {
-        id: 'ai-tooling',
-        title: 'AI Tooling',
-        icon: faRobot,
-        column: 1,
-        items: [
-            'Designing UI libraries that AI coding assistants can use correctly',
-            'Building Claude Code plugins for developer workflows',
         ],
     },
     {
