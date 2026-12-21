@@ -2,6 +2,10 @@
 @use 'src/constants/scss/fonts' as fonts;
 @use 'src/constants/scss/deviceDimensions' as dimensions;
 
+// The small uppercase label over each group of honors or activities
+$group-label-size: 0.75rem;
+$group-label-spacing: 0.08em;
+
 .education-tab-panel {
     display: flex;
     flex-direction: column;
@@ -20,7 +24,7 @@
         .education-panel-school-details {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 10px;
             flex-grow: 1;
 
             h3 {
@@ -41,17 +45,17 @@
                 display: flex;
                 flex-direction: column;
 
-                span {
-                    margin-bottom: 10px;
+                h4 {
+                    margin: 12px 0 0;
+                    font-size: $group-label-size;
+                    font-weight: normal;
+                    text-transform: uppercase;
+                    letter-spacing: $group-label-spacing;
+                    opacity: 0.8;
                 }
 
-                dl {
-                    margin: 0;
-
-                    dd {
-                        padding-left: 2rem;
-                        margin-bottom: 10px;
-                    }
+                ul {
+                    margin: 4px 0 0;
                 }
             }
         }

@@ -13,6 +13,9 @@ export interface WorkExperience {
     logo: string;
     logoAltText: string;
     description: string;
-    /** Most recent first, at least one */
+    /**
+     * Most recent first. Typed as one role followed by any number more, so a
+     * job with no roles fails the type check and `roles[0]` is never undefined.
+     */
     roles: [WorkRole, ...WorkRole[]];
 }
