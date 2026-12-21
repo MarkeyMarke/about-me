@@ -23,7 +23,7 @@ export const SKILLS: readonly Skill[] = [
             'Building syntax parsers for code editors using Lezer',
             'Enforcing code conventions using custom ESLint rules',
             'Securing login flows using reCAPTCHA and multi-factor authentication',
-            'Creating progressive web apps using React Native',
+            'Building mobile apps using React Native',
             'Building middleware servers using ExpressJS',
             'Manipulating HTML elements using JQuery',
         ],
@@ -46,10 +46,8 @@ export const SKILLS: readonly Skill[] = [
         column: 2,
         items: [
             'Implementing web APIs using Spring',
-            'Creating unit tests using JUnit',
-            'Mocking services using Mockito',
-            'Querying MySQL databases using JDBC',
-            'Migrating user data using MySQL queries',
+            'Writing unit tests using JUnit and Mockito',
+            'Querying and migrating MySQL data using JDBC',
         ],
     },
     {
