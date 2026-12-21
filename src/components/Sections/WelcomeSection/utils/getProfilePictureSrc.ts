@@ -1,4 +1,4 @@
-import savedAvatar from '../../../../images/githubAvatar.png';
+import savedAvatar from '../images/githubAvatar.png';
 import { loadFirstImage } from '../../../../services/image';
 
 // GitHub serves the current avatar at this fixed address, at up to 400px (2x

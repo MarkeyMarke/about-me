@@ -5,21 +5,21 @@ description: Use when Mark asks to update, refresh or change the page's data - h
 
 # Updating the page's data
 
-The page's content lives in the `constants/` folder of the section that shows it (`src/components/Sections/<Section>/constants/`) and in `src/images/`. Nothing regenerates it: each file is edited by hand, following the section below for that data. Change only the content Mark asked about (which picks, games or entries), but bring everything derived from a live source up to date, as the anime section says. Keep each file's existing style, and run the checks at the end.
+The page's content lives in the `constants/` folder of the section that shows it (`src/components/Sections/<Section>/constants/`), and its pictures in that section's `images/` folder. Nothing regenerates it: each file is edited by hand, following the section below for that data. Change only the content Mark asked about (which picks, games or entries), but bring everything derived from a live source up to date, as the anime section says. Keep each file's existing style, and run the checks at the end.
 
 Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
 ## Profile picture
 
-**File:** `src/images/githubAvatar.png` (the saved fallback; the page loads the live picture itself)
+**File:** `src/components/Sections/WelcomeSection/images/githubAvatar.png` (the saved fallback; the page loads the live picture itself)
 
 **Source:** Mark's GitHub avatar, `https://avatars.githubusercontent.com/u/32396474?v=4&s=400` (the same address as `GITHUB_AVATAR_URL` in `src/components/Sections/WelcomeSection/utils/getProfilePictureSrc.ts`). The address never changes when the picture does, so there's nothing to record besides the file.
 
-**Steps:** download that address over `src/images/githubAvatar.png` and look at it. GitHub serves PNG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the `.png`, and update the import in `getProfilePictureSrc.ts`.
+**Steps:** download that address over `src/components/Sections/WelcomeSection/images/githubAvatar.png` and look at it. GitHub serves PNG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the `.png`, and update the import in `getProfilePictureSrc.ts`.
 
 ## Anime
 
-**Files:** `src/components/Sections/AnimeSection/constants/favoriteAnime.ts`, `src/images/anilistAvatar.<type>`
+**Files:** `src/components/Sections/AnimeSection/constants/favoriteAnime.ts`, `src/components/Sections/AnimeSection/images/anilistAvatar.<type>`
 
 **Every anime update is a full rebuild**, even for one swapped pick: query AniList fresh and recompute the whole file from the current picks (the cards in the file, plus Mark's changes). Scores, cover addresses (they're hashed and change when AniList replaces a cover), card order, tab order, statistics and the avatar can all have changed since the last update, and a partial edit leaves them stale or broken.
 
@@ -94,7 +94,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 **Statistics fallback:** `ANIME_STATS_FALLBACK` = `User.statistics.anime` (`count`, `episodesWatched`, `minutesWatched`). The page shows live numbers; these only show when AniList fails.
 
-**Avatar:** if `User.avatar.large` differs from `SAVED_AVATAR_SOURCE_URL`, download it to `src/images/anilistAvatar.<ext>` (extension from the URL; check the response is an image), point the `savedAvatar` import at it, set `SAVED_AVATAR_SOURCE_URL` to that URL, and delete any older `anilistAvatar.*` of another type.
+**Avatar:** if `User.avatar.large` differs from `SAVED_AVATAR_SOURCE_URL`, download it to `src/components/Sections/AnimeSection/images/anilistAvatar.<ext>` (extension from the URL; check the response is an image), point the `savedAvatar` import at it, set `SAVED_AVATAR_SOURCE_URL` to that URL, and delete any older `anilistAvatar.*` of another type.
 
 **Suggesting anime to add:** shows scored 90 or more, not adult, and not a picked show or part of a picked show's series (same `SEQUEL`/`PREQUEL` chain), by score then popularity. Show their title, score and genres.
 
@@ -112,15 +112,15 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 ## Steam avatar
 
-**File:** `src/images/steamAvatar.<type>` (the page only shows this saved copy: Steam doesn't let a browser read profile data from another site, so there's no live avatar)
+**File:** `src/components/Sections/GameDevSection/images/steamAvatar.<type>` (the page only shows this saved copy: Steam doesn't let a browser read profile data from another site, so there's no live avatar)
 
 **Source:** Mark's Steam profile, `https://steamcommunity.com/id/finaistar/` (the same address as `steamProfileHref` in `src/components/Sections/GameDevSection/GameDevSection.tsx`). Its public XML, `https://steamcommunity.com/id/finaistar/?xml=1`, needs no key; the avatar's address is in `<avatarFull>`. If `<privacyState>` isn't `public`, stop and ask Mark to make the profile public.
 
-**Steps:** download the `<avatarFull>` address over `src/images/steamAvatar.<type>` and look at it. Steam serves JPEG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the old file, and update the import in `GameDevSection.tsx`.
+**Steps:** download the `<avatarFull>` address over `src/components/Sections/GameDevSection/images/steamAvatar.<type>` and look at it. Steam serves JPEG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the old file, and update the import in `GameDevSection.tsx`.
 
 ## Work experience and education
 
-**Files:** `src/components/Sections/ExperienceSection/constants/workExperience.ts`, `src/components/Sections/ExperienceSection/constants/education.ts`, logos in `src/images/`
+**Files:** `src/components/Sections/ExperienceSection/constants/workExperience.ts`, `src/components/Sections/ExperienceSection/constants/education.ts`, logos in `src/components/Sections/ExperienceSection/images/`
 
 **Source:** Mark gives the content (it comes from his LinkedIn, which you can't read).
 
@@ -128,7 +128,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 - Most recent first, each with a unique `id`.
 - Same fields as the existing entries (`src/components/Sections/ExperienceSection/types.ts`). Dates read like `August 2020 - Present`.
-- Logo: save it in `src/images/` (camelCase name ending in `Logo`), import it, and set its alt text to `<Name> logo`. Delete a logo nothing imports anymore.
+- Logo: save it in `src/components/Sections/ExperienceSection/images/` (camelCase name ending in `Logo`), import it, and set its alt text to `<Name> logo`. Delete a logo nothing imports anymore.
 
 ## Skills
 
@@ -139,7 +139,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 **Rules:**
 
 - The array order is the order on narrow screens (one column); `column` (1 or 2) places the skill on wide screens, keeping the array order within a column.
-- `icon` is a Font Awesome icon imported by its own path (`@fortawesome/free-brands-svg-icons/faJs`), or one from `src/images/customFontAwesomeIcons.ts`.
+- `icon` is a Font Awesome icon imported by its own path (`@fortawesome/free-brands-svg-icons/faJs`), or one from `src/components/Sections/ExperienceSection/constants/customFontAwesomeIcons.ts`.
 
 ## Quotes for the quote of the day
 

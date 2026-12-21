@@ -1,4 +1,4 @@
-import savedAvatar from '../../../../../images/githubAvatar.png';
+import savedAvatar from '../../images/githubAvatar.png';
 import { loadFirstImage } from '../../../../../services/image';
 
 vi.mock('../../../../../services/image');

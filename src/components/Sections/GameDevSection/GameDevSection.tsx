@@ -2,7 +2,7 @@ import type { Ref } from 'react';
 import { PageSection } from '../../PageSection';
 import { sectionData } from '../../../constants/sectionData';
 import { ImageLink } from '../../ImageLink';
-import steamAvatar from '../../../images/steamAvatar.jpg';
+import steamAvatar from './images/steamAvatar.jpg';
 import styles from './__styles__/GameDevSection.module.scss';
 import { Paragraph } from '../../Paragraph';
 import { InlineLink } from '../../InlineLink';

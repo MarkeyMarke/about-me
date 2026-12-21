@@ -34,7 +34,7 @@ npm start
 
 ## Profile picture
 
-The picture at the top of the page is my GitHub avatar, loaded straight from GitHub's fixed avatar address (no API call), so changing it on GitHub changes it here without a rebuild. The circle shimmers until the picture has loaded. If GitHub fails or takes more than 3 seconds, the page shows the copy saved in `src/images/githubAvatar.png`. To refresh that copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
+The picture at the top of the page is my GitHub avatar, loaded straight from GitHub's fixed avatar address (no API call), so changing it on GitHub changes it here without a rebuild. The circle shimmers until the picture has loaded. If GitHub fails or takes more than 3 seconds, the page shows the copy saved in `src/components/Sections/WelcomeSection/images/githubAvatar.png`. To refresh that copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
 
 ## Quote of the day
 
@@ -53,7 +53,7 @@ The Anime section shows favorite anime by genre, my AniList statistics and my An
 
 ## Steam avatar
 
-The Video Games section shows my Steam avatar, linking to my Steam profile. It's only the copy saved in `src/images/steamAvatar.jpg`, with no live fetch: Steam's profile data doesn't allow a browser to read it from another site, and its Web API needs a key that can't ship in the page. To refresh the copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
+The Video Games section shows my Steam avatar, linking to my Steam profile. It's only the copy saved in `src/components/Sections/GameDevSection/images/steamAvatar.jpg`, with no live fetch: Steam's profile data doesn't allow a browser to read it from another site, and its Web API needs a key that can't ship in the page. To refresh the copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
 
 ## Continuous Integration and deployment
 

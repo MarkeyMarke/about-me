@@ -4,9 +4,9 @@ import { sectionData } from '../../../constants/sectionData';
 import { DiceRoller } from './DiceRoller';
 import styles from './__styles__/DNDSection.module.scss';
 import { ImageLink } from '../../ImageLink';
-import foundryLogo from '../../../images/foundryLogo.png';
-import dndBeyond from '../../../images/dndBeyondLogo.png';
-import forgeLogo from '../../../images/forgeLogo.png';
+import foundryLogo from './images/foundryLogo.png';
+import dndBeyond from './images/dndBeyondLogo.png';
+import forgeLogo from './images/forgeLogo.png';
 import { Paragraph } from '../../Paragraph';
 import { InlineLink } from '../../InlineLink';
 

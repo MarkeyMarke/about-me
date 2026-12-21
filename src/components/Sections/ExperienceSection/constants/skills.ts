@@ -3,7 +3,7 @@ import { faJs } from '@fortawesome/free-brands-svg-icons/faJs';
 import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
 import { faLanguage } from '@fortawesome/free-solid-svg-icons/faLanguage';
 import { faUsers } from '@fortawesome/free-solid-svg-icons/faUsers';
-import { faCSharp } from '../../../../images/customFontAwesomeIcons';
+import { faCSharp } from './customFontAwesomeIcons';
 import type { Skill } from '../types';
 
 /*

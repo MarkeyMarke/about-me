@@ -1,7 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { ImageLink } from '../ImageLink';
-import sjsuLogo from '../../../images/sjsuLogo.png';
 
 // Renders, then lets an image promise that has already settled show
 const renderSettled = async (ui: ReactElement) => {
@@ -17,7 +16,7 @@ describe('ImageLink', () => {
             <ImageLink
                 href="#anHref"
                 subText="Sub text"
-                image={sjsuLogo}
+                image="logo.png"
                 imageAltText="Alt text"
             />,
         );
