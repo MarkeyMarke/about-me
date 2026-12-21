@@ -13,6 +13,11 @@ interface ImageLinkProps {
      */
     image: string | Promise<string | null>;
     imageAltText: string;
+    /**
+     * Where the link goes. The link reads as "More info: <label>", starting
+     * with the words shown on hover so voice control users can say them.
+     */
+    label: string;
     subText?: string;
     /** Extra classes for the outer container, so a parent can place it */
     className?: string;
@@ -24,6 +29,7 @@ export function ImageLink({
     href,
     image,
     imageAltText,
+    label,
     subText = '',
     className,
     imageFit = 'logo',
@@ -31,7 +37,12 @@ export function ImageLink({
     return (
         <div className={cn(styles.imageLinkContainer, className)}>
             <div className={styles.imageLinkBorder}>
-                <a href={href} rel="noopener noreferrer" target="_blank">
+                <a
+                    href={href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    aria-label={`More info: ${label}`}
+                >
                     <div className={styles.imageLinkOverlay} aria-hidden="true">
                         More info
                     </div>

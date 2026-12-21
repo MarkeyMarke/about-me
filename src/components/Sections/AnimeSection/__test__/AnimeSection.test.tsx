@@ -88,7 +88,9 @@ describe('AnimeSection', () => {
             'https://anilist.co/user/FiNalStaR/',
         );
         expect(
-            screen.getByRole('link', { name: "Mark's AniList avatar" }),
+            screen.getByRole('link', {
+                name: "More info: Mark's AniList profile",
+            }),
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
     });
 
@@ -97,7 +99,7 @@ describe('AnimeSection', () => {
         await renderSection();
 
         const avatarLink = screen.getByRole('link', {
-            name: "Mark's AniList avatar",
+            name: "More info: Mark's AniList profile",
         });
         const standIn = within(avatarLink).getByRole('img');
         expect(standIn).toHaveAttribute('aria-busy', 'true');

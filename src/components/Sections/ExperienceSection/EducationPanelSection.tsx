@@ -28,7 +28,12 @@ export function EducationPanelSection({ school }: EducationPanelSectionProps) {
             className={styles.educationPanelSection}
             aria-labelledby={headingId}
         >
-            <ImageLink href={href} image={logo} imageAltText={logoAltText} />
+            <ImageLink
+                href={href}
+                image={logo}
+                imageAltText={logoAltText}
+                label={name}
+            />
             <div className={styles.educationPanelSchoolDetails}>
                 <h3 id={headingId}>{name}</h3>
                 <div className={styles.educationPanelSchoolDescription}>

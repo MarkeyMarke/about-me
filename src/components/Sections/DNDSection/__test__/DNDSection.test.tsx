@@ -24,9 +24,9 @@ describe('DNDSection', () => {
         ).toBeInTheDocument();
 
         [
-            'Foundry Virtual Tabletop logo',
-            'The Forge logo',
-            'D&D Beyond logo',
+            'More info: Foundry VTT',
+            'More info: The Forge',
+            'More info: D&D Beyond',
         ].forEach((name) => {
             expect(within(section).getByRole('link', { name })).toHaveAttribute(
                 'target',
