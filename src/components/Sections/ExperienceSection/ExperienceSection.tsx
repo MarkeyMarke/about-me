@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import { PageSection } from '../../PageSection';
-import { sectionData } from '../../../constants/data/sectionData';
+import { sectionData } from '../../../constants/sectionData';
 import { Tabs, type TabItem } from '../../Tab';
 import { SkillsPanel } from './SkillsPanel';
 import { WorkPanel } from './WorkPanel';

@@ -4,7 +4,7 @@ import { ImageLink } from '../../ImageLink';
 import { Paragraph } from '../../Paragraph';
 import { Tabs, type TabItem } from '../../Tab';
 import { CoverGrid } from '../../CoverGrid';
-import { sectionData } from '../../../constants/data/sectionData';
+import { sectionData } from '../../../constants/sectionData';
 import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
 import {
     ANILIST_PROFILE_URL,

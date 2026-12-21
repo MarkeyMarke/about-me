@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import { PageSection } from '../../PageSection';
-import { sectionData } from '../../../constants/data/sectionData';
+import { sectionData } from '../../../constants/sectionData';
 import { ImageLink } from '../../ImageLink';
 import steamAvatar from '../../../images/steamAvatar.jpg';
 import styles from './__styles__/GameDevSection.module.scss';

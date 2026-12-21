@@ -4,7 +4,7 @@ import { faLinkedin } from '@fortawesome/free-brands-svg-icons/faLinkedin';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
 import { PageSection } from '../../PageSection';
 import { Paragraph } from '../../Paragraph';
-import { sectionData } from '../../../constants/data/sectionData';
+import { sectionData } from '../../../constants/sectionData';
 import { FAVORITE_QUOTES } from './constants/favoriteQuotes';
 import { IconButton } from '../../IconButton';
 import { LoadingImage } from '../../LoadingImage';

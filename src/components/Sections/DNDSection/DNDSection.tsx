@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import { PageSection } from '../../PageSection';
-import { sectionData } from '../../../constants/data/sectionData';
+import { sectionData } from '../../../constants/sectionData';
 import { DiceRoller } from './DiceRoller';
 import styles from './__styles__/DNDSection.module.scss';
 import { ImageLink } from '../../ImageLink';
