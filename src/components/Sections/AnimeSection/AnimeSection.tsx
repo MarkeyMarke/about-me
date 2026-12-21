@@ -10,7 +10,7 @@ import {
     ANILIST_PROFILE_URL,
     getAniListProfile,
 } from '../../../services/anilist';
-import type { AnimeTab } from '../../../types';
+import type { AnimeTab } from './types';
 import { GenreSelect } from './GenreSelect';
 import { useTabsLayout } from './useTabsLayout';
 import { WatchHistory } from './WatchHistory';

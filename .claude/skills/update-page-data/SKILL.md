@@ -23,7 +23,7 @@ Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
 **Every anime update is a full rebuild**, even for one swapped pick: query AniList fresh and recompute the whole file from the current picks (the cards in the file, plus Mark's changes). Scores, cover addresses (they're hashed and change when AniList replaces a cover), card order, tab order, statistics and the avatar can all have changed since the last update, and a partial edit leaves them stale or broken.
 
-**Source:** Mark's AniList, user `FiNalStaR` (the same name as `src/services/anilist/anilistUserName.ts`). Ask AniList's public GraphQL API, no key needed: `POST https://graphql.anilist.co` with `Content-Type: application/json`, body `{ "query": QUERY, "variables": { "userName": "FiNalStaR" } }`:
+**Source:** Mark's AniList, user `FiNalStaR` (the same name as `src/services/anilist/constants/anilistUserName.ts`). Ask AniList's public GraphQL API, no key needed: `POST https://graphql.anilist.co` with `Content-Type: application/json`, body `{ "query": QUERY, "variables": { "userName": "FiNalStaR" } }`:
 
 ```graphql
 query ($userName: String) {
@@ -127,7 +127,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 **Rules:**
 
 - Most recent first, each with a unique `id`.
-- Same fields as the existing entries (`src/types/workExperience.ts`, `src/types/education.ts`). Dates read like `August 2020 - Present`.
+- Same fields as the existing entries (`src/components/Sections/ExperienceSection/types.ts`). Dates read like `August 2020 - Present`.
 - Logo: save it in `src/images/` (camelCase name ending in `Logo`), import it, and set its alt text to `<Name> logo`. Delete a logo nothing imports anymore.
 
 ## Skills

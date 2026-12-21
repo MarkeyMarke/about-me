@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { ImageLink } from '../../ImageLink';
-import type { Education } from '../../../types';
+import type { Education } from './types';
 import styles from './__styles__/EducationPanel.module.scss';
 
 interface EducationGroupProps {

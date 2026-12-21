@@ -4,7 +4,7 @@ import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
 import { faLanguage } from '@fortawesome/free-solid-svg-icons/faLanguage';
 import { faUsers } from '@fortawesome/free-solid-svg-icons/faUsers';
 import { faCSharp } from '../../../../images/customFontAwesomeIcons';
-import type { Skill } from '../../../../types';
+import type { Skill } from '../types';
 
 /*
     Skills, in the order they show on narrow screens (one column).

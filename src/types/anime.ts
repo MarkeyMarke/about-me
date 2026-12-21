@@ -8,13 +8,6 @@ export interface FavoriteAnime {
     coverUrl2x: string;
 }
 
-/** A genre tab of favorite anime */
-export interface AnimeTab {
-    id: string;
-    label: string;
-    anime: readonly FavoriteAnime[];
-}
-
 /** Mark's AniList totals, shown in the Anime section's paragraph */
 export interface AnimeStats {
     count: number;

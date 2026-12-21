@@ -1,3 +1,1 @@
-export type { AnimeStats, AnimeTab, FavoriteAnime } from './anime';
-export type { Education } from './education';
-export type { Skill } from './skill';
+export type { AnimeStats, FavoriteAnime } from './anime';
