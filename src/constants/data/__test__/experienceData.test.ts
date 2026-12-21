@@ -8,9 +8,9 @@ const idLists: [string, string[]][] = [
     ['skills', ids(SKILLS)],
     ['work experience', ids(WORK_EXPERIENCE)],
     ['education', ids(EDUCATION)],
-    ...EDUCATION.map(({ name, honors }): [string, string[]] => [
-        `${name} honors`,
-        ids(honors),
+    ...EDUCATION.map(({ name, honors, activities }): [string, string[]] => [
+        `${name} honors and activities`,
+        ids([...honors, ...activities]),
     ]),
 ];
 
@@ -26,8 +26,8 @@ describe('experience data', () => {
         WORK_EXPERIENCE.forEach(({ highlights }) => {
             expect(highlights.length).toBeGreaterThan(0);
         });
-        EDUCATION.forEach(({ honors }) => {
-            expect(honors.length).toBeGreaterThan(0);
+        EDUCATION.forEach(({ honors, activities }) => {
+            expect(honors.length + activities.length).toBeGreaterThan(0);
         });
     });
 });

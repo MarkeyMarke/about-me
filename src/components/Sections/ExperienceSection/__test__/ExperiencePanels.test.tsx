@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { EDUCATION } from '../../../../constants/data/education';
 import { WORK_EXPERIENCE } from '../../../../constants/data/workExperience';
 import { EducationPanel } from '../EducationPanel';
+import { EducationPanelSection } from '../EducationPanelSection';
 import { WorkPanel } from '../WorkPanel';
 
 describe('WorkPanel', () => {
@@ -26,22 +27,78 @@ describe('WorkPanel', () => {
 });
 
 describe('EducationPanel', () => {
-    test('show every school with its summary and honors', () => {
+    test('show every school with its degree, year, GPA and grouped items', () => {
         render(<EducationPanel />);
 
-        EDUCATION.forEach(({ name, href, summary, honors }) => {
-            const section = screen.getByRole('article', { name });
-            expect(within(section).getByRole('link')).toHaveAttribute(
-                'href',
-                href,
-            );
-            expect(within(section).getByText(summary)).toBeInTheDocument();
-            honors.forEach(({ term, description }) => {
-                expect(within(section).getByText(term)).toBeInTheDocument();
+        EDUCATION.forEach(
+            ({ name, href, degree, classYear, gpa, honors, activities }) => {
+                const section = screen.getByRole('article', { name });
+                expect(within(section).getByRole('link')).toHaveAttribute(
+                    'href',
+                    href,
+                );
+                expect(within(section).getByText(degree)).toBeInTheDocument();
                 expect(
-                    within(section).getByText(description),
+                    within(section).getByText(
+                        `Class of ${String(classYear)} · GPA ${gpa}`,
+                    ),
                 ).toBeInTheDocument();
-            });
-        });
+
+                const groups = [
+                    { label: 'Honors', items: honors },
+                    { label: 'Activities', items: activities },
+                ].filter(({ items }) => items.length > 0);
+                groups.forEach(({ label, items }) => {
+                    expect(
+                        within(section).getByRole('heading', {
+                            level: 4,
+                            name: label,
+                        }),
+                    ).toBeInTheDocument();
+                    const list = within(section).getByRole('list', {
+                        name: label,
+                    });
+                    items.forEach((item) => {
+                        expect(
+                            within(list).getByText(item.name),
+                        ).toBeInTheDocument();
+                        expect(
+                            within(list).getByText(item.description),
+                        ).toBeInTheDocument();
+                    });
+                });
+            },
+        );
+    });
+
+    test('hide a group with no items', () => {
+        render(
+            <EducationPanelSection
+                school={{
+                    id: 'school',
+                    name: 'Some School',
+                    href: 'https://example.com/',
+                    logo: 'logo.png',
+                    logoAltText: 'Some School logo',
+                    degree: 'Some Degree',
+                    classYear: 2000,
+                    gpa: '4.00',
+                    honors: [
+                        { id: 'honor', name: 'An Honor', description: 'why' },
+                    ],
+                    activities: [],
+                }}
+            />,
+        );
+
+        expect(
+            screen.queryByRole('heading', { name: 'Activities' }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole('list', { name: 'Activities' }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.getByRole('list', { name: 'Honors' }),
+        ).toBeInTheDocument();
     });
 });
