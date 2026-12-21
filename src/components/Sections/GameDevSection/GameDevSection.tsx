@@ -42,18 +42,29 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
                     className={styles.steamLink}
                 />
                 <div className={styles.description}>
-                    <Paragraph title="My Passion For Games">
-                        Although I did not pursue game development as a career,
-                        I am still passionate about its industry and see games
-                        as a work of art. Whether if it is composing music,
-                        drawing assets, writing stories, or implementing
-                        features, I admire every aspect of the games I play.
-                        Right before my last year of college, I worked together
-                        with some friends and managed to produce a game using{' '}
-                        {unityLink} as a game engine. You can play it on{' '}
-                        {shootyLink} for a small price, but I was in it less for
-                        the money and more for the fun and learning experiences
-                        it brought.
+                    <Paragraph title="Why I Play Games">
+                        Like most people, I got into games because my friends
+                        and family played them, and they were fun. That&apos;s
+                        still the first thing I look for. Sometimes the fun is a
+                        moving story, sometimes it&apos;s combat that keeps me
+                        hooked, and sometimes it&apos;s just quality time with
+                        friends. I play every day, about half the week on my own
+                        and the other half with friends. To me, games are an art
+                        that goes beyond what anime or TV can offer: instead of
+                        watching a story, you live a whole experience
+                        that&apos;s yours.
+                        <br />
+                        <br />
+                        Right before my last year of college, a few friends and
+                        I made a game in {unityLink} as a passion project. I
+                        worked on the menus, my first time building them for a
+                        real project. I learned how tricky it is to support both
+                        keyboard and mouse, and to animate the transitions
+                        between every menu. Looking back, it was a silly first
+                        try, but you can still find it on {shootyLink}. I
+                        don&apos;t make games anymore, though maybe I&apos;ll
+                        have fun making one again when I retire. Here are some
+                        of my favorite games.
                     </Paragraph>
                 </div>
             </div>

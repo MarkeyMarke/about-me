@@ -10,7 +10,7 @@ describe('GameDevSection', () => {
         renderSection();
 
         expect(
-            screen.getByRole('heading', { name: 'My Passion For Games' }),
+            screen.getByRole('heading', { name: 'Why I Play Games' }),
         ).toBeInTheDocument();
         expect(
             screen.getByRole('link', { name: "Mark's Steam avatar" }),
