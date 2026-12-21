@@ -43,7 +43,6 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
                     'Built reusable UI components for other teams across the company',
                     'Added new features to existing components and made them more flexible',
                     "Refreshed the product's look for a more consistent design",
-                    'Taught an internal training session for other developers',
                 ],
             },
         ],
