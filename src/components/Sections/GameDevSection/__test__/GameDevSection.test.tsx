@@ -6,13 +6,18 @@ describe('GameDevSection', () => {
     const renderSection = () =>
         render(<GameDevSection sectionRef={{ current: null }} />);
 
-    test('render Unity intro', () => {
+    test('render the intro with a link to my Steam profile', () => {
         renderSection();
 
         expect(
-            screen.getByRole('heading', { name: 'My Passion For Games' }),
+            screen.getByRole('heading', { name: 'Why I Play Games' }),
         ).toBeInTheDocument();
-        expect(screen.getByAltText('Unity logo')).toBeInTheDocument();
+        expect(
+            screen.getByRole('link', { name: "Mark's Steam avatar" }),
+        ).toHaveAttribute('href', 'https://steamcommunity.com/id/finaistar/');
+        expect(
+            screen.queryByRole('link', { name: 'Unity logo' }),
+        ).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Unity' })).toHaveAttribute(
             'href',
             'https://unity.com/',

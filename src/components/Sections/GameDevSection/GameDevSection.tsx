@@ -2,14 +2,15 @@ import type { Ref } from 'react';
 import { PageSection } from '../../PageSection';
 import { sectionData } from '../../../constants/data/sectionData';
 import { ImageLink } from '../../ImageLink';
-import unityLogo from '../../../images/unityLogo.png';
+import steamAvatar from '../../../images/steamAvatar.jpg';
 import styles from './__styles__/GameDevSection.module.scss';
 import { Paragraph } from '../../Paragraph';
 import { InlineLink } from '../../InlineLink';
 import { CoverGrid } from '../../CoverGrid';
 import { FAVORITE_GAMES } from '../../../constants/data/favoriteGames';
 
-const unityHref = 'https://unity.com/';
+const steamProfileHref = 'https://steamcommunity.com/id/finaistar/';
+
 interface GameDevSectionProps {
     sectionRef: Ref<HTMLElement>;
 }
@@ -22,7 +23,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
         />
     );
 
-    const unityLink = <InlineLink linkText="Unity" href={unityHref} />;
+    const unityLink = <InlineLink linkText="Unity" href="https://unity.com/" />;
 
     return (
         <PageSection
@@ -33,25 +34,37 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
         >
             <div className={styles.gameDevelopmentDescriptionContainer}>
                 <ImageLink
-                    href={unityHref}
-                    imageAltText="Unity logo"
-                    image={unityLogo}
-                    subText="Unity"
-                    className={styles.unityLink}
+                    href={steamProfileHref}
+                    image={steamAvatar}
+                    imageAltText="Mark's Steam avatar"
+                    subText="Steam"
+                    imageFit="photo"
+                    className={styles.steamLink}
                 />
                 <div className={styles.description}>
-                    <Paragraph title="My Passion For Games">
-                        Although I did not pursue game development as a career,
-                        I am still passionate about its industry and see games
-                        as a work of art. Whether if it is composing music,
-                        drawing assets, writing stories, or implementing
-                        features, I admire every aspect of the games I play.
-                        Right before my last year of college, I worked together
-                        with some friends and managed to produce a game using{' '}
-                        {unityLink} as a game engine. You can play it on{' '}
-                        {shootyLink} for a small price, but I was in it less for
-                        the money and more for the fun and learning experiences
-                        it brought.
+                    <Paragraph title="Why I Play Games">
+                        Like most people, I got into games because my friends
+                        and family played them, and I found them fun. Fun is
+                        still the first thing I look for. Sometimes it comes
+                        from a moving story, sometimes from combat that keeps me
+                        hooked, and sometimes just from quality time with
+                        friends. I play every day, about half the week on my own
+                        and the other half with friends. To me, games are an art
+                        form that goes beyond what anime or TV can offer:
+                        instead of watching a story, you live an experience
+                        that&apos;s your own.
+                        <br />
+                        <br />
+                        Right before my last year of college, a few friends and
+                        I made a game in {unityLink} as a passion project. I
+                        worked on the menus, the first I had ever built for a
+                        real project, and learned how tricky it is to support
+                        both keyboard and mouse and to animate the transitions
+                        between menus. Looking back, it was a silly first try,
+                        but you can still find it on {shootyLink}. I don&apos;t
+                        make games anymore, though maybe I&apos;ll have fun
+                        making one again when I retire. Here are some of my
+                        favorite games.
                     </Paragraph>
                 </div>
             </div>

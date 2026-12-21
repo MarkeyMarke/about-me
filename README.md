@@ -51,6 +51,10 @@ The Anime section shows favorite anime by genre, my AniList statistics and my An
 - **Updating:** ask Claude. The steps and rules for every data file on the page are in `.claude/skills/update-page-data/SKILL.md`.
 - **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved in the project.
 
+## Steam avatar
+
+The Video Games section shows my Steam avatar, linking to my Steam profile. It's only the copy saved in `src/images/steamAvatar.jpg`, with no live fetch: Steam's profile data doesn't allow a browser to read it from another site, and its Web API needs a key that can't ship in the page. To refresh the copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
+
 ## Continuous Integration and deployment
 
 Every pull request, and every push to `main`, runs the checks on GitHub Actions: `npm run check`, the tests (with the 90% coverage threshold) and the production build. The same job then lints the workflow files themselves with actionlint and zizmor. The workflow is in `.github/workflows/ci.yml`.
