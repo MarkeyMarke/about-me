@@ -2,14 +2,15 @@ import type { Ref } from 'react';
 import { PageSection } from '../../PageSection';
 import { sectionData } from '../../../constants/data/sectionData';
 import { ImageLink } from '../../ImageLink';
-import unityLogo from '../../../images/unityLogo.png';
+import steamAvatar from '../../../images/steamAvatar.jpg';
 import styles from './__styles__/GameDevSection.module.scss';
 import { Paragraph } from '../../Paragraph';
 import { InlineLink } from '../../InlineLink';
 import { CoverGrid } from '../../CoverGrid';
 import { FAVORITE_GAMES } from '../../../constants/data/favoriteGames';
 
-const unityHref = 'https://unity.com/';
+const steamProfileHref = 'https://steamcommunity.com/id/finaistar/';
+
 interface GameDevSectionProps {
     sectionRef: Ref<HTMLElement>;
 }
@@ -22,7 +23,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
         />
     );
 
-    const unityLink = <InlineLink linkText="Unity" href={unityHref} />;
+    const unityLink = <InlineLink linkText="Unity" href="https://unity.com/" />;
 
     return (
         <PageSection
@@ -33,11 +34,12 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
         >
             <div className={styles.gameDevelopmentDescriptionContainer}>
                 <ImageLink
-                    href={unityHref}
-                    imageAltText="Unity logo"
-                    image={unityLogo}
-                    subText="Unity"
-                    className={styles.unityLink}
+                    href={steamProfileHref}
+                    image={steamAvatar}
+                    imageAltText="Mark's Steam avatar"
+                    subText="Steam"
+                    imageFit="photo"
+                    className={styles.steamLink}
                 />
                 <div className={styles.description}>
                     <Paragraph title="My Passion For Games">
