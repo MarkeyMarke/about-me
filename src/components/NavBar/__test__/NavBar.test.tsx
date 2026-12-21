@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useIsDeviceNarrower } from '../../../utils/useIsDeviceNarrower';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { NavBar } from '../NavBar';
 
-vi.mock('../../../utils/useIsDeviceNarrower');
+vi.mock('@/utils/useIsDeviceNarrower');
 
 describe('NavBar', () => {
     test('render wide device nav', () => {

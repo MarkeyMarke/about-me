@@ -1,4 +1,4 @@
-import { LoadingText } from '../../LoadingText';
+import { LoadingText } from '@/components/LoadingText';
 import { ANIME_STATS_FALLBACK } from './constants/favoriteAnime';
 import { WatchHistoryText } from './WatchHistoryText';
 import type { AniListProfile } from './types';

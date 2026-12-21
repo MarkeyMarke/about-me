@@ -1,4 +1,4 @@
-import { InlineLink } from '../../InlineLink';
+import { InlineLink } from '@/components/InlineLink';
 import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
 import { formatAnimeStats } from './utils/formatAnimeStats';
 import type { AnimeStats } from './types';

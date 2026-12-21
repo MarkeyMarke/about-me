@@ -1,14 +1,14 @@
 import type { Ref } from 'react';
-import { PageSection } from '../../PageSection';
-import { sectionData } from '../../../constants/sectionData';
+import { PageSection } from '@/components/PageSection';
+import { sectionData } from '@/constants/sectionData';
+import { ImageLink } from '@/components/ImageLink';
+import { Paragraph } from '@/components/Paragraph';
+import { InlineLink } from '@/components/InlineLink';
 import { DiceRoller } from './DiceRoller';
 import styles from './__styles__/DNDSection.module.scss';
-import { ImageLink } from '../../ImageLink';
 import foundryLogo from './images/foundryLogo.png';
 import dndBeyond from './images/dndBeyondLogo.png';
 import forgeLogo from './images/forgeLogo.png';
-import { Paragraph } from '../../Paragraph';
-import { InlineLink } from '../../InlineLink';
 
 const foundryHref = 'https://foundryvtt.com/';
 const forgeHref = 'https://forge-vtt.com/';

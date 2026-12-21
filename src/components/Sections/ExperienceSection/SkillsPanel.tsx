@@ -1,9 +1,9 @@
-import { SkillsPanelSection } from './SkillsPanelSection';
-import { useIsDeviceNarrower } from '../../../utils/useIsDeviceNarrower';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import {
     NAV_WIDTH_PX,
     MAIN_PAGE_HORIZONTAL_PADDING_PX,
-} from '../../../constants/deviceDimensions';
+} from '@/constants/deviceDimensions';
+import { SkillsPanelSection } from './SkillsPanelSection';
 import { SKILLS } from './constants/skills';
 import type { Skill } from './types';
 import styles from './__styles__/SkillsPanel.module.scss';

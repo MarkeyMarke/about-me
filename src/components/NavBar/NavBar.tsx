@@ -1,14 +1,14 @@
 import { faLaptopCode } from '@fortawesome/free-solid-svg-icons/faLaptopCode';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { NavItem } from './NavItem';
-import styles from './__styles__/NavBar.module.scss';
-import { sectionData } from '../../constants/sectionData';
-import { useIsDeviceNarrower } from '../../utils/useIsDeviceNarrower';
-import { HamburgerNavBar } from './HamburgerNavBar';
+import { sectionData } from '@/constants/sectionData';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import {
     MAIN_PAGE_HORIZONTAL_PADDING_PX,
     NAV_WIDTH_PX,
-} from '../../constants/deviceDimensions';
+} from '@/constants/deviceDimensions';
+import { NavItem } from './NavItem';
+import styles from './__styles__/NavBar.module.scss';
+import { HamburgerNavBar } from './HamburgerNavBar';
 
 // Matches $page-section-min-width in scss/_deviceDimensions.scss
 const PAGE_SECTION_MIN_WIDTH_PX = 800;

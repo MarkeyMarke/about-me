@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef, useState, type Ref } from 'react';
-import { PageSection } from '../../PageSection';
-import { ImageLink } from '../../ImageLink';
-import { Paragraph } from '../../Paragraph';
-import { Tabs, type TabItem } from '../../Tab';
-import { CoverGrid, type Cover } from '../../CoverGrid';
-import { sectionData } from '../../../constants/sectionData';
+import { PageSection } from '@/components/PageSection';
+import { ImageLink } from '@/components/ImageLink';
+import { Paragraph } from '@/components/Paragraph';
+import { Tabs, type TabItem } from '@/components/Tab';
+import { CoverGrid, type Cover } from '@/components/CoverGrid';
+import { sectionData } from '@/constants/sectionData';
+import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
 import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
 import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
 import { getAniListProfile } from './utils/getAniListProfile';
@@ -14,7 +15,6 @@ import { useTabsLayout } from './utils/useTabsLayout';
 import { WatchHistory } from './WatchHistory';
 import { getAvatarSrc } from './utils/getAvatarSrc';
 import { getAniListCoverSrcSet } from './utils/getAniListCoverSrcSet';
-import { getAniListAnimeUrl } from '../../../utils/getAniListAnimeUrl';
 import styles from './__styles__/AnimeSection.module.scss';
 
 interface AnimeSectionProps {

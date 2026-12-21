@@ -1,6 +1,6 @@
+import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
+import { getSteamStoreUrl } from '@/utils/getSteamStoreUrl';
 import type { FavoriteQuote } from '../types';
-import { getAniListAnimeUrl } from '../../../../utils/getAniListAnimeUrl';
-import { getSteamStoreUrl } from '../../../../utils/getSteamStoreUrl';
 
 /*
     Quotes for the quote of the day, from anime and games Mark likes.

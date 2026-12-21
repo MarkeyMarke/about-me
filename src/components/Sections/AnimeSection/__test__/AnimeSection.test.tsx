@@ -13,7 +13,7 @@ import {
 
 vi.mock('../utils/useTabsLayout');
 // The first picture tried loads at once; the test environment never loads images
-vi.mock('../../../../utils/loadFirstImage', () => ({
+vi.mock('@/utils/loadFirstImage', () => ({
     loadFirstImage: (srcs: readonly string[]) =>
         Promise.resolve(srcs[0] ?? null),
 }));

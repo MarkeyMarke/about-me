@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ImageLink } from '../../ImageLink';
+import { ImageLink } from '@/components/ImageLink';
 import type { Education } from './types';
 import { EducationGroup } from './EducationGroup';
 import styles from './__styles__/EducationPanel.module.scss';

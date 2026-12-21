@@ -1,4 +1,4 @@
-import { ANILIST_BASE_URL } from '../../../../constants/anilistBaseUrl';
+import { ANILIST_BASE_URL } from '@/constants/anilistBaseUrl';
 import { ANILIST_USER_NAME } from './anilistUserName';
 
 /** Mark's AniList profile */

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ImageLink } from '../../ImageLink';
+import { ImageLink } from '@/components/ImageLink';
 import type { WorkExperience } from './types';
 import { WorkRoleDetails } from './WorkRoleDetails';
 import styles from './__styles__/WorkPanel.module.scss';

@@ -1,9 +1,9 @@
+import { loadFirstImage } from '@/utils/loadFirstImage';
 import {
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
 } from '../constants/favoriteAnime';
 import type { AniListProfile } from '../types';
-import { loadFirstImage } from '../../../../utils/loadFirstImage';
 
 // One answer per AniList request, so use() gets the same promise every render
 const avatarSrcs = new WeakMap<

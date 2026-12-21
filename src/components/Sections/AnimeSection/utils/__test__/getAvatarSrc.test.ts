@@ -1,12 +1,12 @@
+import { loadFirstImage } from '@/utils/loadFirstImage';
 import {
     SAVED_AVATAR_SOURCE_URL,
     SAVED_AVATAR_SRC,
 } from '../../constants/favoriteAnime';
 import type { AniListProfile } from '../../types';
-import { loadFirstImage } from '../../../../../utils/loadFirstImage';
 import { getAvatarSrc } from '../getAvatarSrc';
 
-vi.mock('../../../../../utils/loadFirstImage');
+vi.mock('@/utils/loadFirstImage');
 
 const NEW_AVATAR = 'https://s4.anilist.co/avatar/new.png';
 const stats = { count: 900, episodesWatched: 10000, minutesWatched: 250000 };

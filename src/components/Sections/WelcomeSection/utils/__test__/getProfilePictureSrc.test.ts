@@ -1,7 +1,7 @@
+import { loadFirstImage } from '@/utils/loadFirstImage';
 import savedAvatar from '../../images/githubAvatar.png';
-import { loadFirstImage } from '../../../../../utils/loadFirstImage';
 
-vi.mock('../../../../../utils/loadFirstImage');
+vi.mock('@/utils/loadFirstImage');
 
 const LIVE_AVATAR =
     'https://avatars.githubusercontent.com/u/32396474?v=4&s=400';
