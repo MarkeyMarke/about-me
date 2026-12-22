@@ -7,7 +7,6 @@
 
 $tab-font-size: primitives.$font-size-20;
 $small-tab-font-size: primitives.$font-size-16;
-$selected-tab-color: primitives.$white;
 
 .tabs {
     .tab {
@@ -17,8 +16,9 @@ $selected-tab-color: primitives.$white;
         color: colors.$on-surface;
         font-size: $tab-font-size;
         padding: 10px 20px;
-        // Only the selected or hovered tab shows its underline
-        border-bottom: 3px solid colors.$surface-inset;
+        // Only the selected tab shows its underline. Elsewhere it's
+        // transparent, so the tab's own background fills it in every state.
+        border-bottom: 3px solid transparent;
         transition:
             color 0.5s,
             border-bottom 0.5s,
@@ -26,20 +26,16 @@ $selected-tab-color: primitives.$white;
 
         @include focus.ring(-4px, 6px);
 
-        &[aria-selected='true'],
-        &:hover,
-        &:focus {
-            color: $selected-tab-color;
-            border-bottom: 3px solid $selected-tab-color;
-        }
-
         &:hover,
         &:focus {
             background-color: colors.$hover-background;
         }
 
-        @include pressed.pressed {
-            border-bottom-color: colors.$pressed-background;
+        @include pressed.pressed;
+
+        // In the text colour, so it turns navy with the text while pressed
+        &[aria-selected='true'] {
+            border-bottom-color: currentcolor;
         }
 
         &:first-of-type {

@@ -5,18 +5,19 @@
 import '@testing-library/jest-dom/vitest';
 
 // No test reaches the network. Tests that need an answer stub fetch again.
-// jsdom has no ResizeObserver, so it gets one that never reports a resize.
+// jsdom has no ResizeObserver or IntersectionObserver, so both get one that
+// never reports anything. Tests that need a report stub them again.
+class SilentObserver {
+    observe = vi.fn();
+
+    unobserve = vi.fn();
+
+    disconnect = vi.fn();
+}
+
 beforeEach(() => {
-    vi.stubGlobal(
-        'ResizeObserver',
-        class {
-            observe = vi.fn();
-
-            unobserve = vi.fn();
-
-            disconnect = vi.fn();
-        },
-    );
+    vi.stubGlobal('ResizeObserver', SilentObserver);
+    vi.stubGlobal('IntersectionObserver', SilentObserver);
     vi.stubGlobal(
         'fetch',
         vi.fn().mockRejectedValue(new Error('No network in tests')),

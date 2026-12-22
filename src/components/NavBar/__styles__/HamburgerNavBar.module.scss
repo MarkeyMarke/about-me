@@ -5,11 +5,17 @@
 @use 'src/constants/scss/deviceDimensions' as dimensions;
 @use 'src/constants/scss/focus';
 @use 'src/constants/scss/pressed';
+@use 'src/constants/scss/currentSection';
 
 $title-size: primitives.$font-size-30;
 // The menu's close X
 $close-size: 1.25rem;
+// The line under the menu's header
 $divider: primitives.$blue-700;
+// The faint lines between menu items, starting at the labels
+$item-divider: rgba(primitives.$white, 0.18);
+$item-divider-start: 48px;
+$item-divider-end: 20px;
 
 .hamburger-nav {
     background-color: colors.$surface;
@@ -119,8 +125,9 @@ $divider: primitives.$blue-700;
         padding: 0;
 
         .navigation-item {
+            position: relative;
             box-sizing: border-box;
-            padding: 20px 0 20px 20px;
+            padding: 20px 0;
             width: 100%;
             display: flex;
             align-items: center;
@@ -131,9 +138,21 @@ $divider: primitives.$blue-700;
             font-size: fonts.$nav-item-size;
             gap: 8px;
             transition: background-color 0.5s;
-            border-bottom: 1px solid $divider;
 
+            @include currentSection.bar('.scrollspy-active', 20px);
             @include focus.ring(-4px, 6px);
+
+            // A faint line between items, from the label to just short of the
+            // edge, so it separates them without boxing each one in
+            &:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                left: $item-divider-start;
+                right: $item-divider-end;
+                bottom: 0;
+                height: 1px;
+                background-color: $item-divider;
+            }
 
             &:hover,
             &:focus {

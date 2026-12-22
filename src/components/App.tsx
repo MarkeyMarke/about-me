@@ -1,5 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
-import { Scrollspy } from '@makotot/ghostui';
+import { useEffect, useMemo, useRef } from 'react';
 import { NavBar } from '@/components/NavBar';
 import { WelcomeSection } from '@/components/Sections/WelcomeSection';
 import { ExperienceSection } from '@/components/Sections/ExperienceSection';
@@ -7,6 +6,12 @@ import { DNDSection } from '@/components/Sections/DNDSection';
 import { GameDevSection } from '@/components/Sections/GameDevSection';
 import { AnimeSection } from '@/components/Sections/AnimeSection';
 import { AnimatedWallpaper } from '@/components/AnimatedWallpaper';
+import {
+    DESKTOP_VIEWPORT_MIN_WIDTH_PX,
+    HAMBURGER_NAV_HEIGHT_PX,
+} from '@/constants/deviceDimensions';
+import { useCurrentSectionIndex } from '@/utils/useCurrentSectionIndex';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 // Loaded after the components' styles, like the old App.scss, so the cascade
 // stays the same.
 import '@/styles/global.scss';
@@ -18,15 +23,20 @@ export function App() {
     const dndRef = useRef<HTMLElement>(null);
     const gameDevRef = useRef<HTMLElement>(null);
     const animeRef = useRef<HTMLElement>(null);
+    const pageEndRef = useRef<HTMLDivElement>(null);
+    // The same list every render, so the sections are observed only once
+    const sectionRefs = useMemo(
+        () => [welcomeRef, expRef, dndRef, gameDevRef, animeRef],
+        [],
+    );
 
-    // Scrollspy's types predate React 19's, where a ref's value can be null.
-    const sectionRefs = [
-        welcomeRef,
-        expRef,
-        dndRef,
-        gameDevRef,
-        animeRef,
-    ] as RefObject<Element>[];
+    // On narrower screens the sticky header covers the top of the page, and
+    // a section hidden under it shouldn't count as the one on screen
+    const hasStickyHeader = useIsDeviceNarrower(DESKTOP_VIEWPORT_MIN_WIDTH_PX);
+    const currentSectionIndex = useCurrentSectionIndex(sectionRefs, {
+        topInsetPx: hasStickyHeader ? HAMBURGER_NAV_HEIGHT_PX : 0,
+        pageEndRef,
+    });
 
     useEffect(() => {
         if (window.location.href.indexOf('#') > 0) {
@@ -47,22 +57,15 @@ export function App() {
     return (
         <div>
             <AnimatedWallpaper />
-            <Scrollspy sectionRefs={sectionRefs}>
-                {({ currentElementIndexInViewport }) => (
-                    <>
-                        <NavBar
-                            scrollSpyIndex={currentElementIndexInViewport}
-                        />
-                        <main className={styles.mainPage}>
-                            <WelcomeSection sectionRef={welcomeRef} />
-                            <ExperienceSection sectionRef={expRef} />
-                            <DNDSection sectionRef={dndRef} />
-                            <GameDevSection sectionRef={gameDevRef} />
-                            <AnimeSection sectionRef={animeRef} />
-                        </main>
-                    </>
-                )}
-            </Scrollspy>
+            <NavBar scrollSpyIndex={currentSectionIndex} />
+            <main className={styles.mainPage}>
+                <WelcomeSection sectionRef={welcomeRef} />
+                <ExperienceSection sectionRef={expRef} />
+                <DNDSection sectionRef={dndRef} />
+                <GameDevSection sectionRef={gameDevRef} />
+                <AnimeSection sectionRef={animeRef} />
+                <div ref={pageEndRef} />
+            </main>
         </div>
     );
 }

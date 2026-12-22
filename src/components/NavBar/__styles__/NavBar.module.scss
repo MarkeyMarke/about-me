@@ -5,9 +5,9 @@
 @use 'src/constants/scss/deviceDimensions' as dimensions;
 @use 'src/constants/scss/focus';
 @use 'src/constants/scss/pressed';
+@use 'src/constants/scss/currentSection';
 
 $title-size: primitives.$font-size-40;
-$active-background: primitives.$blue-600;
 
 .desktop-nav {
     padding: 20px 0;
@@ -51,7 +51,7 @@ $active-background: primitives.$blue-600;
 
     .navigation-item {
         box-sizing: border-box;
-        padding: 20px 0 20px 20px;
+        padding: 20px 0;
         width: 100%;
         display: flex;
         align-items: center;
@@ -63,12 +63,8 @@ $active-background: primitives.$blue-600;
         gap: 8px;
         transition: background-color 0.5s;
 
+        @include currentSection.bar('.scrollspy-active', 20px);
         @include focus.ring(-4px, 6px);
-
-        // The section on screen
-        &.scrollspy-active {
-            background-color: $active-background;
-        }
 
         &:hover,
         &:focus {

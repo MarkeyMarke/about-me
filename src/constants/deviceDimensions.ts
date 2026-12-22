@@ -10,3 +10,13 @@ export const MAIN_PAGE_HORIZONTAL_PADDING_PX = 40;
 */
 export const NARROW_VIEWPORT_MIN_WIDTH_PX =
     MAIN_PAGE_HORIZONTAL_PADDING_PX * 2 + PAGE_SECTION_MIN_WIDTH_PX;
+
+/*
+    The minimum width needed for screens to support side nav
+    Calculates: Side nav width + main page padding + page section width
+*/
+export const DESKTOP_VIEWPORT_MIN_WIDTH_PX =
+    NAV_WIDTH_PX + NARROW_VIEWPORT_MIN_WIDTH_PX;
+
+// The sticky header that holds the menu button on narrower screens
+export const HAMBURGER_NAV_HEIGHT_PX = 56;
