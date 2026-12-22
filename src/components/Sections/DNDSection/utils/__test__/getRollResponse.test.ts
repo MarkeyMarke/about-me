@@ -1,7 +1,7 @@
 import { DICE_ROLL_RESPONSES } from '../../constants/diceRollResponses';
 import { getRollResponse } from '../getRollResponse';
 
-const linesFor = (roll: number) =>
+const getLinesFor = (roll: number) =>
     DICE_ROLL_RESPONSES.find(
         ({ lowest, highest }) => roll >= lowest && roll <= highest,
     )?.lines ?? [];
@@ -14,12 +14,12 @@ describe('getRollResponse', () => {
     test.each([1, 2, 5, 6, 10, 11, 15, 16, 19, 20])(
         'pick a line from the band of a %i',
         (roll) => {
-            expect(linesFor(roll)).toContain(getRollResponse(roll));
+            expect(getLinesFor(roll)).toContain(getRollResponse(roll));
         },
     );
 
     test('never pick the line shown last', () => {
-        const [first] = linesFor(1);
+        const [first] = getLinesFor(1);
         // A draw of 0 would pick the first line if it weren't left out
         vi.spyOn(Math, 'random').mockReturnValue(0);
 
@@ -27,7 +27,7 @@ describe('getRollResponse', () => {
     });
 
     test('can pick any line in the band', () => {
-        const lines = linesFor(20);
+        const lines = getLinesFor(20);
         vi.spyOn(Math, 'random')
             .mockReturnValueOnce(0)
             .mockReturnValueOnce(0.9999);

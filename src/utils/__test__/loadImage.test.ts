@@ -12,7 +12,7 @@ class FakeImage extends EventTarget {
     }
 }
 
-const lastImage = () => {
+const getLastImage = () => {
     if (!FakeImage.last) {
         throw new Error('No image was created');
     }
@@ -31,9 +31,9 @@ describe('loadImage', () => {
 
     test('resolve to true once the picture has loaded', async () => {
         const loaded = loadImage('https://s4.anilist.co/avatar.png');
-        expect(lastImage().src).toBe('https://s4.anilist.co/avatar.png');
+        expect(getLastImage().src).toBe('https://s4.anilist.co/avatar.png');
 
-        lastImage().dispatchEvent(new Event('load'));
+        getLastImage().dispatchEvent(new Event('load'));
 
         await expect(loaded).resolves.toBe(true);
     });
@@ -41,7 +41,7 @@ describe('loadImage', () => {
     test('resolve to false when the picture fails to load', async () => {
         const loaded = loadImage('https://s4.anilist.co/broken.png');
 
-        lastImage().dispatchEvent(new Event('error'));
+        getLastImage().dispatchEvent(new Event('error'));
 
         await expect(loaded).resolves.toBe(false);
     });

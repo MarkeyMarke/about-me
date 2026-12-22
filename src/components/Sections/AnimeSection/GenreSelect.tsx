@@ -9,18 +9,18 @@ interface GenreSelectProps {
 
 /** Chooses the genre on screens too narrow for the genre tabs. */
 export function GenreSelect({ tabs, selectedId, onSelect }: GenreSelectProps) {
-    const selectId = useId();
+    const genreSelectId = useId();
 
     return (
         <div className={styles.genreSelect}>
             {/* Tied to the select by htmlFor. Nesting the select inside the
                 label would add the chosen genre to the select's name. */}
-            <label className={styles.label} htmlFor={selectId}>
+            <label className={styles.label} htmlFor={genreSelectId}>
                 Genre
             </label>
             <select
                 className={styles.select}
-                id={selectId}
+                id={genreSelectId}
                 value={selectedId}
                 onChange={(event) => {
                     onSelect(event.target.value);
