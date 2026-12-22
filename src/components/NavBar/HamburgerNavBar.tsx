@@ -9,7 +9,11 @@ import styles from './__styles__/HamburgerNavBar.module.scss';
 
 const sectionDataValues = Object.values(sectionData);
 
-export function HamburgerNavBar() {
+interface HamburgerNavBarProps {
+    scrollSpyIndex: number;
+}
+
+export function HamburgerNavBar({ scrollSpyIndex }: HamburgerNavBarProps) {
     const [showMenu, setShowMenu] = useState(false);
     const menuId = useId();
 
@@ -52,13 +56,15 @@ export function HamburgerNavBar() {
                 bodyClassName={styles.menuBody}
             >
                 <nav aria-label="Sections">
-                    {sectionDataValues.map(({ id, label, icon }) => (
+                    {sectionDataValues.map(({ id, label, icon }, index) => (
                         <NavItem
                             scrollSpyId={id}
                             label={label}
                             icon={icon}
                             key={id}
                             className={styles.navigationItem}
+                            activeClassName={styles.scrollspyActive}
+                            inView={scrollSpyIndex === index}
                             onClick={handleMenuClose}
                         />
                     ))}

@@ -27,7 +27,7 @@ export function NavBar({ scrollSpyIndex }: NavBarProps) {
     const isNarrow = useIsDeviceNarrower(DESKTOP_VIEWPORT_MIN_WIDTH_PX);
 
     if (isNarrow) {
-        return <HamburgerNavBar />;
+        return <HamburgerNavBar scrollSpyIndex={scrollSpyIndex} />;
     }
 
     return (
