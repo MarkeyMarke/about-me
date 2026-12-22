@@ -10,6 +10,7 @@ const makeGames = (count: number): Cover[] =>
         href: `https://store.steampowered.com/app/${i}/`,
         imageSrc: `game-${i}.jpg`,
         imageSrcSet: `game-${i}.jpg 1x, game-${i}_2x.jpg 2x`,
+        siteName: 'Steam',
     }));
 
 const cardName = (i: number) => `Game ${i} on Steam (opens in a new tab)`;
@@ -34,6 +35,7 @@ describe('CoverGrid', () => {
                 href: 'https://store.steampowered.com/app/1245620/',
                 imageSrc: 'elden-ring.jpg',
                 imageSrcSet: 'elden-ring.jpg 1x, elden-ring_2x.jpg 2x',
+                siteName: 'Steam',
             },
             {
                 id: 'P5R',
@@ -42,15 +44,10 @@ describe('CoverGrid', () => {
                 imageSrc: 'persona-5-royal.jpg',
                 imageSrcSet:
                     'persona-5-royal.jpg 1x, persona-5-royal_2x.jpg 2x',
+                siteName: 'Steam',
             },
         ];
-        render(
-            <CoverGrid
-                covers={games}
-                label="Favorite games"
-                siteName="Steam"
-            />,
-        );
+        render(<CoverGrid covers={games} label="Favorite games" />);
 
         const list = screen.getByRole('list', { name: 'Favorite games' });
         const items = within(list).getAllByRole('listitem');
@@ -72,9 +69,7 @@ describe('CoverGrid', () => {
     });
 
     test('render empty list', () => {
-        render(
-            <CoverGrid covers={[]} label="Favorite games" siteName="Steam" />,
-        );
+        render(<CoverGrid covers={[]} label="Favorite games" />);
 
         const list = screen.getByRole('list');
         expect(within(list).queryAllByRole('listitem')).toHaveLength(0);
@@ -84,11 +79,7 @@ describe('CoverGrid', () => {
         render(
             <>
                 <button type="button">Before</button>
-                <CoverGrid
-                    covers={makeGames(6)}
-                    label="Favorite games"
-                    siteName="Steam"
-                />
+                <CoverGrid covers={makeGames(6)} label="Favorite games" />
                 <button type="button">After</button>
             </>,
         );
@@ -114,13 +105,7 @@ describe('CoverGrid', () => {
         ['Home', 4, 0],
         ['End', 1, 5],
     ])('%s from card %i moves to card %i', async (key, from, to) => {
-        render(
-            <CoverGrid
-                covers={makeGames(6)}
-                label="Favorite games"
-                siteName="Steam"
-            />,
-        );
+        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         layOutInRows(3);
         card(from).focus();
 
@@ -137,13 +122,7 @@ describe('CoverGrid', () => {
         ['ArrowRight', 5],
         ['ArrowDown', 4],
     ])('%s at the edge of the grid stays on card %i', async (key, at) => {
-        render(
-            <CoverGrid
-                covers={makeGames(6)}
-                label="Favorite games"
-                siteName="Steam"
-            />,
-        );
+        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         layOutInRows(3);
         card(at).focus();
 
@@ -153,13 +132,7 @@ describe('CoverGrid', () => {
     });
 
     test('ignore other keys', async () => {
-        render(
-            <CoverGrid
-                covers={makeGames(6)}
-                label="Favorite games"
-                siteName="Steam"
-            />,
-        );
+        render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         card(2).focus();
 
         await userEvent.keyboard('a');
@@ -170,11 +143,7 @@ describe('CoverGrid', () => {
     test('come back to the last focused card', async () => {
         render(
             <>
-                <CoverGrid
-                    covers={makeGames(6)}
-                    label="Favorite games"
-                    siteName="Steam"
-                />
+                <CoverGrid covers={makeGames(6)} label="Favorite games" />
                 <button type="button">After</button>
             </>,
         );

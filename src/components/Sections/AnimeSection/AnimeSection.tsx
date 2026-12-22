@@ -28,15 +28,11 @@ const toCover = (anime: FavoriteAnime): Cover => ({
     href: getAniListAnimeUrl(anime.anilistId),
     imageSrc: anime.coverUrl,
     imageSrcSet: getAniListCoverSrcSet(anime),
+    siteName: 'AniList',
 });
 
 const coverGrid = ({ label, anime }: AnimeTab) => (
-    <CoverGrid
-        covers={anime.map(toCover)}
-        label={label}
-        siteName="AniList"
-        phoneColumns={2}
-    />
+    <CoverGrid covers={anime.map(toCover)} label={label} phoneColumns={2} />
 );
 
 const [defaultTab] = FAVORITE_ANIME_TABS;

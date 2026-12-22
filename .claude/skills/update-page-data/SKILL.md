@@ -107,7 +107,8 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 **Rules:**
 
 - Exactly 20 games (a test checks this), in the same order as on Discord.
-- Each game needs its Steam app ID: covers and links come from Steam. Find it with `https://store.steampowered.com/api/storesearch/?term=<name>&cc=us` and confirm it on `https://store.steampowered.com/app/<id>/`. If a game isn't on Steam, stop and ask Mark.
+- Games on Steam use `createSteamCover()`, with their Steam app ID: covers and links come from Steam. Find the ID with `https://store.steampowered.com/api/storesearch/?term=<name>&cc=us` and confirm it on `https://store.steampowered.com/app/<id>/`.
+- If a game isn't on Steam, stop and ask Mark before adding it. Once he agrees to a Nintendo store card, use `createNintendoCover()`: `href` is the game's page on `https://www.nintendo.com/us/store/products/`, and its cover is saved in `src/components/Sections/GameDevSection/images/` at 300x450 (`<game>Cover.jpg`) and 600x900 (`<game>Cover2x.jpg`). Nintendo's store art is 16:9, so look for portrait 2:3 art first: a game on Xbox has a 1440x2160 `Poster` in `https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=<xbox id>&market=US&languages=en-US` (add `?w=600&h=900&format=jpg&q=85` to its address). Otherwise crop Nintendo's art with `ar_2:3,c_fill,g_auto,w_<width>/f_jpg/q_auto/` in its address, and look at the result: a crop can cut the logo. Delete a cover nothing imports anymore.
 - `id` is a short unique abbreviation, like the existing ones (`BG3`, `CO:E33`); `title` is the store's name for the edition.
 
 ## Steam avatar
