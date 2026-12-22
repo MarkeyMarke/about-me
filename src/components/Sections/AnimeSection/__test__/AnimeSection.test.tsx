@@ -121,7 +121,7 @@ describe('AnimeSection', () => {
         await renderSection();
 
         expect(statsParagraph()).toHaveTextContent(
-            "I've logged more than 800 anime and about 9,700 episodes on AniList, which works out to roughly 165 days of watching.",
+            "I've logged more than 800 anime and over 9,700 episodes on AniList, which works out to more than 165 days of watching.",
         );
         expect(
             screen.getByRole('img', { name: "Mark's AniList avatar" }),
@@ -140,7 +140,7 @@ describe('AnimeSection', () => {
         await renderSection();
 
         expect(statsParagraph()).toHaveTextContent(
-            "I've logged more than 1,200 anime and about 12,300 episodes on AniList, which works out to roughly 200 days of watching.",
+            "I've logged more than 1,200 anime and over 12,300 episodes on AniList, which works out to 200 days of watching.",
         );
         expect(
             within(statsParagraph()).queryByText('Loading'),

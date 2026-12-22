@@ -6,8 +6,8 @@ describe('formatAnimeStats', () => {
     test("word today's numbers the way the paragraph reads", () => {
         expect(formatAnimeStats(today)).toEqual({
             shows: 'more than 800',
-            episodes: 'about 9,700',
-            days: 'roughly 165',
+            episodes: 'over 9,700',
+            days: 'more than 165',
         });
     });
 
@@ -19,15 +19,19 @@ describe('formatAnimeStats', () => {
         expect(formatAnimeStats({ ...today, count }).shows).toBe(shows);
     });
 
-    test('round episodes to the nearest hundred', () => {
-        expect(
-            formatAnimeStats({ ...today, episodesWatched: 9650 }).episodes,
-        ).toBe('about 9,700');
+    test.each([
+        [9650, 'over 9,600'],
+        [9700, '9,700'],
+    ])('round %i episodes down to %s', (episodesWatched, episodes) => {
+        expect(formatAnimeStats({ ...today, episodesWatched }).episodes).toBe(
+            episodes,
+        );
     });
 
-    test('round minutes to whole days', () => {
-        expect(
-            formatAnimeStats({ ...today, minutesWatched: 144719 }).days,
-        ).toBe('roughly 100');
+    test.each([
+        [144719, 'more than 100'],
+        [144000, '100'],
+    ])('round %i minutes down to %s days', (minutesWatched, days) => {
+        expect(formatAnimeStats({ ...today, minutesWatched }).days).toBe(days);
     });
 });
