@@ -2,12 +2,12 @@ import { EDUCATION } from '../education';
 import { SKILLS } from '../skills';
 import { WORK_EXPERIENCE } from '../workExperience';
 
-const ids = (items: readonly { id: string }[]) => items.map(({ id }) => id);
+const getIds = (items: readonly { id: string }[]) => items.map(({ id }) => id);
 
 const idLists: [string, string[]][] = [
-    ['skills', ids(SKILLS)],
-    ['work experience', ids(WORK_EXPERIENCE)],
-    ['education', ids(EDUCATION)],
+    ['skills', getIds(SKILLS)],
+    ['work experience', getIds(WORK_EXPERIENCE)],
+    ['education', getIds(EDUCATION)],
     // Role titles are keys, so they must be unique within a job
     ...WORK_EXPERIENCE.map(({ company, roles }): [string, string[]] => [
         `${company} roles`,
@@ -15,7 +15,7 @@ const idLists: [string, string[]][] = [
     ]),
     ...EDUCATION.map(({ name, honors, activities }): [string, string[]] => [
         `${name} honors and activities`,
-        ids([...honors, ...activities]),
+        getIds([...honors, ...activities]),
     ]),
 ];
 

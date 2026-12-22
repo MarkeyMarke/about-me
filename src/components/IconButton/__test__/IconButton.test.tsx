@@ -20,10 +20,10 @@ describe('IconButton', () => {
     });
 
     test('render button', () => {
-        const callback = vi.fn();
+        const handleClick = vi.fn();
         render(
             <IconButton
-                onClick={callback}
+                onClick={handleClick}
                 icon={faDiceD20}
                 ariaLabel="Aria label"
             />,
@@ -36,10 +36,10 @@ describe('IconButton', () => {
     });
 
     test('trigger button onClick', async () => {
-        const callback = vi.fn();
+        const handleClick = vi.fn();
         render(
             <IconButton
-                onClick={callback}
+                onClick={handleClick}
                 icon={faDiceD20}
                 ariaLabel="Aria label"
             />,
@@ -47,6 +47,6 @@ describe('IconButton', () => {
 
         const button = screen.getByRole('button', { name: 'Aria label' });
         await userEvent.click(button);
-        expect(callback).toHaveBeenCalledTimes(1);
+        expect(handleClick).toHaveBeenCalledTimes(1);
     });
 });

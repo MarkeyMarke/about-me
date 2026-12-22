@@ -37,7 +37,7 @@ const UNLINKED_QUOTES: readonly FavoriteQuote[] = [
 const LOAD_DATE = new Date(2026, 11, 20, 23, 59);
 
 /** The quote shown after `presses` presses of "New quote", from a load date */
-function quoteAfter(
+function getQuoteAfter(
     quotes: readonly FavoriteQuote[],
     presses = 0,
     date = LOAD_DATE,
@@ -51,7 +51,8 @@ function quoteAfter(
     return quote;
 }
 
-const newQuoteButton = () => screen.getByRole('button', { name: 'New quote' });
+const getNewQuoteButton = () =>
+    screen.getByRole('button', { name: 'New quote' });
 
 describe('QuoteOfTheDay', () => {
     beforeEach(() => {
@@ -66,13 +67,15 @@ describe('QuoteOfTheDay', () => {
     test('shows the quote of the day with its badge', () => {
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
-        expect(screen.getByText(quoteAfter(QUOTES).text)).toBeInTheDocument();
+        expect(
+            screen.getByText(getQuoteAfter(QUOTES).text),
+        ).toBeInTheDocument();
         expect(screen.getByText('Quote of the day')).toBeInTheDocument();
     });
 
     test('credits the character and links the work', () => {
         render(<QuoteOfTheDay quotes={LINKED_QUOTES} />);
-        const { character, work, href } = quoteAfter(LINKED_QUOTES);
+        const { character, work, href } = getQuoteAfter(LINKED_QUOTES);
 
         expect(screen.getByText(new RegExp(character))).toBeInTheDocument();
         const link = screen.getByRole('link', { name: work });
@@ -82,7 +85,7 @@ describe('QuoteOfTheDay', () => {
 
     test('shows the work without a link when there is none', () => {
         render(<QuoteOfTheDay quotes={UNLINKED_QUOTES} />);
-        const { character, work } = quoteAfter(UNLINKED_QUOTES);
+        const { character, work } = getQuoteAfter(UNLINKED_QUOTES);
 
         expect(screen.getByText(new RegExp(character))).toBeInTheDocument();
         expect(screen.getByText(work)).toBeInTheDocument();
@@ -93,16 +96,16 @@ describe('QuoteOfTheDay', () => {
         const user = userEvent.setup();
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
-        await user.click(newQuoteButton());
+        await user.click(getNewQuoteButton());
 
         expect(
-            screen.getByText(quoteAfter(QUOTES, 1).text),
+            screen.getByText(getQuoteAfter(QUOTES, 1).text),
         ).toBeInTheDocument();
         expect(
-            screen.queryByText(quoteAfter(QUOTES).text),
+            screen.queryByText(getQuoteAfter(QUOTES).text),
         ).not.toBeInTheDocument();
         expect(screen.getByText('Quote of the day')).toBeInTheDocument();
-        expect(newQuoteButton()).toHaveFocus();
+        expect(getNewQuoteButton()).toHaveFocus();
     });
 
     test('goes through every quote before repeating, then back to today', async () => {
@@ -112,13 +115,15 @@ describe('QuoteOfTheDay', () => {
 
         for (let press = 1; press < QUOTES.length; press += 1) {
             // eslint-disable-next-line no-await-in-loop -- presses happen one after another
-            await user.click(newQuoteButton());
+            await user.click(getNewQuoteButton());
             shown.push(screen.getByRole('figure').textContent);
         }
-        await user.click(newQuoteButton());
+        await user.click(getNewQuoteButton());
 
         expect(new Set(shown).size).toBe(QUOTES.length);
-        expect(screen.getByText(quoteAfter(QUOTES).text)).toBeInTheDocument();
+        expect(
+            screen.getByText(getQuoteAfter(QUOTES).text),
+        ).toBeInTheDocument();
         expect(screen.getByText('Quote of the day')).toBeInTheDocument();
     });
 
@@ -126,13 +131,13 @@ describe('QuoteOfTheDay', () => {
         const user = userEvent.setup();
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
-        await user.click(newQuoteButton());
+        await user.click(getNewQuoteButton());
 
         const figure = screen.getByRole('figure');
         expect(figure).toHaveAttribute('aria-live', 'polite');
         // The whole quote and credit are read, not only the parts that changed
         expect(figure).toHaveAttribute('aria-atomic', 'true');
-        expect(figure).toHaveTextContent(quoteAfter(QUOTES, 1).text);
+        expect(figure).toHaveTextContent(getQuoteAfter(QUOTES, 1).text);
     });
 
     test('keeps the order picked at load after midnight', async () => {
@@ -140,10 +145,10 @@ describe('QuoteOfTheDay', () => {
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
         vi.setSystemTime(new Date(2026, 11, 21, 0, 1));
-        await user.click(newQuoteButton());
+        await user.click(getNewQuoteButton());
 
         expect(
-            screen.getByText(quoteAfter(QUOTES, 1).text),
+            screen.getByText(getQuoteAfter(QUOTES, 1).text),
         ).toBeInTheDocument();
     });
 
@@ -159,12 +164,14 @@ describe('QuoteOfTheDay', () => {
     test("shows the day's quote again after a reload", async () => {
         const user = userEvent.setup();
         const { unmount } = render(<QuoteOfTheDay quotes={QUOTES} />);
-        await user.click(newQuoteButton());
+        await user.click(getNewQuoteButton());
 
         unmount();
         render(<QuoteOfTheDay quotes={QUOTES} />);
 
-        expect(screen.getByText(quoteAfter(QUOTES).text)).toBeInTheDocument();
+        expect(
+            screen.getByText(getQuoteAfter(QUOTES).text),
+        ).toBeInTheDocument();
         expect(screen.getByText('Quote of the day')).toBeInTheDocument();
     });
 });

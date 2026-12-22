@@ -1,6 +1,6 @@
 import { getPassOrder } from '../getPassOrder';
 
-const range = (from: number, to: number) =>
+const createRange = (from: number, to: number) =>
     Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 describe('getPassOrder', () => {
@@ -9,9 +9,9 @@ describe('getPassOrder', () => {
     });
 
     test('holds every quote once', () => {
-        range(-3, 50).forEach((pass) => {
+        createRange(-3, 50).forEach((pass) => {
             const sorted = getPassOrder(25, pass).toSorted((a, b) => a - b);
-            expect(sorted).toEqual(range(0, 24));
+            expect(sorted).toEqual(createRange(0, 24));
         });
     });
 
@@ -21,7 +21,7 @@ describe('getPassOrder', () => {
 
     test('never repeats a quote across the pass boundary', () => {
         [3, 4, 25].forEach((count) => {
-            range(-20, 200).forEach((pass) => {
+            createRange(-20, 200).forEach((pass) => {
                 const first = getPassOrder(count, pass)[0];
                 const previousLast = getPassOrder(count, pass - 1)[count - 1];
                 expect(first).not.toBe(previousLast);
@@ -32,13 +32,13 @@ describe('getPassOrder', () => {
     // toSorted is missing in browsers from before 2023, which would blank the page
     test('works without Array.prototype.toSorted', () => {
         const expected = getPassOrder(25, 9);
-        const toSorted = vi
+        const toSortedSpy = vi
             .spyOn(Array.prototype, 'toSorted')
             .mockImplementation(() => {
                 throw new TypeError('toSorted is not a function');
             });
 
         expect(getPassOrder(25, 9)).toEqual(expected);
-        toSorted.mockRestore();
+        toSortedSpy.mockRestore();
     });
 });

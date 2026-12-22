@@ -5,7 +5,7 @@ import { useTabsLayout } from '../useTabsLayout';
 // jsdom has no layout, so the tests decide how wide things are.
 let room = 0;
 let tabWidths = { regular: 0, small: 0 };
-let resizeCallback: () => void = () => undefined;
+let triggerResize: () => void = () => undefined;
 const disconnect = vi.fn();
 let resolveFonts: () => void = () => undefined;
 
@@ -34,7 +34,7 @@ function Probe() {
 const resizeTo = (width: number) => {
     room = width;
     act(() => {
-        resizeCallback();
+        triggerResize();
     });
 };
 
@@ -65,8 +65,8 @@ describe('useTabsLayout', () => {
         vi.stubGlobal(
             'ResizeObserver',
             class {
-                constructor(callback: () => void) {
-                    resizeCallback = callback;
+                constructor(onResize: () => void) {
+                    triggerResize = onResize;
                 }
 
                 observe = vi.fn();

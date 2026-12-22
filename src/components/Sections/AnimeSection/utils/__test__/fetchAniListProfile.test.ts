@@ -14,7 +14,7 @@ const stubFetch = (status: number, body: unknown) => {
 
 const AVATAR = 'https://s4.anilist.co/avatar/b1-new.png';
 
-const signal = () => new AbortController().signal;
+const createSignal = () => new AbortController().signal;
 
 describe('fetchAniListProfile', () => {
     test("return Mark's anime statistics and avatar", async () => {
@@ -27,7 +27,7 @@ describe('fetchAniListProfile', () => {
             },
         });
 
-        await expect(fetchAniListProfile(signal())).resolves.toEqual({
+        await expect(fetchAniListProfile(createSignal())).resolves.toEqual({
             stats,
             avatarUrl: AVATAR,
         });
@@ -42,7 +42,7 @@ describe('fetchAniListProfile', () => {
                 },
             },
         });
-        const abortSignal = signal();
+        const abortSignal = createSignal();
 
         await fetchAniListProfile(abortSignal);
 
@@ -56,13 +56,15 @@ describe('fetchAniListProfile', () => {
     test('fail on an error status', async () => {
         stubFetch(500, {});
 
-        await expect(fetchAniListProfile(signal())).rejects.toThrow(/500/);
+        await expect(fetchAniListProfile(createSignal())).rejects.toThrow(
+            /500/,
+        );
     });
 
     test('fail when AniList answers with errors', async () => {
         stubFetch(200, { errors: [{ message: 'Too Many Requests' }] });
 
-        await expect(fetchAniListProfile(signal())).rejects.toThrow(
+        await expect(fetchAniListProfile(createSignal())).rejects.toThrow(
             /Too Many Requests/,
         );
     });
@@ -70,7 +72,7 @@ describe('fetchAniListProfile', () => {
     test('fail when the user is missing', async () => {
         stubFetch(200, { data: { User: null } });
 
-        await expect(fetchAniListProfile(signal())).rejects.toThrow();
+        await expect(fetchAniListProfile(createSignal())).rejects.toThrow();
     });
 
     test('fail when a number is missing or not a number', async () => {
@@ -85,7 +87,7 @@ describe('fetchAniListProfile', () => {
             },
         });
 
-        await expect(fetchAniListProfile(signal())).rejects.toThrow();
+        await expect(fetchAniListProfile(createSignal())).rejects.toThrow();
     });
 
     test.each([
@@ -96,6 +98,6 @@ describe('fetchAniListProfile', () => {
             data: { User: { avatar: { large }, statistics: { anime: stats } } },
         });
 
-        await expect(fetchAniListProfile(signal())).rejects.toThrow();
+        await expect(fetchAniListProfile(createSignal())).rejects.toThrow();
     });
 });

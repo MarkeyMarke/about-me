@@ -57,7 +57,7 @@ const findBarrel = (fromPath: string, srcRoot: string) => {
     return barrel;
 };
 
-const withoutCompanionFolder = (dir: string) =>
+const stripCompanionFolder = (dir: string) =>
     COMPANION_FOLDERS.has(basename(dir)) ? dirname(dir) : dir;
 
 /**
@@ -65,7 +65,7 @@ const withoutCompanionFolder = (dir: string) =>
  * barrel (its outermost one, nested barrels included), or, for a file in no
  * barrel, only its own folder.
  */
-const mayImportRelatively = (
+const canImportRelatively = (
     fileDir: string,
     target: string,
     srcRoot: string,
@@ -77,8 +77,7 @@ const mayImportRelatively = (
     // A barrel beside the file is a place of its own, not part of the folder
     return (
         findBarrel(target, srcRoot) === undefined &&
-        withoutCompanionFolder(dirname(target)) ===
-            withoutCompanionFolder(fileDir)
+        stripCompanionFolder(dirname(target)) === stripCompanionFolder(fileDir)
     );
 };
 
@@ -154,7 +153,7 @@ export const importPathStyle: Rule.RuleModule = {
             const target = isAlias
                 ? join(srcRoot, path.slice(ALIAS.length))
                 : resolve(fileDir, path);
-            const relativeAllowed = mayImportRelatively(
+            const relativeAllowed = canImportRelatively(
                 fileDir,
                 target,
                 srcRoot,

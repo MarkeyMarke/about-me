@@ -10,7 +10,7 @@ const srcRoot = fileURLToPath(
     new URL('fixtures/importPaths/src', import.meta.url),
 );
 const options = [{ srcRoot }];
-const at = (path: string) => `${srcRoot}/${path}`;
+const toSrcPath = (path: string) => `${srcRoot}/${path}`;
 
 const ruleTester = new RuleTester({
     languageOptions: {
@@ -24,7 +24,7 @@ ruleTester.run('import-path-style', importPathStyle, {
     valid: [
         {
             name: 'relative inside a barrel, nested barrels and tests included',
-            filename: at('Feature/__test__/Part.test.tsx'),
+            filename: toSrcPath('Feature/__test__/Part.test.tsx'),
             options,
             code: `
                 import { Part } from '../Part';
@@ -34,13 +34,13 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'a nested barrel reaching its parent relatively',
-            filename: at('Feature/Nested/Inner.tsx'),
+            filename: toSrcPath('Feature/Nested/Inner.tsx'),
             options,
             code: "import type { Thing } from '../types';",
         },
         {
             name: 'the alias for other barrels and project-wide folders',
-            filename: at('Feature/Part.tsx'),
+            filename: toSrcPath('Feature/Part.tsx'),
             options,
             code: `
                 import { Other } from '@/Other';
@@ -50,7 +50,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'a file in no barrel reaching its own folder relatively',
-            filename: at('utils/__test__/helper.test.ts'),
+            filename: toSrcPath('utils/__test__/helper.test.ts'),
             options,
             code: `
                 import { helper } from '../helper';
@@ -59,7 +59,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'packages and files outside src are left alone',
-            filename: at('Feature/Part.tsx'),
+            filename: toSrcPath('Feature/Part.tsx'),
             options,
             code: "import { useState } from 'react';",
         },
@@ -75,7 +75,7 @@ ruleTester.run('import-path-style', importPathStyle, {
     invalid: [
         {
             name: 'a relative path into another barrel',
-            filename: at('Feature/Part.tsx'),
+            filename: toSrcPath('Feature/Part.tsx'),
             options,
             code: "import { Other } from '../Other';",
             output: "import { Other } from '@/Other';",
@@ -83,7 +83,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'a relative path to a project-wide folder, in every form',
-            filename: at('Feature/__test__/Part.test.tsx'),
+            filename: toSrcPath('Feature/__test__/Part.test.tsx'),
             options,
             code: `
                 import { helper } from '../../utils/helper';
@@ -105,7 +105,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'a file in no barrel reaching a barrel beside it',
-            filename: at('Root.tsx'),
+            filename: toSrcPath('Root.tsx'),
             options,
             code: "import { Other } from './Other';",
             output: "import { Other } from '@/Other';",
@@ -113,7 +113,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'the alias inside a barrel',
-            filename: at('Feature/Part.tsx'),
+            filename: toSrcPath('Feature/Part.tsx'),
             options,
             code: `
                 import { Inner } from '@/Feature/Nested';
@@ -130,7 +130,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'the alias to reach upward inside a barrel',
-            filename: at('Feature/Nested/Inner.tsx'),
+            filename: toSrcPath('Feature/Nested/Inner.tsx'),
             options,
             code: "import type { Thing } from '@/Feature/types';",
             output: "import type { Thing } from '../types';",
@@ -138,7 +138,7 @@ ruleTester.run('import-path-style', importPathStyle, {
         },
         {
             name: 'the alias for a file in no barrel reaching its own folder',
-            filename: at('utils/other.ts'),
+            filename: toSrcPath('utils/other.ts'),
             options,
             code: "import { helper } from '@/utils/helper';",
             output: "import { helper } from './helper';",

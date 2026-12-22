@@ -10,7 +10,7 @@ const renderSettled = async (ui: ReactElement) => {
     });
 };
 
-const sentence = (name: string) => (
+const createSentence = (name: string) => (
     <>
         Hello, <a href="#profile">{name}</a>.
     </>
@@ -26,9 +26,9 @@ describe('LoadingText', () => {
                             // Never settles
                         })
                     }
-                    placeholder={sentence('placeholder')}
+                    placeholder={createSentence('placeholder')}
                 >
-                    {(name) => sentence(name)}
+                    {(name) => createSentence(name)}
                 </LoadingText>
             </p>,
         );
@@ -58,9 +58,9 @@ describe('LoadingText', () => {
             <p>
                 <LoadingText
                     data={Promise.resolve('Mark')}
-                    placeholder={sentence('placeholder')}
+                    placeholder={createSentence('placeholder')}
                 >
-                    {(name) => sentence(name)}
+                    {(name) => createSentence(name)}
                 </LoadingText>
             </p>,
         );

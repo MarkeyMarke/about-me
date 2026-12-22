@@ -9,12 +9,12 @@ const LIVE_AVATAR =
     'https://avatars.githubusercontent.com/u/32396474?v=4&s=400';
 
 // Like the real helper, every call gets the same promise
-const pictureLoads = (src: string | null) => {
+const mockProfilePicture = (src: string | null) => {
     vi.mocked(getProfilePictureSrc).mockReturnValue(Promise.resolve(src));
 };
 
 // Waits for the next task, after answered promises have settled
-const nextTask = () =>
+const waitForNextTask = () =>
     new Promise((resolve) => {
         setTimeout(resolve, 0);
     });
@@ -23,16 +23,16 @@ const nextTask = () =>
 const renderSection = async () => {
     await act(async () => {
         render(<WelcomeSection sectionRef={createRef()} />);
-        await nextTask();
+        await waitForNextTask();
     });
 };
 
-const profilePicture = () =>
+const getProfilePicture = () =>
     screen.getByRole('img', { name: 'Profile of Mark Casapao' });
 
 describe('WelcomeSection', () => {
     beforeEach(() => {
-        pictureLoads(LIVE_AVATAR);
+        mockProfilePicture(LIVE_AVATAR);
     });
 
     test('is the page title, with an About Me subheading', async () => {
@@ -47,7 +47,7 @@ describe('WelcomeSection', () => {
         expect(
             screen.getByRole('heading', { level: 2, name: 'About Me' }),
         ).toBeInTheDocument();
-        expect(section).toContainElement(profilePicture());
+        expect(section).toContainElement(getProfilePicture());
     });
 
     test('mark the profile picture busy while it loads', () => {
@@ -59,23 +59,23 @@ describe('WelcomeSection', () => {
 
         render(<WelcomeSection sectionRef={createRef()} />);
 
-        expect(profilePicture()).toHaveAttribute('aria-busy', 'true');
+        expect(getProfilePicture()).toHaveAttribute('aria-busy', 'true');
     });
 
     test('show the picture that loaded', async () => {
         await renderSection();
 
-        expect(profilePicture()).toHaveAttribute('src', LIVE_AVATAR);
-        expect(profilePicture()).not.toHaveAttribute('aria-busy');
+        expect(getProfilePicture()).toHaveAttribute('src', LIVE_AVATAR);
+        expect(getProfilePicture()).not.toHaveAttribute('aria-busy');
     });
 
     test('show a plain disc when no picture loads', async () => {
-        pictureLoads(null);
+        mockProfilePicture(null);
 
         await renderSection();
 
-        expect(profilePicture()).not.toHaveAttribute('src');
-        expect(profilePicture()).not.toHaveAttribute('aria-busy');
+        expect(getProfilePicture()).not.toHaveAttribute('src');
+        expect(getProfilePicture()).not.toHaveAttribute('aria-busy');
     });
 
     test('show a quote of the day instead of Mark Twain', async () => {

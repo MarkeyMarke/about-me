@@ -8,8 +8,9 @@ vi.mock('@/utils/loadImage');
 const NEW_AVATAR = 'https://s4.anilist.co/avatar/new.png';
 const stats = { count: 900, episodesWatched: 10000, minutesWatched: 250000 };
 
-const answer = (avatarUrl: string): Promise<AniListProfile | null> =>
-    Promise.resolve({ stats, avatarUrl });
+const createProfileAnswer = (
+    avatarUrl: string,
+): Promise<AniListProfile | null> => Promise.resolve({ stats, avatarUrl });
 
 describe('getAvatarSrc', () => {
     beforeEach(() => {
@@ -18,9 +19,9 @@ describe('getAvatarSrc', () => {
     });
 
     test('show the avatar AniList gives', async () => {
-        await expect(getAvatarSrc(answer(NEW_AVATAR))).resolves.toBe(
-            NEW_AVATAR,
-        );
+        await expect(
+            getAvatarSrc(createProfileAnswer(NEW_AVATAR)),
+        ).resolves.toBe(NEW_AVATAR);
         expect(loadImage).toHaveBeenCalledWith(NEW_AVATAR);
     });
 
@@ -34,11 +35,13 @@ describe('getAvatarSrc', () => {
     test('give up when the picture does not load', async () => {
         vi.mocked(loadImage).mockResolvedValue(false);
 
-        await expect(getAvatarSrc(answer(NEW_AVATAR))).resolves.toBeNull();
+        await expect(
+            getAvatarSrc(createProfileAnswer(NEW_AVATAR)),
+        ).resolves.toBeNull();
     });
 
     test('give the same promise for the same AniList request', () => {
-        const profile = answer(NEW_AVATAR);
+        const profile = createProfileAnswer(NEW_AVATAR);
 
         expect(getAvatarSrc(profile)).toBe(getAvatarSrc(profile));
     });
