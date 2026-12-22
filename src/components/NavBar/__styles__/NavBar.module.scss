@@ -7,7 +7,8 @@
 @use 'src/constants/scss/pressed';
 
 $title-size: primitives.$font-size-40;
-$active-background: primitives.$blue-600;
+$item-padding-left: 20px;
+$current-bar-width: 6px;
 
 .desktop-nav {
     padding: 20px 0;
@@ -51,7 +52,7 @@ $active-background: primitives.$blue-600;
 
     .navigation-item {
         box-sizing: border-box;
-        padding: 20px 0 20px 20px;
+        padding: 20px 0 20px $item-padding-left;
         width: 100%;
         display: flex;
         align-items: center;
@@ -65,9 +66,19 @@ $active-background: primitives.$blue-600;
 
         @include focus.ring(-4px, 6px);
 
-        // The section on screen
+        // The section on screen gets a bar on its left edge, in the text
+        // colour so it stays visible on every background. A background
+        // change alone was too faint to see, and looked too much like hover.
         &.scrollspy-active {
-            background-color: $active-background;
+            box-shadow: inset $current-bar-width 0 0 currentcolor;
+
+            // High Contrast mode drops box shadows, so draw the bar as a
+            // border in the highlight colour, taking its width off the padding
+            // so the label doesn't move.
+            @media (forced-colors: active) {
+                border-left: $current-bar-width solid highlight;
+                padding-left: $item-padding-left - $current-bar-width;
+            }
         }
 
         &:hover,
