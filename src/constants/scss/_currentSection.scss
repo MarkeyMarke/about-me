@@ -1,0 +1,29 @@
+// The white bar on the left edge of the nav item for the section on screen.
+// A background change alone was too faint to see, and looked too much like
+// hover. Include it after the item's padding.
+
+// Every item has the bar's border, so the current one's label doesn't move.
+// Elsewhere it's transparent, so the item's own background fills it in every
+// state. On the current item it takes the text colour, so it stays visible
+// while pressed.
+$bar-width: 6px;
+
+@mixin bar($current-selector, $padding-left) {
+    border-left: $bar-width solid transparent;
+    padding-left: $padding-left - $bar-width;
+
+    &#{$current-selector} {
+        border-left-color: currentcolor;
+    }
+
+    // High Contrast mode may paint every border in one system colour, which
+    // would put a bar on every item. Blend the others into the background and
+    // mark the current one with the highlight colour.
+    @media (forced-colors: active) {
+        border-left-color: canvas;
+
+        &#{$current-selector} {
+            border-left-color: highlight;
+        }
+    }
+}
