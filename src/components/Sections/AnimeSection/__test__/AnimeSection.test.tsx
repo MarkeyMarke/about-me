@@ -1,5 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { AnimeSection } from '../AnimeSection';
 import { useTabsLayout } from '../utils/useTabsLayout';
 import { getAniListProfile } from '../utils/getAniListProfile';
@@ -11,6 +12,7 @@ import {
 } from '../constants/favoriteAnime';
 
 vi.mock('../utils/useTabsLayout');
+vi.mock('@/utils/useIsDeviceNarrower');
 // Pictures load at once; the test environment never loads images
 vi.mock('@/utils/loadImage', () => ({
     loadImage: () => Promise.resolve(true),
@@ -69,6 +71,7 @@ const getStatsParagraph = () =>
 describe('AnimeSection', () => {
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(false);
         answerWith(null);
     });
 
@@ -90,6 +93,20 @@ describe('AnimeSection', () => {
                 name: "More info: Mark's AniList profile",
             }),
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
+    });
+
+    test('reach the avatar after the text on narrow screens', async () => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
+        await renderSection();
+
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: 'AniList' })).toHaveFocus();
+        await userEvent.tab();
+        expect(
+            screen.getByRole('link', {
+                name: "More info: Mark's AniList profile",
+            }),
+        ).toHaveFocus();
     });
 
     test('mark the avatar busy while AniList loads', async () => {
@@ -186,7 +203,7 @@ describe('AnimeSection', () => {
         expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
 
         const panel = screen.getByRole('tabpanel');
-        expect(within(panel).getAllByRole('listitem')).toHaveLength(10);
+        expect(within(panel).getAllByRole('gridcell')).toHaveLength(10);
         const [firstAnime] = firstTab.anime;
         expect(within(panel).getAllByRole('link')[0]).toHaveAccessibleName(
             `${firstAnime?.title ?? ''} on AniList (opens in a new tab)`,
@@ -209,8 +226,8 @@ describe('AnimeSection', () => {
             fourthTab.id,
         );
 
-        const list = screen.getByRole('list', { name: fourthTab.label });
-        expect(within(list).getAllByRole('listitem')).toHaveLength(10);
+        const grid = screen.getByRole('grid', { name: fourthTab.label });
+        expect(within(grid).getAllByRole('gridcell')).toHaveLength(10);
     });
 
     test('keep the chosen genre when the layout changes', async () => {
@@ -226,7 +243,7 @@ describe('AnimeSection', () => {
             thirdTab.id,
         );
         expect(
-            screen.getByRole('list', { name: thirdTab.label }),
+            screen.getByRole('grid', { name: thirdTab.label }),
         ).toBeInTheDocument();
     });
 
@@ -264,7 +281,7 @@ describe('AnimeSection', () => {
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         await renderSection();
         const [, secondCard] = within(
-            screen.getByRole('list', { name: firstTab.label }),
+            screen.getByRole('grid', { name: firstTab.label }),
         ).getAllByRole('link');
         secondCard?.focus();
 
@@ -274,7 +291,7 @@ describe('AnimeSection', () => {
         );
 
         const [firstCard] = within(
-            screen.getByRole('list', { name: thirdTab.label }),
+            screen.getByRole('grid', { name: thirdTab.label }),
         ).getAllByRole('link');
         expect(firstCard).toHaveAttribute('tabindex', '0');
     });

@@ -38,10 +38,21 @@ export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
     const { text, character, work, href } = quote;
 
     // The badge and the button sit outside the figure, since a figcaption
-    // must be the figure's first or last child
+    // must be the figure's first or last child. The button comes before the
+    // figure so Tab reaches it before the quote's link, as it sits above the
+    // quote on screen.
     return (
         <div className={styles.quoteOfTheDay}>
             <span className={styles.badge}>Quote of the day</span>
+            <button
+                type="button"
+                className={styles.newQuoteButton}
+                aria-label="New quote"
+                title="New quote"
+                onClick={showNext}
+            >
+                <FontAwesomeIcon icon={faArrowRotateRight} />
+            </button>
             <figure
                 className={styles.quote}
                 aria-live="polite"
@@ -57,15 +68,6 @@ export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
                     )}
                 </figcaption>
             </figure>
-            <button
-                type="button"
-                className={styles.newQuoteButton}
-                aria-label="New quote"
-                title="New quote"
-                onClick={showNext}
-            >
-                <FontAwesomeIcon icon={faArrowRotateRight} />
-            </button>
         </div>
     );
 }

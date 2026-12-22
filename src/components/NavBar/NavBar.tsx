@@ -3,24 +3,19 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { sectionData } from '@/constants/sectionData';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import {
-    MAIN_PAGE_HORIZONTAL_PADDING_PX,
+    NARROW_VIEWPORT_MIN_WIDTH_PX,
     NAV_WIDTH_PX,
 } from '@/constants/deviceDimensions';
 import { NavItem } from './NavItem';
 import styles from './__styles__/NavBar.module.scss';
 import { HamburgerNavBar } from './HamburgerNavBar';
 
-// Matches $page-section-min-width in scss/_deviceDimensions.scss
-const PAGE_SECTION_MIN_WIDTH_PX = 800;
-
 /*
     The minimum width needed for screens to support side nav
     Calculates: Side nav width + main page padding + page section width
 */
 const DESKTOP_VIEWPORT_MIN_WIDTH_PX =
-    NAV_WIDTH_PX +
-    MAIN_PAGE_HORIZONTAL_PADDING_PX * 2 +
-    PAGE_SECTION_MIN_WIDTH_PX;
+    NAV_WIDTH_PX + NARROW_VIEWPORT_MIN_WIDTH_PX;
 
 const sectionDataValues = Object.values(sectionData);
 

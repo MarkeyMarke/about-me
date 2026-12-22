@@ -1,8 +1,16 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { GameDevSection } from '../GameDevSection';
 import { FAVORITE_GAMES } from '../constants/favoriteGames';
 
+vi.mock('@/utils/useIsDeviceNarrower');
+
 describe('GameDevSection', () => {
+    beforeEach(() => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(false);
+    });
+
     const renderSection = () =>
         render(<GameDevSection sectionRef={{ current: null }} />);
 
@@ -30,6 +38,22 @@ describe('GameDevSection', () => {
         );
     });
 
+    test('reach the avatar after the text on narrow screens', async () => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
+        renderSection();
+
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: 'Unity' })).toHaveFocus();
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: 'Steam' })).toHaveFocus();
+        await userEvent.tab();
+        expect(
+            screen.getByRole('link', {
+                name: "More info: Mark's Steam profile",
+            }),
+        ).toHaveFocus();
+    });
+
     test('render a store link for every favorite game', () => {
         renderSection();
 
@@ -37,12 +61,14 @@ describe('GameDevSection', () => {
             screen.getByRole('heading', { name: 'Favorite Games' }),
         ).toBeInTheDocument();
 
-        const items = within(screen.getByRole('list')).getAllByRole('listitem');
-        expect(items).toHaveLength(FAVORITE_GAMES.length);
+        const cells = within(
+            screen.getByRole('grid', { name: 'Favorite games' }),
+        ).getAllByRole('gridcell');
+        expect(cells).toHaveLength(FAVORITE_GAMES.length);
 
         FAVORITE_GAMES.forEach(({ title, siteName, href }, index) => {
             expect(
-                within(items[index] as HTMLElement).getByRole('link', {
+                within(cells[index] as HTMLElement).getByRole('link', {
                     name: `${title} on ${siteName} (opens in a new tab)`,
                 }),
             ).toHaveAttribute('href', href);
