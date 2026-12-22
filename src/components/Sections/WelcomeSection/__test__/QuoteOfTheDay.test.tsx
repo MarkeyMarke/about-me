@@ -83,6 +83,16 @@ describe('QuoteOfTheDay', () => {
         expect(link).toHaveAttribute('target', '_blank');
     });
 
+    test('reaches the button before the link, as it sits above the quote', async () => {
+        render(<QuoteOfTheDay quotes={LINKED_QUOTES} />);
+        const { work } = getQuoteAfter(LINKED_QUOTES);
+
+        await userEvent.tab();
+        expect(getNewQuoteButton()).toHaveFocus();
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: work })).toHaveFocus();
+    });
+
     test('shows the work without a link when there is none', () => {
         render(<QuoteOfTheDay quotes={UNLINKED_QUOTES} />);
         const { character, work } = getQuoteAfter(UNLINKED_QUOTES);
