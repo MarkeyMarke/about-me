@@ -31,7 +31,7 @@ const toCover = (anime: FavoriteAnime): Cover => ({
     siteName: 'AniList',
 });
 
-const coverGrid = ({ label, anime }: AnimeTab) => (
+const renderCoverGrid = ({ label, anime }: AnimeTab) => (
     <CoverGrid covers={anime.map(toCover)} label={label} phoneColumns={2} />
 );
 
@@ -39,7 +39,7 @@ const [defaultTab] = FAVORITE_ANIME_TABS;
 const tabData = FAVORITE_ANIME_TABS.map((tab): TabItem => ({
     id: tab.id,
     label: tab.label,
-    content: coverGrid(tab),
+    content: renderCoverGrid(tab),
 }));
 
 export function AnimeSection({ sectionRef }: AnimeSectionProps) {
@@ -140,7 +140,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                             className={styles.genrePanel}
                             key={selectedTab?.id}
                         >
-                            {selectedTab && coverGrid(selectedTab)}
+                            {selectedTab && renderCoverGrid(selectedTab)}
                         </div>
                     </>
                 ) : (

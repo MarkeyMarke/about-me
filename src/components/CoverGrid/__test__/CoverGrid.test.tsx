@@ -13,8 +13,9 @@ const makeGames = (count: number): Cover[] =>
         siteName: 'Steam',
     }));
 
-const cardName = (i: number) => `Game ${i} on Steam (opens in a new tab)`;
-const card = (i: number) => screen.getByRole('link', { name: cardName(i) });
+const getCardName = (i: number) => `Game ${i} on Steam (opens in a new tab)`;
+const getCard = (i: number) =>
+    screen.getByRole('link', { name: getCardName(i) });
 
 // jsdom has no layout, so place the list items in rows of `columns` by hand.
 const layOutInRows = (columns: number) => {
@@ -84,14 +85,14 @@ describe('CoverGrid', () => {
             </>,
         );
 
-        expect(card(0)).toHaveAttribute('tabindex', '0');
+        expect(getCard(0)).toHaveAttribute('tabindex', '0');
         [1, 2, 3, 4, 5].forEach((i) => {
-            expect(card(i)).toHaveAttribute('tabindex', '-1');
+            expect(getCard(i)).toHaveAttribute('tabindex', '-1');
         });
 
         await userEvent.click(screen.getByRole('button', { name: 'Before' }));
         await userEvent.tab();
-        expect(card(0)).toHaveFocus();
+        expect(getCard(0)).toHaveFocus();
         await userEvent.tab();
         expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
     });
@@ -107,13 +108,13 @@ describe('CoverGrid', () => {
     ])('%s from card %i moves to card %i', async (key, from, to) => {
         render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         layOutInRows(3);
-        card(from).focus();
+        getCard(from).focus();
 
         await userEvent.keyboard(`{${key}}`);
 
-        expect(card(to)).toHaveFocus();
-        expect(card(to)).toHaveAttribute('tabindex', '0');
-        expect(card(from)).toHaveAttribute('tabindex', '-1');
+        expect(getCard(to)).toHaveFocus();
+        expect(getCard(to)).toHaveAttribute('tabindex', '0');
+        expect(getCard(from)).toHaveAttribute('tabindex', '-1');
     });
 
     test.each([
@@ -124,20 +125,20 @@ describe('CoverGrid', () => {
     ])('%s at the edge of the grid stays on card %i', async (key, at) => {
         render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         layOutInRows(3);
-        card(at).focus();
+        getCard(at).focus();
 
         await userEvent.keyboard(`{${key}}`);
 
-        expect(card(at)).toHaveFocus();
+        expect(getCard(at)).toHaveFocus();
     });
 
     test('ignore other keys', async () => {
         render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
-        card(2).focus();
+        getCard(2).focus();
 
         await userEvent.keyboard('a');
 
-        expect(card(2)).toHaveFocus();
+        expect(getCard(2)).toHaveFocus();
     });
 
     test('come back to the last focused card', async () => {
@@ -148,12 +149,12 @@ describe('CoverGrid', () => {
             </>,
         );
         layOutInRows(3);
-        card(0).focus();
+        getCard(0).focus();
         await userEvent.keyboard('{ArrowDown}');
 
         await userEvent.tab();
         await userEvent.tab({ shift: true });
 
-        expect(card(3)).toHaveFocus();
+        expect(getCard(3)).toHaveFocus();
     });
 });

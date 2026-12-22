@@ -26,7 +26,7 @@ const answerWith = (profile: AniListProfile | null) => {
 };
 
 // AniList hasn't answered yet
-const stillLoading = () =>
+const createPendingRequest = () =>
     new Promise<never>(() => {
         // Never answers
     });
@@ -39,7 +39,7 @@ const [firstTab, , thirdTab, fourthTab] = FAVORITE_ANIME_TABS as [
 ];
 
 // Waits for the next task, after answered promises have settled
-const nextTask = () =>
+const waitForNextTask = () =>
     new Promise((resolve) => {
         setTimeout(resolve, 0);
     });
@@ -50,7 +50,7 @@ const renderSection = async () => {
     await act(async () => {
         result = render(<AnimeSection sectionRef={{ current: null }} />);
         // Lets answered promises (AniList, then the avatar picture) settle
-        await nextTask();
+        await waitForNextTask();
     });
     if (!result) {
         throw new Error('The section did not render');
@@ -59,7 +59,7 @@ const renderSection = async () => {
 };
 
 // The paragraph's text is split across elements, so match on the whole <p>
-const statsParagraph = () =>
+const getStatsParagraph = () =>
     screen.getByText(
         (_, element) =>
             element?.tagName === 'P' &&
@@ -78,7 +78,7 @@ describe('AnimeSection', () => {
         expect(
             screen.getByRole('heading', { name: 'Why I Watch Anime' }),
         ).toBeInTheDocument();
-        expect(statsParagraph()).toHaveTextContent(
+        expect(getStatsParagraph()).toHaveTextContent(
             'Mushoku Tensei is my favorite example',
         );
         expect(screen.getByRole('link', { name: 'AniList' })).toHaveAttribute(
@@ -93,7 +93,7 @@ describe('AnimeSection', () => {
     });
 
     test('mark the avatar busy while AniList loads', async () => {
-        vi.mocked(getAniListProfile).mockReturnValue(stillLoading());
+        vi.mocked(getAniListProfile).mockReturnValue(createPendingRequest());
         await renderSection();
 
         const avatarLink = screen.getByRole('link', {
@@ -120,7 +120,7 @@ describe('AnimeSection', () => {
         answerWith(null);
         await renderSection();
 
-        expect(statsParagraph()).toHaveTextContent(
+        expect(getStatsParagraph()).toHaveTextContent(
             "I've logged more than 800 anime and over 9,700 episodes on AniList, which works out to more than 165 days of watching.",
         );
         expect(
@@ -139,19 +139,19 @@ describe('AnimeSection', () => {
         });
         await renderSection();
 
-        expect(statsParagraph()).toHaveTextContent(
+        expect(getStatsParagraph()).toHaveTextContent(
             "I've logged more than 1,200 anime and over 12,300 episodes on AniList, which works out to 200 days of watching.",
         );
         expect(
-            within(statsParagraph()).queryByText('Loading'),
+            within(getStatsParagraph()).queryByText('Loading'),
         ).not.toBeInTheDocument();
     });
 
     test('show a placeholder while the statistics load', async () => {
-        vi.mocked(getAniListProfile).mockReturnValue(stillLoading());
+        vi.mocked(getAniListProfile).mockReturnValue(createPendingRequest());
         await renderSection();
 
-        const paragraph = statsParagraph();
+        const paragraph = getStatsParagraph();
         // Screen readers hear "Loading" in a part of the page marked busy
         expect(
             within(paragraph).getByText('Loading', {
@@ -253,7 +253,7 @@ describe('AnimeSection', () => {
         );
 
         expect(
-            within(statsParagraph()).queryByText('Loading'),
+            within(getStatsParagraph()).queryByText('Loading'),
         ).not.toBeInTheDocument();
         expect(
             screen.getByRole('img', { name: "Mark's AniList avatar" }),
