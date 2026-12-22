@@ -3,8 +3,6 @@ import type { CoverCardProps } from './types';
 import styles from './__styles__/CoverCard.module.scss';
 
 interface CoverCardLinkProps extends CoverCardProps {
-    /** Where the link goes, as said in its accessible name */
-    siteName: string;
     /** Set by CoverGrid, which lets only one card be a Tab stop */
     tabIndex?: number;
     onKeyDown?: KeyboardEventHandler<HTMLAnchorElement>;

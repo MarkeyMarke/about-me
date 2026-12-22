@@ -1,56 +1,163 @@
+import type { Cover } from '@/components/CoverGrid';
 import { getSteamStoreUrl } from '@/utils/getSteamStoreUrl';
 import { getSteamCoverSrcSet } from '../utils/getSteamCoverSrcSet';
 import { getSteamCoverUrl } from '../utils/getSteamCoverUrl';
+import threeHousesCover from '../images/threeHousesCover.jpg';
+import threeHousesCover2x from '../images/threeHousesCover2x.jpg';
+import unicornOverlordCover from '../images/unicornOverlordCover.jpg';
+import unicornOverlordCover2x from '../images/unicornOverlordCover2x.jpg';
+
+interface SteamGame {
+    id: string;
+    title: string;
+    /** From the store URL: store.steampowered.com/app/<steamAppId>/... */
+    steamAppId: number;
+}
+
+interface NintendoGame {
+    id: string;
+    title: string;
+    /** The game's page on the Nintendo store */
+    href: string;
+    /** The cover at 300x450, like Steam's */
+    cover: string;
+    /** The cover at 600x900, for 2x screens */
+    cover2x: string;
+}
+
+/** A game on Steam: its link and cover come from its app ID. */
+const createSteamCover = ({ id, title, steamAppId }: SteamGame): Cover => ({
+    id,
+    title,
+    href: getSteamStoreUrl(steamAppId),
+    imageSrc: getSteamCoverUrl(steamAppId),
+    imageSrcSet: getSteamCoverSrcSet(steamAppId),
+    siteName: 'Steam',
+});
+
+/**
+ * A game only on consoles: it links to the Nintendo store, and its cover is
+ * saved in the project, since the store has no portrait cover to load.
+ */
+const createNintendoCover = ({
+    id,
+    title,
+    href,
+    cover,
+    cover2x,
+}: NintendoGame): Cover => ({
+    id,
+    title,
+    href,
+    imageSrc: cover,
+    imageSrcSet: `${cover} 1x, ${cover2x} 2x`,
+    siteName: 'Nintendo',
+});
 
 /*
-    Favorite games, in display order.
-    To add a game, find its app ID in the Steam store URL
-    (store.steampowered.com/app/<steamAppId>/...) and add a line below.
+    Favorite games, in the same order as on the Discord profile.
+    Games on Steam use createSteamCover(); the rest use createNintendoCover(), with
+    their covers saved in ../images/.
 */
-export const FAVORITE_GAMES = [
-    {
+export const FAVORITE_GAMES: readonly Cover[] = [
+    createSteamCover({
         id: 'GoT',
         title: "Ghost of Tsushima Director's Cut",
         steamAppId: 2215430,
-    },
-    { id: 'CO:E33', title: 'Clair Obscur: Expedition 33', steamAppId: 1903340 },
-    { id: 'FF16', title: 'Final Fantasy XVI', steamAppId: 2515020 },
-    { id: 'HL', title: 'Hogwarts Legacy', steamAppId: 990080 },
-    { id: 'W3', title: 'The Witcher 3: Wild Hunt', steamAppId: 292030 },
-    { id: 'CP2077', title: 'Cyberpunk 2077', steamAppId: 1091500 },
-    { id: 'MHW', title: 'Monster Hunter: World', steamAppId: 582010 },
-    { id: 'DD2', title: "Dragon's Dogma 2", steamAppId: 2054970 },
-    { id: 'BG3', title: "Baldur's Gate 3", steamAppId: 1086940 },
-    { id: 'DOS2', title: 'Divinity: Original Sin 2', steamAppId: 435150 },
-    {
+    }),
+    createSteamCover({
+        id: 'CO:E33',
+        title: 'Clair Obscur: Expedition 33',
+        steamAppId: 1903340,
+    }),
+    createSteamCover({
+        id: 'FF16',
+        title: 'Final Fantasy XVI',
+        steamAppId: 2515020,
+    }),
+    createSteamCover({
+        id: 'HL',
+        title: 'Hogwarts Legacy',
+        steamAppId: 990080,
+    }),
+    createSteamCover({
+        id: 'W3',
+        title: 'The Witcher 3: Wild Hunt',
+        steamAppId: 292030,
+    }),
+    createSteamCover({
+        id: 'CP2077',
+        title: 'Cyberpunk 2077',
+        steamAppId: 1091500,
+    }),
+    createSteamCover({
+        id: 'MHW',
+        title: 'Monster Hunter: World',
+        steamAppId: 582010,
+    }),
+    createSteamCover({
+        id: 'DD2',
+        title: "Dragon's Dogma 2",
+        steamAppId: 2054970,
+    }),
+    createSteamCover({
+        id: 'BG3',
+        title: "Baldur's Gate 3",
+        steamAppId: 1086940,
+    }),
+    createNintendoCover({
+        id: 'UO',
+        title: 'Unicorn Overlord',
+        href: 'https://www.nintendo.com/us/store/products/unicorn-overlord-switch/',
+        cover: unicornOverlordCover,
+        cover2x: unicornOverlordCover2x,
+    }),
+    createSteamCover({
         id: 'LAD:IW',
         title: 'Like a Dragon: Infinite Wealth',
         steamAppId: 2072450,
-    },
-    { id: 'FO4', title: 'Fallout 4', steamAppId: 377160 },
-    { id: 'ME3', title: 'Mass Effect 3', steamAppId: 1238020 },
-    { id: 'RDR2', title: 'Red Dead Redemption 2', steamAppId: 1174180 },
-    {
+    }),
+    createSteamCover({ id: 'FO4', title: 'Fallout 4', steamAppId: 377160 }),
+    createSteamCover({
+        id: 'ME3',
+        title: 'Mass Effect 3',
+        steamAppId: 1238020,
+    }),
+    createSteamCover({
+        id: 'RDR2',
+        title: 'Red Dead Redemption 2',
+        steamAppId: 1174180,
+    }),
+    createSteamCover({
         id: 'SKYRIM',
         title: 'The Elder Scrolls V: Skyrim Special Edition',
         steamAppId: 489830,
-    },
-    {
+    }),
+    createSteamCover({
         id: 'DAO',
         title: 'Dragon Age: Origins Ultimate Edition',
         steamAppId: 47810,
-    },
-    { id: 'MRF', title: 'Metaphor: ReFantazio', steamAppId: 2679460 },
-    { id: 'ROTR', title: 'Rise of the Ronin', steamAppId: 1340990 },
-    {
+    }),
+    createNintendoCover({
+        id: 'FE3H',
+        title: 'Fire Emblem: Three Houses',
+        href: 'https://www.nintendo.com/us/store/products/fire-emblem-three-houses-switch/',
+        cover: threeHousesCover,
+        cover2x: threeHousesCover2x,
+    }),
+    createSteamCover({
+        id: 'ROTR',
+        title: 'Rise of the Ronin',
+        steamAppId: 1340990,
+    }),
+    createSteamCover({
         id: 'KOTOR2',
         title: 'Star Wars: Knights of the Old Republic II',
         steamAppId: 208580,
-    },
-    { id: 'P5R', title: 'Persona 5 Royal', steamAppId: 1687950 },
-].map((game) => ({
-    ...game,
-    href: getSteamStoreUrl(game.steamAppId),
-    imageSrc: getSteamCoverUrl(game.steamAppId),
-    imageSrcSet: getSteamCoverSrcSet(game.steamAppId),
-}));
+    }),
+    createSteamCover({
+        id: 'P5R',
+        title: 'Persona 5 Royal',
+        steamAppId: 1687950,
+    }),
+];

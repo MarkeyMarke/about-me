@@ -40,15 +40,33 @@ describe('GameDevSection', () => {
         const items = within(screen.getByRole('list')).getAllByRole('listitem');
         expect(items).toHaveLength(FAVORITE_GAMES.length);
 
-        FAVORITE_GAMES.forEach(({ title, steamAppId }, index) => {
+        FAVORITE_GAMES.forEach(({ title, siteName, href }, index) => {
             expect(
                 within(items[index] as HTMLElement).getByRole('link', {
-                    name: `${title} on Steam (opens in a new tab)`,
+                    name: `${title} on ${siteName} (opens in a new tab)`,
                 }),
-            ).toHaveAttribute(
-                'href',
-                `https://store.steampowered.com/app/${steamAppId}/`,
-            );
+            ).toHaveAttribute('href', href);
         });
+    });
+
+    test('name a game that is not on Steam after the store it opens', () => {
+        renderSection();
+
+        expect(
+            screen.getByRole('link', {
+                name: 'Unicorn Overlord on Nintendo (opens in a new tab)',
+            }),
+        ).toHaveAttribute(
+            'href',
+            'https://www.nintendo.com/us/store/products/unicorn-overlord-switch/',
+        );
+        expect(
+            screen.getByRole('link', {
+                name: "Baldur's Gate 3 on Steam (opens in a new tab)",
+            }),
+        ).toHaveAttribute(
+            'href',
+            'https://store.steampowered.com/app/1086940/',
+        );
     });
 });

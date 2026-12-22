@@ -1,12 +1,8 @@
 // Updated by hand: see .claude/skills/update-page-data/SKILL.md for where each value comes from and the rules to keep.
 import type { AnimeStats, AnimeTab } from '../types';
-import savedAvatar from '../images/anilistAvatar.png';
 
-/** Mark's AniList avatar, saved into the project as the fallback */
-export const SAVED_AVATAR_SRC = savedAvatar;
-
-/** The AniList address the saved avatar was downloaded from */
-export const SAVED_AVATAR_SOURCE_URL =
+/** Mark's AniList avatar address, shown when AniList's API doesn't answer */
+export const LAST_KNOWN_AVATAR_URL =
     'https://s4.anilist.co/file/anilistcdn/user/avatar/large/b259906-dwhMKhGZaaAx.png';
 
 /** Shown when the live statistics can't be loaded */

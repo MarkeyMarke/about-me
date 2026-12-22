@@ -34,7 +34,7 @@ npm start
 
 ## Profile picture
 
-The picture at the top of the page is my GitHub avatar, loaded straight from GitHub's fixed avatar address (no API call), so changing it on GitHub changes it here without a rebuild. The circle shimmers until the picture has loaded. If GitHub fails or takes more than 3 seconds, the page shows the copy saved in `src/components/Sections/WelcomeSection/images/githubAvatar.png`. To refresh that copy, ask Claude (see `.claude/skills/update-page-data/SKILL.md`).
+The picture at the top of the page is my GitHub avatar, loaded straight from GitHub's fixed avatar address (no API call), so changing it on GitHub changes it here without a rebuild. The circle shimmers until the picture has loaded. If GitHub fails or takes more than 3 seconds, the circle stays a plain disc.
 
 ## Quote of the day
 
@@ -49,7 +49,7 @@ Next to the picture is a quote from an anime or game I like, the same for every 
 The Anime section shows favorite anime by genre, my AniList statistics and my AniList avatar.
 
 - **Updating:** ask Claude. The steps and rules for every data file on the page are in `.claude/skills/update-page-data/SKILL.md`.
-- **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics and avatar saved in the project.
+- **Live on the page:** when the page opens, it asks AniList once for my current statistics and avatar, read with React 19's `use()` inside `<Suspense>`. Until AniList answers, the paragraph shows shimmering bars shaped like its text and the avatar circle shimmers. If AniList fails or takes more than 3 seconds, the page uses the statistics saved in the project, and loads the avatar from its last known address on AniList's image server.
 
 ## Steam avatar
 
