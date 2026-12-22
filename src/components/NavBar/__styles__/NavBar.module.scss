@@ -52,7 +52,11 @@ $current-bar-width: 6px;
 
     .navigation-item {
         box-sizing: border-box;
-        padding: 20px 0 20px $item-padding-left;
+        // Every item has the bar's border, so the current one's label doesn't
+        // move. Elsewhere it's transparent, so the item's own background
+        // fills it in every state.
+        border-left: $current-bar-width solid transparent;
+        padding: 20px 0 20px $item-padding-left - $current-bar-width;
         width: 100%;
         display: flex;
         align-items: center;
@@ -70,15 +74,7 @@ $current-bar-width: 6px;
         // colour so it stays visible on every background. A background
         // change alone was too faint to see, and looked too much like hover.
         &.scrollspy-active {
-            box-shadow: inset $current-bar-width 0 0 currentcolor;
-
-            // High Contrast mode drops box shadows, so draw the bar as a
-            // border in the highlight colour, taking its width off the padding
-            // so the label doesn't move.
-            @media (forced-colors: active) {
-                border-left: $current-bar-width solid highlight;
-                padding-left: $item-padding-left - $current-bar-width;
-            }
+            border-left-color: currentcolor;
         }
 
         &:hover,
@@ -87,5 +83,16 @@ $current-bar-width: 6px;
         }
 
         @include pressed.pressed;
+
+        // High Contrast mode may paint every border in one system colour,
+        // which would put a bar on every item. Blend the others into the
+        // nav's background and mark the current one with the highlight colour.
+        @media (forced-colors: active) {
+            border-left-color: canvas;
+
+            &.scrollspy-active {
+                border-left-color: highlight;
+            }
+        }
     }
 }
