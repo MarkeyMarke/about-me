@@ -6,8 +6,9 @@
 $dice-size: 150px;
 $number-size: 50px;
 $number-size-hover: 60px;
-$button-background: primitives.$blue-600;
-$dice: primitives.$navy-800;
+// The button matches the section, so the die only needs 3:1 against that blue
+$button-background: colors.$surface;
+$dice: primitives.$navy-950;
 $dice-hover: primitives.$blue-500;
 $dice-pressed: primitives.$white;
 
