@@ -18,7 +18,12 @@ export function WorkPanelSection({ job }: WorkPanelSectionProps) {
             className={styles.workPanelSection}
             aria-labelledby={headingId}
         >
-            <ImageLink href={href} image={logo} imageAltText={logoAltText} />
+            <ImageLink
+                href={href}
+                image={logo}
+                imageAltText={logoAltText}
+                label={company}
+            />
             <div className={styles.workPanelCompanyDetails}>
                 <h3 id={headingId}>{company}</h3>
                 <p>{description}</p>

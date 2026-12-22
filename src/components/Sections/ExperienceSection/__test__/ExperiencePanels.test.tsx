@@ -11,10 +11,11 @@ describe('WorkPanel', () => {
 
         WORK_EXPERIENCE.forEach(({ company, href, roles }) => {
             const section = screen.getByRole('article', { name: company });
-            expect(within(section).getByRole('link')).toHaveAttribute(
-                'href',
-                href,
-            );
+            expect(
+                within(section).getByRole('link', {
+                    name: `More info: ${company}`,
+                }),
+            ).toHaveAttribute('href', href);
             roles.forEach(({ title, dates, highlights }) => {
                 expect(within(section).getByText(title)).toBeInTheDocument();
                 expect(within(section).getByText(dates)).toBeInTheDocument();
@@ -65,10 +66,11 @@ describe('EducationPanel', () => {
         EDUCATION.forEach(
             ({ name, href, degree, classYear, gpa, honors, activities }) => {
                 const section = screen.getByRole('article', { name });
-                expect(within(section).getByRole('link')).toHaveAttribute(
-                    'href',
-                    href,
-                );
+                expect(
+                    within(section).getByRole('link', {
+                        name: `More info: ${name}`,
+                    }),
+                ).toHaveAttribute('href', href);
                 expect(within(section).getByText(degree)).toBeInTheDocument();
                 expect(
                     within(section).getByText(

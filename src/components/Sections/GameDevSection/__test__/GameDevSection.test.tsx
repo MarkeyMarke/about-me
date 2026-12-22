@@ -13,7 +13,9 @@ describe('GameDevSection', () => {
             screen.getByRole('heading', { name: 'Why I Play Games' }),
         ).toBeInTheDocument();
         expect(
-            screen.getByRole('link', { name: "Mark's Steam avatar" }),
+            screen.getByRole('link', {
+                name: "More info: Mark's Steam profile",
+            }),
         ).toHaveAttribute('href', 'https://steamcommunity.com/id/finaistar/');
         expect(
             screen.queryByRole('link', { name: 'Unity logo' }),

@@ -47,7 +47,9 @@ $divider: primitives.$blue-700;
     }
 
     .nav-title {
-        padding: 10px;
+        // Room for the menu button on both sides, so the centred name never
+        // slides under it, even with wider text spacing
+        padding: 10px dimensions.$hamburger-nav-height;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -62,10 +64,12 @@ $divider: primitives.$blue-700;
             }
         }
 
+        // The first and last name share a line, and stack when they don't fit
         .nav-title-names {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 4px;
-            flex-shrink: 0;
 
             span {
                 line-height: 1.2;

@@ -18,9 +18,13 @@ describe('ImageLink', () => {
                 subText="Sub text"
                 image="logo.png"
                 imageAltText="Alt text"
+                label="Destination"
             />,
         );
-        const link = screen.getByRole('link');
+        // Starts with the words shown on hover, for voice control users
+        const link = screen.getByRole('link', {
+            name: 'More info: Destination',
+        });
         expect(link).toHaveAttribute('href', '#anHref');
         expect(within(link).getByRole('img')).toHaveAttribute(
             'alt',
@@ -41,9 +45,12 @@ describe('ImageLink', () => {
                     })
                 }
                 imageAltText="Avatar"
+                label="My profile"
             />,
         );
-        const link = screen.getByRole('link', { name: 'Avatar' });
+        const link = screen.getByRole('link', {
+            name: 'More info: My profile',
+        });
         link.focus();
 
         await act(async () => {
@@ -55,7 +62,9 @@ describe('ImageLink', () => {
             'src',
             'avatar.png',
         );
-        expect(screen.getByRole('link', { name: 'Avatar' })).toBe(link);
+        expect(
+            screen.getByRole('link', { name: 'More info: My profile' }),
+        ).toBe(link);
         expect(link).toHaveFocus();
     });
 });

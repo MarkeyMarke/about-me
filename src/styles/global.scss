@@ -3,8 +3,9 @@
 @use 'reset';
 @use 'src/constants/scss/fonts';
 
+// Smooth scrolling comes from the reset, only for users who haven't asked
+// for reduced motion.
 html {
-    scroll-behavior: smooth;
     overscroll-behavior-y: none;
 
     body {

@@ -55,6 +55,18 @@ $selected-tab-color: primitives.$white;
             font-size: $small-tab-font-size;
             padding: 10px 14px;
         }
+
+        // High Contrast mode paints every border in one system colour, which
+        // would underline every tab. Hide the resting underline and mark the
+        // selected tab with the highlight colour instead.
+        @media (forced-colors: active) {
+            background-color: buttonface;
+            border-bottom-color: buttonface;
+
+            &[aria-selected='true'] {
+                border-bottom-color: highlight;
+            }
+        }
     }
 }
 

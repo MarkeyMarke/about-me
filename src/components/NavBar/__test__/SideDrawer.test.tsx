@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { SideDrawer } from '../SideDrawer';
 import { SIDE_DRAWER_TRANSITION_MS } from '../constants/sideDrawerTransitionMs';
@@ -109,4 +110,42 @@ describe('SideDrawer', () => {
 
         expect(screen.getByRole('dialog')).toHaveFocus();
     });
+
+    test('wrap Tab from the last control to the first', async () => {
+        // user-event waits on real timers
+        vi.useRealTimers();
+        const user = userEvent.setup();
+        render(<DrawerHarness />);
+        openDrawer();
+        screen.getByRole('link', { name: 'Welcome' }).focus();
+
+        await user.tab();
+
+        expect(
+            screen.getByRole('button', { name: 'Close test drawer' }),
+        ).toHaveFocus();
+    });
+
+    test.each([
+        ['the first control', 'button'],
+        ['the drawer itself', 'dialog'],
+    ] as const)(
+        'wrap Shift+Tab from %s to the last control',
+        async (_, startRole) => {
+            // user-event waits on real timers
+            vi.useRealTimers();
+            const user = userEvent.setup();
+            render(<DrawerHarness />);
+            openDrawer();
+            const start =
+                startRole === 'button'
+                    ? screen.getByRole('button', { name: 'Close test drawer' })
+                    : screen.getByRole('dialog');
+            start.focus();
+
+            await user.tab({ shift: true });
+
+            expect(screen.getByRole('link', { name: 'Welcome' })).toHaveFocus();
+        },
+    );
 });

@@ -73,18 +73,21 @@ export function DNDSection({ sectionRef }: DNDSectionProps) {
                 <ImageLink
                     image={foundryLogo}
                     imageAltText="Foundry Virtual Tabletop logo"
+                    label="Foundry VTT"
                     href={foundryHref}
                     subText="Foundry VTT"
                 />
                 <ImageLink
                     image={forgeLogo}
                     imageAltText="The Forge logo"
+                    label="The Forge"
                     href={forgeHref}
                     subText="The Forge"
                 />
                 <ImageLink
                     image={dndBeyond}
                     imageAltText="D&D Beyond logo"
+                    label="D&D Beyond"
                     href={dndBeyondHref}
                     subText="D&D Beyond"
                 />

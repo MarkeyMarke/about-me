@@ -13,6 +13,10 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { SIDE_DRAWER_TRANSITION_MS } from './constants/sideDrawerTransitionMs';
 import styles from './__styles__/SideDrawer.module.scss';
 
+// What Tab can reach inside the drawer
+const FOCUSABLE =
+    'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
 interface SideDrawerProps {
     /** Names the dialog for screen readers */
     label: string;
@@ -106,9 +110,35 @@ export function SideDrawer({
 
         drawerRef.current?.focus();
 
+        // The drawer is the last thing on the page, so Tab from its last
+        // control would leave for the browser's toolbar. Wrap round instead,
+        // as the APG modal dialog pattern asks.
+        const wrapTab = (event: KeyboardEvent) => {
+            const drawer = drawerRef.current;
+            const controls = Array.from(
+                drawer?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [],
+            );
+            const first = controls.at(0);
+            const last = controls.at(-1);
+            if (!drawer || !first || !last) {
+                return;
+            }
+            const { activeElement } = document;
+            const atStart = activeElement === first || activeElement === drawer;
+            if (event.shiftKey && atStart) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 hide();
+            } else if (event.key === 'Tab') {
+                wrapTab(event);
             }
         };
 

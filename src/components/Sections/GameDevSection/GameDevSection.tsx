@@ -37,6 +37,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
                     href={steamProfileHref}
                     image={steamAvatar}
                     imageAltText="Mark's Steam avatar"
+                    label="Mark's Steam profile"
                     subText="Steam"
                     imageFit="photo"
                     className={styles.steamLink}

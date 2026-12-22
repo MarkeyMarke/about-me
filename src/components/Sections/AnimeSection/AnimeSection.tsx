@@ -95,6 +95,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                     href={ANILIST_PROFILE_URL}
                     image={getAvatarSrc(profile)}
                     imageAltText="Mark's AniList avatar"
+                    label="Mark's AniList profile"
                     subText="AniList"
                     imageFit="photo"
                     className={styles.anilistLink}
