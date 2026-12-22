@@ -1,8 +1,16 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { GameDevSection } from '../GameDevSection';
 import { FAVORITE_GAMES } from '../constants/favoriteGames';
 
+vi.mock('@/utils/useIsDeviceNarrower');
+
 describe('GameDevSection', () => {
+    beforeEach(() => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(false);
+    });
+
     const renderSection = () =>
         render(<GameDevSection sectionRef={{ current: null }} />);
 
@@ -28,6 +36,22 @@ describe('GameDevSection', () => {
             'href',
             'https://store.steampowered.com/app/1550430/Shooty/',
         );
+    });
+
+    test('reach the avatar after the text on narrow screens', async () => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
+        renderSection();
+
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: 'Unity' })).toHaveFocus();
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: 'Steam' })).toHaveFocus();
+        await userEvent.tab();
+        expect(
+            screen.getByRole('link', {
+                name: "More info: Mark's Steam profile",
+            }),
+        ).toHaveFocus();
     });
 
     test('render a store link for every favorite game', () => {

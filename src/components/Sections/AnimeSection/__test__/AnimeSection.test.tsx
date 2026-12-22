@@ -1,5 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { AnimeSection } from '../AnimeSection';
 import { useTabsLayout } from '../utils/useTabsLayout';
 import { getAniListProfile } from '../utils/getAniListProfile';
@@ -11,6 +12,7 @@ import {
 } from '../constants/favoriteAnime';
 
 vi.mock('../utils/useTabsLayout');
+vi.mock('@/utils/useIsDeviceNarrower');
 // Pictures load at once; the test environment never loads images
 vi.mock('@/utils/loadImage', () => ({
     loadImage: () => Promise.resolve(true),
@@ -69,6 +71,7 @@ const getStatsParagraph = () =>
 describe('AnimeSection', () => {
     beforeEach(() => {
         vi.mocked(useTabsLayout).mockReturnValue('regular');
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(false);
         answerWith(null);
     });
 
@@ -90,6 +93,20 @@ describe('AnimeSection', () => {
                 name: "More info: Mark's AniList profile",
             }),
         ).toHaveAttribute('href', 'https://anilist.co/user/FiNalStaR/');
+    });
+
+    test('reach the avatar after the text on narrow screens', async () => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
+        await renderSection();
+
+        await userEvent.tab();
+        expect(screen.getByRole('link', { name: 'AniList' })).toHaveFocus();
+        await userEvent.tab();
+        expect(
+            screen.getByRole('link', {
+                name: "More info: Mark's AniList profile",
+            }),
+        ).toHaveFocus();
     });
 
     test('mark the avatar busy while AniList loads', async () => {

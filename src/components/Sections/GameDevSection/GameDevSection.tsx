@@ -5,6 +5,8 @@ import { ImageLink } from '@/components/ImageLink';
 import { Paragraph } from '@/components/Paragraph';
 import { InlineLink } from '@/components/InlineLink';
 import { CoverGrid } from '@/components/CoverGrid';
+import { NARROW_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import styles from './__styles__/GameDevSection.module.scss';
 import steamAvatar from './images/steamAvatar.jpg';
 import { FAVORITE_GAMES } from './constants/favoriteGames';
@@ -25,6 +27,20 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
 
     const unityLink = <InlineLink linkText="Unity" href="https://unity.com/" />;
 
+    // Narrow screens stack the avatar under the text. It's moved in the HTML,
+    // not with CSS order, so Tab reaches it in the order it's shown.
+    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
+    const avatar = (
+        <ImageLink
+            href={steamProfileHref}
+            image={steamAvatar}
+            imageAltText="Mark's Steam avatar"
+            label="Mark's Steam profile"
+            subText="Steam"
+            imageFit="photo"
+        />
+    );
+
     return (
         <PageSection
             title={sectionData.GAME_DEV.label}
@@ -33,15 +49,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
             className={styles.gameDevPageSection}
         >
             <div className={styles.gameDevelopmentDescriptionContainer}>
-                <ImageLink
-                    href={steamProfileHref}
-                    image={steamAvatar}
-                    imageAltText="Mark's Steam avatar"
-                    label="Mark's Steam profile"
-                    subText="Steam"
-                    imageFit="photo"
-                    className={styles.steamLink}
-                />
+                {!isNarrow && avatar}
                 <div className={styles.description}>
                     <Paragraph title="Why I Play Games">
                         Like most people, I got into games because my friends
@@ -68,6 +76,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
                         favorite games.
                     </Paragraph>
                 </div>
+                {isNarrow && avatar}
             </div>
             <div className={styles.favoriteGamesContainer}>
                 <h3>Favorite Games</h3>

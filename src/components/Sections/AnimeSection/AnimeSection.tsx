@@ -5,6 +5,8 @@ import { Paragraph } from '@/components/Paragraph';
 import { Tabs, type TabItem } from '@/components/Tab';
 import { CoverGrid, type Cover } from '@/components/CoverGrid';
 import { sectionData } from '@/constants/sectionData';
+import { NARROW_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
 import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
 import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
@@ -76,6 +78,21 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     const profile = getAniListProfile();
     const selectedTab =
         FAVORITE_ANIME_TABS.find(({ id }) => id === selectedId) ?? defaultTab;
+    // Narrow screens stack the avatar under the text. It's moved in the HTML,
+    // not with CSS order, so Tab reaches it in the order it's shown.
+    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
+    // Shimmers until AniList answers and the chosen picture has loaded, then
+    // fades it in
+    const avatar = (
+        <ImageLink
+            href={ANILIST_PROFILE_URL}
+            image={getAvatarSrc(profile)}
+            imageAltText="Mark's AniList avatar"
+            label="Mark's AniList profile"
+            subText="AniList"
+            imageFit="photo"
+        />
+    );
 
     return (
         <PageSection
@@ -85,17 +102,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             className={styles.animePageSection}
         >
             <div className={styles.animeDescriptionContainer}>
-                {/* Shimmers until AniList answers and the chosen picture has
-                    loaded, then fades it in */}
-                <ImageLink
-                    href={ANILIST_PROFILE_URL}
-                    image={getAvatarSrc(profile)}
-                    imageAltText="Mark's AniList avatar"
-                    label="Mark's AniList profile"
-                    subText="AniList"
-                    imageFit="photo"
-                    className={styles.anilistLink}
-                />
+                {!isNarrow && avatar}
                 <div className={styles.description}>
                     <Paragraph title="Why I Watch Anime">
                         <WatchHistory profile={profile} />
@@ -114,6 +121,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                         sorted by genre.
                     </Paragraph>
                 </div>
+                {isNarrow && avatar}
             </div>
             <div
                 className={styles.favoriteAnimeContainer}
