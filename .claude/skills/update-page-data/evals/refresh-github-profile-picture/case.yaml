@@ -1,4 +1,0 @@
-schema_version: '1.1'
-name: refresh-github-profile-picture
-expected_outcome: |
-    src/components/Sections/WelcomeSection/images/githubAvatar.png is replaced with the current GitHub avatar, nothing else changes, and the checks still pass.

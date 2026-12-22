@@ -1,7 +1,6 @@
-import { loadFirstImage } from '@/utils/loadFirstImage';
-import savedAvatar from '../../images/githubAvatar.png';
+import { loadImage } from '@/utils/loadImage';
 
-vi.mock('@/utils/loadFirstImage');
+vi.mock('@/utils/loadImage');
 
 const LIVE_AVATAR =
     'https://avatars.githubusercontent.com/u/32396474?v=4&s=400';
@@ -15,29 +14,28 @@ const freshGetProfilePictureSrc = async () => {
 
 describe('getProfilePictureSrc', () => {
     beforeEach(() => {
-        vi.mocked(loadFirstImage).mockReset();
-        vi.mocked(loadFirstImage).mockResolvedValue(LIVE_AVATAR);
+        vi.mocked(loadImage).mockReset();
+        vi.mocked(loadImage).mockResolvedValue(true);
     });
 
-    test('try the live GitHub avatar, then the saved copy', async () => {
+    test('resolve to the live GitHub avatar once it loads', async () => {
         const getProfilePictureSrc = await freshGetProfilePictureSrc();
 
-        await getProfilePictureSrc();
-
-        expect(loadFirstImage).toHaveBeenCalledWith([LIVE_AVATAR, savedAvatar]);
+        await expect(getProfilePictureSrc()).resolves.toBe(LIVE_AVATAR);
+        expect(loadImage).toHaveBeenCalledWith(LIVE_AVATAR);
     });
 
-    test('resolve to the picture that loaded', async () => {
-        vi.mocked(loadFirstImage).mockResolvedValue(savedAvatar);
+    test('resolve to null when the avatar does not load', async () => {
+        vi.mocked(loadImage).mockResolvedValue(false);
         const getProfilePictureSrc = await freshGetProfilePictureSrc();
 
-        await expect(getProfilePictureSrc()).resolves.toBe(savedAvatar);
+        await expect(getProfilePictureSrc()).resolves.toBeNull();
     });
 
     test('ask once per page load', async () => {
         const getProfilePictureSrc = await freshGetProfilePictureSrc();
 
         expect(getProfilePictureSrc()).toBe(getProfilePictureSrc());
-        expect(loadFirstImage).toHaveBeenCalledTimes(1);
+        expect(loadImage).toHaveBeenCalledTimes(1);
     });
 });

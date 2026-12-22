@@ -1,8 +1,7 @@
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
-    SAVED_AVATAR_SOURCE_URL,
-    SAVED_AVATAR_SRC,
+    LAST_KNOWN_AVATAR_URL,
 } from '../favoriteAnime';
 
 const ANILIST_CDN = 'https://s4.anilist.co/';
@@ -24,17 +23,13 @@ describe('favoriteAnime', () => {
     });
 
     test("load every image from AniList's CDN", () => {
-        expect(SAVED_AVATAR_SOURCE_URL.startsWith(ANILIST_CDN)).toBe(true);
+        expect(LAST_KNOWN_AVATAR_URL.startsWith(ANILIST_CDN)).toBe(true);
         FAVORITE_ANIME_TABS.forEach(({ anime }) => {
             anime.forEach(({ coverUrl, coverUrl2x }) => {
                 expect(coverUrl.startsWith(ANILIST_CDN)).toBe(true);
                 expect(coverUrl2x.startsWith(ANILIST_CDN)).toBe(true);
             });
         });
-    });
-
-    test('bundle a saved copy of the avatar', () => {
-        expect(SAVED_AVATAR_SRC).toMatch(/anilistAvatar\.\w+$/);
     });
 
     test('give every tab a unique anime- id', () => {

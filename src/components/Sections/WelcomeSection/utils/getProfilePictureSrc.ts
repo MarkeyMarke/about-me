@@ -1,5 +1,4 @@
-import { loadFirstImage } from '@/utils/loadFirstImage';
-import savedAvatar from '../images/githubAvatar.png';
+import { loadImage } from '@/utils/loadImage';
 
 // GitHub serves the current avatar at this fixed address, at up to 400px (2x
 // the 200px circle). The address stays the same when the picture changes.
@@ -10,11 +9,12 @@ let src: Promise<string | null> | undefined;
 
 /**
  * Mark's profile picture, for reading with React's `use()`: his live GitHub
- * avatar, else the copy saved in the project, else null. It's loaded once per
- * page load, so every caller shares the same promise, and resolves once the
- * picture has loaded.
+ * avatar, or null if it doesn't load. It's loaded once per page load, so every
+ * caller shares the same promise, and resolves once the picture has loaded.
  */
 export const getProfilePictureSrc = (): Promise<string | null> => {
-    src ??= loadFirstImage([GITHUB_AVATAR_URL, savedAvatar]);
+    src ??= loadImage(GITHUB_AVATAR_URL).then((loaded) =>
+        loaded ? GITHUB_AVATAR_URL : null,
+    );
     return src;
 };

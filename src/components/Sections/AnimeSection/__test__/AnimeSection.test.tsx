@@ -7,15 +7,13 @@ import type { AniListProfile } from '../types';
 import {
     ANIME_STATS_FALLBACK,
     FAVORITE_ANIME_TABS,
-    SAVED_AVATAR_SOURCE_URL,
-    SAVED_AVATAR_SRC,
+    LAST_KNOWN_AVATAR_URL,
 } from '../constants/favoriteAnime';
 
 vi.mock('../utils/useTabsLayout');
-// The first picture tried loads at once; the test environment never loads images
-vi.mock('@/utils/loadFirstImage', () => ({
-    loadFirstImage: (srcs: readonly string[]) =>
-        Promise.resolve(srcs[0] ?? null),
+// Pictures load at once; the test environment never loads images
+vi.mock('@/utils/loadImage', () => ({
+    loadImage: () => Promise.resolve(true),
 }));
 vi.mock('../utils/getAniListProfile', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../utils/getAniListProfile')>()),
@@ -106,19 +104,7 @@ describe('AnimeSection', () => {
         expect(standIn).not.toHaveAttribute('src');
     });
 
-    test('show the saved avatar when AniList has the same one', async () => {
-        answerWith({
-            avatarUrl: SAVED_AVATAR_SOURCE_URL,
-            stats: ANIME_STATS_FALLBACK,
-        });
-        await renderSection();
-
-        expect(
-            screen.getByRole('img', { name: "Mark's AniList avatar" }),
-        ).toHaveAttribute('src', SAVED_AVATAR_SRC);
-    });
-
-    test('show a new avatar from AniList', async () => {
+    test('show the avatar AniList gives', async () => {
         answerWith({
             avatarUrl: 'https://s4.anilist.co/avatar/new.png',
             stats: ANIME_STATS_FALLBACK,
@@ -130,7 +116,7 @@ describe('AnimeSection', () => {
         ).toHaveAttribute('src', 'https://s4.anilist.co/avatar/new.png');
     });
 
-    test('use the saved numbers and avatar when AniList fails', async () => {
+    test('use the saved numbers and last known avatar when AniList fails', async () => {
         answerWith(null);
         await renderSection();
 
@@ -139,12 +125,12 @@ describe('AnimeSection', () => {
         );
         expect(
             screen.getByRole('img', { name: "Mark's AniList avatar" }),
-        ).toHaveAttribute('src', SAVED_AVATAR_SRC);
+        ).toHaveAttribute('src', LAST_KNOWN_AVATAR_URL);
     });
 
     test('show the statistics in the paragraph', async () => {
         answerWith({
-            avatarUrl: SAVED_AVATAR_SOURCE_URL,
+            avatarUrl: LAST_KNOWN_AVATAR_URL,
             stats: {
                 count: 1234,
                 episodesWatched: 12345,

@@ -1,8 +1,5 @@
-import { loadFirstImage } from '@/utils/loadFirstImage';
-import {
-    SAVED_AVATAR_SOURCE_URL,
-    SAVED_AVATAR_SRC,
-} from '../constants/favoriteAnime';
+import { loadImage } from '@/utils/loadImage';
+import { LAST_KNOWN_AVATAR_URL } from '../constants/favoriteAnime';
 import type { AniListProfile } from '../types';
 
 // One answer per AniList request, so use() gets the same promise every render
@@ -14,18 +11,16 @@ const avatarSrcs = new WeakMap<
 const chooseAvatarSrc = async (
     profile: Promise<AniListProfile | null>,
 ): Promise<string | null> => {
-    const liveUrl = (await profile)?.avatarUrl;
-    // The live avatar only needs loading when it differs from the saved copy
-    const isNew = liveUrl !== undefined && liveUrl !== SAVED_AVATAR_SOURCE_URL;
-    return loadFirstImage(
-        isNew ? [liveUrl, SAVED_AVATAR_SRC] : [SAVED_AVATAR_SRC],
-    );
+    // When AniList's API doesn't answer, its image server can often still
+    // serve the avatar from its last known address
+    const src = (await profile)?.avatarUrl ?? LAST_KNOWN_AVATAR_URL;
+    return (await loadImage(src)) ? src : null;
 };
 
 /**
- * The avatar picture to show, for reading with React's `use()`: the live
- * avatar if it changed since the saved copy was made and it loads, else the
- * saved copy, else null. It resolves once the chosen picture has loaded.
+ * The avatar picture to show, for reading with React's `use()`: the address
+ * AniList gives, or the last known one if AniList doesn't answer, or null if
+ * the picture doesn't load. It resolves once the picture has loaded.
  */
 export const getAvatarSrc = (
     profile: Promise<AniListProfile | null>,

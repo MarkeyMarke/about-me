@@ -1,12 +1,9 @@
-import { loadFirstImage } from '@/utils/loadFirstImage';
-import {
-    SAVED_AVATAR_SOURCE_URL,
-    SAVED_AVATAR_SRC,
-} from '../../constants/favoriteAnime';
+import { loadImage } from '@/utils/loadImage';
+import { LAST_KNOWN_AVATAR_URL } from '../../constants/favoriteAnime';
 import type { AniListProfile } from '../../types';
 import { getAvatarSrc } from '../getAvatarSrc';
 
-vi.mock('@/utils/loadFirstImage');
+vi.mock('@/utils/loadImage');
 
 const NEW_AVATAR = 'https://s4.anilist.co/avatar/new.png';
 const stats = { count: 900, episodesWatched: 10000, minutesWatched: 250000 };
@@ -16,37 +13,26 @@ const answer = (avatarUrl: string): Promise<AniListProfile | null> =>
 
 describe('getAvatarSrc', () => {
     beforeEach(() => {
-        vi.mocked(loadFirstImage).mockImplementation((srcs) =>
-            Promise.resolve(srcs[0] ?? null),
-        );
+        vi.mocked(loadImage).mockReset();
+        vi.mocked(loadImage).mockResolvedValue(true);
     });
 
-    test('try a new avatar from AniList before the saved copy', async () => {
+    test('show the avatar AniList gives', async () => {
         await expect(getAvatarSrc(answer(NEW_AVATAR))).resolves.toBe(
             NEW_AVATAR,
         );
-        expect(loadFirstImage).toHaveBeenCalledWith([
-            NEW_AVATAR,
-            SAVED_AVATAR_SRC,
-        ]);
+        expect(loadImage).toHaveBeenCalledWith(NEW_AVATAR);
     });
 
-    test('use only the saved copy when AniList has the same avatar', async () => {
-        await expect(
-            getAvatarSrc(answer(SAVED_AVATAR_SOURCE_URL)),
-        ).resolves.toBe(SAVED_AVATAR_SRC);
-        expect(loadFirstImage).toHaveBeenCalledWith([SAVED_AVATAR_SRC]);
-    });
-
-    test('use only the saved copy when AniList fails', async () => {
+    test('show the last known avatar when AniList fails', async () => {
         await expect(getAvatarSrc(Promise.resolve(null))).resolves.toBe(
-            SAVED_AVATAR_SRC,
+            LAST_KNOWN_AVATAR_URL,
         );
-        expect(loadFirstImage).toHaveBeenCalledWith([SAVED_AVATAR_SRC]);
+        expect(loadImage).toHaveBeenCalledWith(LAST_KNOWN_AVATAR_URL);
     });
 
-    test('give up when no picture loads', async () => {
-        vi.mocked(loadFirstImage).mockResolvedValue(null);
+    test('give up when the picture does not load', async () => {
+        vi.mocked(loadImage).mockResolvedValue(false);
 
         await expect(getAvatarSrc(answer(NEW_AVATAR))).resolves.toBeNull();
     });

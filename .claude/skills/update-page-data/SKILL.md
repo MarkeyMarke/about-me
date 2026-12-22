@@ -1,6 +1,6 @@
 ---
 name: update-page-data
-description: Use when Mark asks to update, refresh or change the page's data - his GitHub profile picture, favorite anime, AniList avatar or statistics, Steam avatar, favorite games, work experience, education, skills or the quotes for the quote of the day - or asks what anime or quotes to add.
+description: Use when Mark asks to update, refresh or change the page's data - favorite anime, AniList avatar or statistics, Steam avatar, favorite games, work experience, education, skills or the quotes for the quote of the day - or asks what anime or quotes to add.
 ---
 
 # Updating the page's data
@@ -9,17 +9,9 @@ The page's content lives in the `constants/` folder of the section that shows it
 
 Run any throwaway fetch or calculation in your scratchpad, never in the repo.
 
-## Profile picture
-
-**File:** `src/components/Sections/WelcomeSection/images/githubAvatar.png` (the saved fallback; the page loads the live picture itself)
-
-**Source:** Mark's GitHub avatar, `https://avatars.githubusercontent.com/u/32396474?v=4&s=400` (the same address as `GITHUB_AVATAR_URL` in `src/components/Sections/WelcomeSection/utils/getProfilePictureSrc.ts`). The address never changes when the picture does, so there's nothing to record besides the file.
-
-**Steps:** download that address over `src/components/Sections/WelcomeSection/images/githubAvatar.png` and look at it. GitHub serves PNG; if the response's `Content-Type` is another image type, save it with that extension instead, delete the `.png`, and update the import in `getProfilePictureSrc.ts`.
-
 ## Anime
 
-**Files:** `src/components/Sections/AnimeSection/constants/favoriteAnime.ts`, `src/components/Sections/AnimeSection/images/anilistAvatar.<type>`
+**File:** `src/components/Sections/AnimeSection/constants/favoriteAnime.ts`
 
 **Every anime update is a full rebuild**, even for one swapped pick: query AniList fresh and recompute the whole file from the current picks (the cards in the file, plus Mark's changes). Scores, cover addresses (they're hashed and change when AniList replaces a cover), card order, tab order, statistics and the avatar can all have changed since the last update, and a partial edit leaves them stale or broken.
 
@@ -94,7 +86,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 **Statistics fallback:** `ANIME_STATS_FALLBACK` = `User.statistics.anime` (`count`, `episodesWatched`, `minutesWatched`). The page shows live numbers; these only show when AniList fails.
 
-**Avatar:** if `User.avatar.large` differs from `SAVED_AVATAR_SOURCE_URL`, download it to `src/components/Sections/AnimeSection/images/anilistAvatar.<ext>` (extension from the URL; check the response is an image), point the `savedAvatar` import at it, set `SAVED_AVATAR_SOURCE_URL` to that URL, and delete any older `anilistAvatar.*` of another type.
+**Avatar:** set `LAST_KNOWN_AVATAR_URL` to `User.avatar.large`. The page loads the live address itself; this one only shows when AniList's API doesn't answer.
 
 **Suggesting anime to add:** shows scored 90 or more, not adult, and not a picked show or part of a picked show's series (same `SEQUEL`/`PREQUEL` chain), by score then popularity. Show their title, score and genres.
 
@@ -162,7 +154,7 @@ Adding or removing a quote reshuffles the daily order for everyone (the order is
 
 ## Not covered
 
-The About Me text and contact links live in the Welcome section's component and rarely change. Edit them there if Mark asks.
+The profile picture at the top is Mark's live GitHub avatar, with no copy in the project, so there's nothing to update. The About Me text and contact links live in the Welcome section's component and rarely change. Edit them there if Mark asks.
 
 ## Checks after any update
 
