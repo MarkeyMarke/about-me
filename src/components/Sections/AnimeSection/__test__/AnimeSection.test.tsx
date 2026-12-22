@@ -186,7 +186,7 @@ describe('AnimeSection', () => {
         expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
 
         const panel = screen.getByRole('tabpanel');
-        expect(within(panel).getAllByRole('listitem')).toHaveLength(10);
+        expect(within(panel).getAllByRole('gridcell')).toHaveLength(10);
         const [firstAnime] = firstTab.anime;
         expect(within(panel).getAllByRole('link')[0]).toHaveAccessibleName(
             `${firstAnime?.title ?? ''} on AniList (opens in a new tab)`,
@@ -209,8 +209,8 @@ describe('AnimeSection', () => {
             fourthTab.id,
         );
 
-        const list = screen.getByRole('list', { name: fourthTab.label });
-        expect(within(list).getAllByRole('listitem')).toHaveLength(10);
+        const grid = screen.getByRole('grid', { name: fourthTab.label });
+        expect(within(grid).getAllByRole('gridcell')).toHaveLength(10);
     });
 
     test('keep the chosen genre when the layout changes', async () => {
@@ -226,7 +226,7 @@ describe('AnimeSection', () => {
             thirdTab.id,
         );
         expect(
-            screen.getByRole('list', { name: thirdTab.label }),
+            screen.getByRole('grid', { name: thirdTab.label }),
         ).toBeInTheDocument();
     });
 
@@ -264,7 +264,7 @@ describe('AnimeSection', () => {
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         await renderSection();
         const [, secondCard] = within(
-            screen.getByRole('list', { name: firstTab.label }),
+            screen.getByRole('grid', { name: firstTab.label }),
         ).getAllByRole('link');
         secondCard?.focus();
 
@@ -274,7 +274,7 @@ describe('AnimeSection', () => {
         );
 
         const [firstCard] = within(
-            screen.getByRole('list', { name: thirdTab.label }),
+            screen.getByRole('grid', { name: thirdTab.label }),
         ).getAllByRole('link');
         expect(firstCard).toHaveAttribute('tabindex', '0');
     });

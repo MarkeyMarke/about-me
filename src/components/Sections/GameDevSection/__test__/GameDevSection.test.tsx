@@ -37,12 +37,14 @@ describe('GameDevSection', () => {
             screen.getByRole('heading', { name: 'Favorite Games' }),
         ).toBeInTheDocument();
 
-        const items = within(screen.getByRole('list')).getAllByRole('listitem');
-        expect(items).toHaveLength(FAVORITE_GAMES.length);
+        const cells = within(
+            screen.getByRole('grid', { name: 'Favorite games' }),
+        ).getAllByRole('gridcell');
+        expect(cells).toHaveLength(FAVORITE_GAMES.length);
 
         FAVORITE_GAMES.forEach(({ title, siteName, href }, index) => {
             expect(
-                within(items[index] as HTMLElement).getByRole('link', {
+                within(cells[index] as HTMLElement).getByRole('link', {
                     name: `${title} on ${siteName} (opens in a new tab)`,
                 }),
             ).toHaveAttribute('href', href);
