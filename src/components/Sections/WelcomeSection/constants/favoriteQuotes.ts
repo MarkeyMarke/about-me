@@ -5,13 +5,19 @@ import type { FavoriteQuote } from '../types';
 /*
     Quotes for the quote of the day, from anime and games Mark likes.
     To add one: keep it SFW, within the length caps in
-    __test__/favoriteQuotes.test.ts, and at most two per work.
+    __test__/favoriteQuotes.test.ts, and at most three per work.
     Leave out lines that could read, out of context, like Mark's own mean or
     selfish view. Adding or removing a quote reshuffles the daily order.
 */
 export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
     {
         text: 'Youth is a lie, and it is evil.',
+        character: 'Hachiman Hikigaya',
+        work: 'My Teen Romantic Comedy SNAFU',
+        href: getAniListAnimeUrl(20698),
+    },
+    {
+        text: 'If the truth is a cruel mistress, then a lie must be a nice girl.',
         character: 'Hachiman Hikigaya',
         work: 'My Teen Romantic Comedy SNAFU',
         href: getAniListAnimeUrl(20698),
@@ -29,10 +35,28 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(9253),
     },
     {
+        text: 'El Psy Kongroo.',
+        character: 'Rintaro Okabe',
+        work: 'Steins;Gate',
+        href: getAniListAnimeUrl(9253),
+    },
+    {
         text: "I don't know everything. I only know what I know.",
         character: 'Tsubasa Hanekawa',
         work: 'Monogatari Series',
         href: getAniListAnimeUrl(17074),
+    },
+    {
+        text: "It's difficult to change the world on your own, but twisting it a little might not be all that hard.",
+        character: 'Shinobu Oshino',
+        work: 'Monogatari Series',
+        href: getAniListAnimeUrl(5081),
+    },
+    {
+        text: 'Did you know every time you sigh, a little bit of happiness escapes?',
+        character: 'Hitagi Senjougahara',
+        work: 'Monogatari Series',
+        href: getAniListAnimeUrl(5081),
     },
     {
         text: "You should enjoy the little detours to the fullest. Because that's where you'll find the things more important than what you want.",
@@ -47,16 +71,34 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(106625),
     },
     {
-        text: "When things go south, it's okay to run away!",
-        character: 'Reigen Arataka',
-        work: 'Mob Psycho 100',
-        href: getAniListAnimeUrl(101338),
+        text: "Because people don't have wings, we look for ways to fly.",
+        character: 'Ikkei Ukai',
+        work: 'Haikyu!!',
+        href: getAniListAnimeUrl(20992),
+    },
+    {
+        text: "Don't you dare look down! Volleyball is a sport where you're always looking up!",
+        character: 'Keishin Ukai',
+        work: 'Haikyu!!',
+        href: getAniListAnimeUrl(20464),
     },
     {
         text: 'A true warrior needs no sword.',
         character: 'Thors',
         work: 'Vinland Saga',
         href: getAniListAnimeUrl(101348),
+    },
+    {
+        text: "You don't have enemies. The truth is that nobody has them.",
+        character: 'Thors',
+        work: 'Vinland Saga',
+        href: getAniListAnimeUrl(101348),
+    },
+    {
+        text: "If you're empty, then you can fit anything inside you.",
+        character: 'Sverkel',
+        work: 'Vinland Saga',
+        href: getAniListAnimeUrl(136430),
     },
     {
         text: 'Throughout heaven and earth, I alone am the honored one.',
@@ -77,6 +119,12 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(16498),
     },
     {
+        text: "Someone who can't sacrifice anything, can't ever change anything.",
+        character: 'Armin Arlert',
+        work: 'Attack on Titan',
+        href: getAniListAnimeUrl(16498),
+    },
+    {
         text: 'Explosion!',
         character: 'Megumin',
         work: 'KonoSuba',
@@ -89,7 +137,25 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(1575),
     },
     {
+        text: 'False tears can only hurt others. False smiles can only hurt yourself.',
+        character: 'C.C.',
+        work: 'Code Geass',
+        href: getAniListAnimeUrl(1575),
+    },
+    {
+        text: 'The world has to change, so I will change it.',
+        character: 'Lelouch Lamperouge',
+        work: 'Code Geass',
+        href: getAniListAnimeUrl(2904),
+    },
+    {
         text: 'I am justice!',
+        character: 'Light Yagami',
+        work: 'Death Note',
+        href: getAniListAnimeUrl(1535),
+    },
+    {
+        text: "I'll take a potato chip... and eat it!",
         character: 'Light Yagami',
         work: 'Death Note',
         href: getAniListAnimeUrl(1535),
@@ -101,22 +167,22 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(154587),
     },
     {
+        text: "It's not a bad thing to be afraid. My fears have brought me this far.",
+        character: 'Eisen',
+        work: "Frieren: Beyond Journey's End",
+        href: getAniListAnimeUrl(154587),
+    },
+    {
         text: "Wherever you are in the world, I'll search for you.",
         character: 'Taki Tachibana',
         work: 'Your Name.',
         href: getAniListAnimeUrl(21519),
     },
     {
-        text: "I wanted to tell you... that I'm sorry. For everything.",
-        character: 'Shoya Ishida',
-        work: 'A Silent Voice',
-        href: getAniListAnimeUrl(20954),
-    },
-    {
-        text: "I don't like expending more effort than I have to.",
-        character: 'Kiyotaka Ayanokōji',
-        work: 'Classroom of the Elite',
-        href: getAniListAnimeUrl(98659),
+        text: 'Treasure the experience. Dreams fade away after you wake up.',
+        character: 'Hitoha Miyamizu',
+        work: 'Your Name.',
+        href: getAniListAnimeUrl(21519),
     },
     {
         text: 'Being alone is not synonymous with being lonely.',
@@ -125,10 +191,46 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getAniListAnimeUrl(98659),
     },
     {
-        text: 'Honor died on the beach.',
-        character: 'Jin Sakai',
-        work: 'Ghost of Tsushima',
-        href: getSteamStoreUrl(2215430),
+        text: 'Not everyone who works hard is rewarded. However, all those who succeed have worked hard.',
+        character: 'Genji Kamogawa',
+        work: 'Hajime no Ippo',
+        href: getAniListAnimeUrl(263),
+    },
+    {
+        text: "If someone ever tells me it's a mistake to have hope, well then, I'll just tell them they're wrong.",
+        character: 'Madoka Kaname',
+        work: 'Puella Magi Madoka Magica',
+        href: getAniListAnimeUrl(9756),
+    },
+    {
+        text: "You can never have too much happiness. If there's so much it overflows, you can share it, you know.",
+        character: 'Subaru Natsuki',
+        work: 'Re:Zero',
+        href: getAniListAnimeUrl(21355),
+    },
+    {
+        text: 'Courage is to look your fear in the eye and know that it has no dominion over you!',
+        character: 'Will Zeppeli',
+        work: "JoJo's Bizarre Adventure",
+        href: getAniListAnimeUrl(14719),
+    },
+    {
+        text: "Hey, you can make all the excuses you want, but you're the one who decided how to live your life.",
+        character: 'Mugen',
+        work: 'Samurai Champloo',
+        href: getAniListAnimeUrl(205),
+    },
+    {
+        text: 'No matter who you were before, how you look right now is who you are.',
+        character: 'Sakuta Azusagawa',
+        work: 'Rascal Does Not Dream',
+        href: getAniListAnimeUrl(101291),
+    },
+    {
+        text: 'I want you more than any blue sky.',
+        character: 'Hodaka Morishima',
+        work: 'Weathering With You',
+        href: getAniListAnimeUrl(106286),
     },
     {
         text: 'Had to be me. Someone else might have gotten it wrong.',
@@ -143,13 +245,43 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getSteamStoreUrl(1174180),
     },
     {
+        text: 'Be loyal to what matters.',
+        character: 'Arthur Morgan',
+        work: 'Red Dead Redemption 2',
+        href: getSteamStoreUrl(1174180),
+    },
+    {
+        text: 'Take a gamble that love exists, and do a loving act.',
+        character: 'Sister Calderón',
+        work: 'Red Dead Redemption 2',
+        href: getSteamStoreUrl(1174180),
+    },
+    {
         text: 'I used to be an adventurer like you, then I took an arrow in the knee.',
         character: 'Guard',
         work: 'The Elder Scrolls V: Skyrim',
         href: getSteamStoreUrl(489830),
     },
     {
+        text: 'What is better? To be born good, or to overcome your evil nature through great effort?',
+        character: 'Paarthurnax',
+        work: 'The Elder Scrolls V: Skyrim',
+        href: getSteamStoreUrl(489830),
+    },
+    {
+        text: "Hey, you. You're finally awake.",
+        character: 'Ralof',
+        work: 'The Elder Scrolls V: Skyrim',
+        href: getSteamStoreUrl(489830),
+    },
+    {
         text: 'War. War never changes.',
+        character: 'Sole Survivor',
+        work: 'Fallout 4',
+        href: getSteamStoreUrl(377160),
+    },
+    {
+        text: "Everything can change in an instant, whether or not you're ready.",
         character: 'Sole Survivor',
         work: 'Fallout 4',
         href: getSteamStoreUrl(377160),
@@ -161,13 +293,25 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         href: getSteamStoreUrl(1903340),
     },
     {
-        text: 'Looking cool, Joker!',
-        character: 'Morgana',
-        work: 'Persona 5 Royal',
-        href: getSteamStoreUrl(1687950),
+        text: 'When one falls, we continue.',
+        character: 'Lune',
+        work: 'Clair Obscur: Expedition 33',
+        href: getSteamStoreUrl(1903340),
     },
     {
         text: 'Apathy is death.',
+        character: 'Kreia',
+        work: 'Star Wars: Knights of the Old Republic II',
+        href: getSteamStoreUrl(208580),
+    },
+    {
+        text: 'I am but a mirror whose only purpose is to show you what your eyes cannot yet see.',
+        character: 'Kreia',
+        work: 'Star Wars: Knights of the Old Republic II',
+        href: getSteamStoreUrl(208580),
+    },
+    {
+        text: 'Learn from me, my mistakes, and use that knowledge to become greater than I.',
         character: 'Kreia',
         work: 'Star Wars: Knights of the Old Republic II',
         href: getSteamStoreUrl(208580),
@@ -177,5 +321,53 @@ export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
         character: 'Geralt of Rivia',
         work: 'The Witcher 3: Wild Hunt',
         href: getSteamStoreUrl(292030),
+    },
+    {
+        text: 'You twine your life around the people you love. And when they are gone, you grow around their absence instead.',
+        character: 'Jaheira',
+        work: "Baldur's Gate 3",
+        href: getSteamStoreUrl(1086940),
+    },
+    {
+        text: 'In war, victory. In peace, vigilance. In death, sacrifice.',
+        character: 'Grey Wardens',
+        work: 'Dragon Age: Origins',
+        href: getSteamStoreUrl(47810),
+    },
+    {
+        text: 'Have you ever licked a lamppost in winter?',
+        character: 'Alistair',
+        work: 'Dragon Age: Origins',
+        href: getSteamStoreUrl(47810),
+    },
+    {
+        text: 'What is free often proves most costly.',
+        character: 'Goro Takemura',
+        work: 'Cyberpunk 2077',
+        href: getSteamStoreUrl(1091500),
+    },
+    {
+        text: "This city's always got a promise for you. Might be a lie, an illusion, but it's there... just around the corner — and it keeps you going.",
+        character: 'V',
+        work: 'Cyberpunk 2077',
+        href: getSteamStoreUrl(1091500),
+    },
+    {
+        text: "I'm Commander Shepard and this is my favorite store on the Citadel.",
+        character: 'Commander Shepard',
+        work: 'Mass Effect 2',
+        href: getSteamStoreUrl(24980),
+    },
+    {
+        text: "They tell me it's a suicide mission. I intend to prove them wrong.",
+        character: 'Commander Shepard',
+        work: 'Mass Effect 2',
+        href: getSteamStoreUrl(24980),
+    },
+    {
+        text: 'Does this unit have a soul?',
+        character: 'Legion',
+        work: 'Mass Effect 2',
+        href: getSteamStoreUrl(24980),
     },
 ];

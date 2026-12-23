@@ -35,11 +35,11 @@ export function WelcomeSection({ sectionRef }: WelcomeSectionProps) {
                 <QuoteOfTheDay quotes={FAVORITE_QUOTES} />
             </div>
             <Paragraph title="About Me" headingLevel={2}>
-                I&#39;m a web developer at work but also a game development
-                enthusiast at home. I am passionate about building applications
-                with responsive UI, accessibility, and a seamless flow in UX. I
-                believe in strong communication and leadership with a
-                growth-oriented mindset.
+                I&#39;m a web developer by day and a game development enthusiast
+                by night. I care about building apps that look right on any
+                screen, work for everyone, and feel effortless to use. I believe
+                good software comes from clear communication, strong leadership,
+                and a team that never stops learning.
             </Paragraph>
             <div className={styles.welcomePageSectionIconButtons}>
                 <IconButton
