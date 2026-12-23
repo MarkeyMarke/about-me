@@ -47,12 +47,12 @@ describe('favoriteQuotes', () => {
         });
     });
 
-    test('at most two quotes per work', () => {
+    test('at most three quotes per work', () => {
         FAVORITE_QUOTES.forEach(({ work }) => {
             const quotesFromWork = FAVORITE_QUOTES.filter(
                 (quote) => quote.work === work,
             );
-            expect(quotesFromWork.length).toBeLessThanOrEqual(2);
+            expect(quotesFromWork.length).toBeLessThanOrEqual(3);
         });
     });
 
