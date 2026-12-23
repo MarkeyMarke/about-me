@@ -49,23 +49,20 @@ export function DNDSection({ sectionRef }: DNDSectionProps) {
                 </div>
                 <div className={styles.description}>
                     <Paragraph title="Why I Play D&D">
-                        I share just as much passion for D&D (Dungeons and
-                        Dragons) as I do for software development. I own nearly
-                        every sourcebook in {dndBeyondLink} and have been
-                        playing with the same group since 2018. Currently, we
-                        play digitally on a virtual tabletop like{' '}
-                        {foundryVTTLink} along with 100+ mods that run in
-                        JavaScript. Rather than hosting the game on my computer,
-                        we use a hosting provider like {theForgeLink}.
-                        {lineBreak}I am the current dungeon master of the group,
-                        meaning that I am in charge of setting up the D&D
-                        campaign. This includes things like running a server,
-                        planning adventures, and implementing features on the
-                        virtual tabletop. Such a position has taught me the
-                        importance of leadership, communication, and being a
-                        team player. Being a dungeon master has also served my
-                        itch for game development with all the digital aspects
-                        of working in Foundry VTT.
+                        I&#39;m as passionate about Dungeons & Dragons as I am
+                        about software development. I&#39;ve been playing with
+                        the same group since 2018, and I own nearly every
+                        sourcebook on {dndBeyondLink}. These days we play online
+                        in {foundryVTTLink}, a virtual tabletop, with more than
+                        100 JavaScript mods. {theForgeLink} hosts our game, so I
+                        don&#39;t have to run it from my own computer.
+                        {lineBreak}I&#39;m also the group&#39;s dungeon master,
+                        which means I run the campaign: planning the adventures,
+                        managing the server, and adding features to our virtual
+                        tabletop. It has taught me a lot about leadership,
+                        communication, and being a team player. It also
+                        scratches my game development itch, since so much of the
+                        work happens inside Foundry VTT.
                     </Paragraph>
                 </div>
             </div>
