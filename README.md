@@ -27,7 +27,7 @@ npm start
 | `npm run lint:styles`  | Lints the SCSS files with Stylelint                                                                                |
 | `npm run lint:unused`  | Finds unused files, exports and dependencies with knip                                                             |
 | `npm run format:check` | Checks that the SCSS, Markdown, workflow and `index.html` files are formatted with Prettier, without changing them |
-| `npm run format:fix`   | Formats those files with Prettier                                                                                  |
+| `npm run format:fix`   | Formats those files, and the `.ts`, `.tsx` and `.js` files, with Prettier                                          |
 | `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                |
 | `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                               |
 | `npm run build`        | Type-checks, then builds the production site into `build/`                                                         |
