@@ -25,14 +25,11 @@ export function PageSection({
 
     return (
         <section
+            id={scrollSpyId}
             className={cn(styles.pageSection, className)}
             ref={sectionRef}
             aria-labelledby={headingId}
         >
-            <span
-                className={styles.pageSectionScrollSpyMarker}
-                id={scrollSpyId}
-            />
             <Heading id={headingId} className={styles.pageSectionTitle}>
                 {title}
             </Heading>
