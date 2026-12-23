@@ -8,7 +8,6 @@
 @use 'src/constants/scss/currentSection';
 
 $title-size: primitives.$font-size-30;
-$wallpaper-toggle-size: primitives.$font-size-20;
 // The menu's close X
 $close-size: 1.25rem;
 // The line under the menu's header
@@ -53,16 +52,8 @@ $item-divider-end: 20px;
         }
     }
 
-    .wallpaper-toggle {
-        right: 0;
-
-        svg {
-            font-size: $wallpaper-toggle-size;
-        }
-    }
-
     .nav-title {
-        // Room for a button on both sides, so the centred name never
+        // Room for the menu button on both sides, so the centred name never
         // slides under it, even with wider text spacing
         padding: 10px dimensions.$hamburger-nav-height;
         display: flex;
@@ -130,8 +121,20 @@ $item-divider-end: 20px;
     }
 
     .menu-body {
+        display: flex;
+        flex-direction: column;
         background-color: colors.$surface;
         padding: 0;
+
+        .wallpaper-toggle {
+            // At the bottom of the menu, away from the section links
+            margin: auto auto 20px;
+        }
+
+        nav {
+            flex-shrink: 0;
+            margin-bottom: 20px;
+        }
 
         .navigation-item {
             position: relative;

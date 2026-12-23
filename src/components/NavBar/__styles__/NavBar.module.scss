@@ -77,26 +77,5 @@ $title-size: primitives.$font-size-40;
     .wallpaper-toggle {
         // Pushed to the bottom of the nav, away from the section links
         margin-top: auto;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 0 20px;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        color: colors.$on-surface;
-        background-color: colors.$surface-inset;
-        transition: background-color 0.3s;
-
-        @include focus.ring;
-
-        &:hover,
-        &:focus-visible {
-            background-color: colors.$hover-background;
-        }
-
-        @include pressed.pressed;
     }
 }

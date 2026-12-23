@@ -162,12 +162,6 @@ export function HamburgerNavBar({
                         <span>Casapao</span>
                     </div>
                 </div>
-                <WallpaperToggle
-                    isPaused={isWallpaperPaused}
-                    onToggle={onWallpaperToggle}
-                    className={styles.wallpaperToggle}
-                    isIconOnly
-                />
             </header>
             <SideDrawer
                 id={menuId}
@@ -192,6 +186,11 @@ export function HamburgerNavBar({
                         />
                     ))}
                 </nav>
+                <WallpaperToggle
+                    isPaused={isWallpaperPaused}
+                    onToggle={onWallpaperToggle}
+                    className={styles.wallpaperToggle}
+                />
             </SideDrawer>
         </>
     );

@@ -29,6 +29,12 @@ describe('NavBar', () => {
         vi.mocked(useIsDeviceNarrower).mockReturnValue(isNarrow);
         const { rerender } = render(<TestNavBar />);
 
+        // On narrow devices the button is in the menu, which stays open
+        if (isNarrow) {
+            await userEvent.click(
+                screen.getByRole('button', { name: 'Open navigation menu' }),
+            );
+        }
         await userEvent.click(
             screen.getByRole('button', { name: 'Pause background' }),
         );

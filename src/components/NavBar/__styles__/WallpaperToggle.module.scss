@@ -1,0 +1,37 @@
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
+
+// Wide enough for the longer label ("Pause background"), so the button keeps
+// its size when the label changes
+$min-width: 208px;
+
+.wallpaper-toggle {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: $min-width;
+    min-height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: colors.$on-surface;
+    background-color: colors.$surface-inset;
+    transition: background-color 0.3s;
+
+    // One width for both icons, so the label stays put too
+    svg {
+        width: 1.25em;
+    }
+
+    @include focus.ring;
+
+    &:hover,
+    &:focus-visible {
+        background-color: colors.$hover-background;
+    }
+
+    @include pressed.pressed;
+}

@@ -1,14 +1,14 @@
+import cn from 'classnames';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPause } from '@fortawesome/free-solid-svg-icons/faPause';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
+import styles from './__styles__/WallpaperToggle.module.scss';
 
 interface WallpaperToggleProps {
     isPaused: boolean;
     onToggle: () => void;
-    /** Styles come from the nav that shows the button */
+    /** Places the button in the nav that shows it */
     className?: string;
-    /** Shows only the icon, and keeps the label for screen readers */
-    isIconOnly?: boolean;
 }
 
 /** Pauses or plays the moving circles behind the page. */
@@ -16,19 +16,15 @@ export function WallpaperToggle({
     isPaused,
     onToggle,
     className,
-    isIconOnly = false,
 }: WallpaperToggleProps) {
-    const label = isPaused ? 'Play background' : 'Pause background';
-
     return (
         <button
             type="button"
-            className={className}
-            aria-label={isIconOnly ? label : undefined}
+            className={cn(styles.wallpaperToggle, className)}
             onClick={onToggle}
         >
             <FontAwesomeIcon icon={isPaused ? faPlay : faPause} />
-            {!isIconOnly && <span>{label}</span>}
+            <span>{isPaused ? 'Play background' : 'Pause background'}</span>
         </button>
     );
 }
