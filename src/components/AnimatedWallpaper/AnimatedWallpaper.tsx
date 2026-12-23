@@ -1,9 +1,18 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import cn from 'classnames';
 import { getRandomColor } from './utils/getRandomColor';
 import { getRandomRadius } from './utils/getRandomRadius';
 import { getRandomCoords } from './utils/getRandomCoords';
 import { MovingCircle } from './MovingCircle';
 import styles from './__styles__/AnimatedWallpaper.module.scss';
+
+const CIRCLE_COUNT = 20;
+// How long a circle's drift takes, matching the animation in the styles
+const DRIFT_SECONDS = 20;
+
+/** Spreads the circles over the drift, so all of them already show. */
+const getMidDriftDelay = (index: number): number =>
+    (-DRIFT_SECONDS * (index + 1)) / (CIRCLE_COUNT + 1);
 
 const changePosition = (event: AnimationEvent) => {
     const circle = event.target;
@@ -17,6 +26,10 @@ const changePosition = (event: AnimationEvent) => {
     });
     circle.style.backgroundColor = getRandomColor();
     circle.style.height = getRandomRadius();
+    // A circle that started partway through does its next drift in full
+    if (parseFloat(circle.style.animationDelay) < 0) {
+        circle.style.animationDelay = '0s';
+    }
 
     // A trick learned from https://kirupa.com/animations/restarting_css_animations.htm
     circle.style.animationName = 'none';
@@ -40,20 +53,30 @@ function useMovingCircles(containerRef: RefObject<HTMLElement | null>) {
     }, [containerRef]);
 }
 
-export function AnimatedWallpaper() {
+interface AnimatedWallpaperProps {
+    isPaused: boolean;
+}
+
+export function AnimatedWallpaper({ isPaused }: AnimatedWallpaperProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+    // Circles normally appear one by one. Paused from the start, they never
+    // would, leaving the wallpaper empty.
+    const [hasStartedPaused] = useState(isPaused);
     useMovingCircles(containerRef);
     return (
         // Decoration only, so screen readers skip it. With no role or name to
         // find it by, tests use the test ids.
         <div
-            className={styles.wallpaper}
+            className={cn(styles.wallpaper, isPaused && styles.paused)}
             ref={containerRef}
             aria-hidden="true"
             data-testid="wallpaper"
         >
-            {[...Array(20).keys()].map((key) => (
-                <MovingCircle spawnDelay={key} key={key} />
+            {[...Array(CIRCLE_COUNT).keys()].map((key) => (
+                <MovingCircle
+                    spawnDelay={hasStartedPaused ? getMidDriftDelay(key) : key}
+                    key={key}
+                />
             ))}
         </div>
     );
