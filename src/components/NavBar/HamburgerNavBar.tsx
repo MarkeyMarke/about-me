@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLaptopCode } from '@fortawesome/free-solid-svg-icons/faLaptopCode';
 import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
@@ -8,6 +8,111 @@ import { SideDrawer } from './SideDrawer';
 import styles from './__styles__/HamburgerNavBar.module.scss';
 
 const sectionDataValues = Object.values(sectionData);
+
+const SWIPE_MIN_DISTANCE_PX = 60;
+// How many times further sideways than up or down a swipe has to go
+const SWIPE_MIN_SIDEWAYS_RATIO = 2;
+// Slower than this is a drag, like selecting text
+const SWIPE_MAX_DURATION_MS = 500;
+// Phones use swipes from the screen's edges to go back or forward a page
+const SCREEN_EDGE_WIDTH_PX = 30;
+
+/** Whether the element, or anything around it, can scroll sideways. */
+const isInSidewaysScroller = (target: EventTarget | null): boolean => {
+    let element = target instanceof Element ? target : null;
+    while (element) {
+        if (
+            element.scrollWidth > element.clientWidth &&
+            /auto|scroll/.test(getComputedStyle(element).overflowX)
+        ) {
+            return true;
+        }
+        element = element.parentElement;
+    }
+    return false;
+};
+
+interface SwipeHandlers {
+    onSwipeLeft: () => void;
+    onSwipeRight: () => void;
+}
+
+/**
+ * Listens for quick one-finger sideways swipes anywhere on the page. Leaves
+ * out touches that already mean something else: scrolling, pinching, panning
+ * a zoomed-in page, and the phone's own back and forward swipes.
+ */
+function usePageSwipe({ onSwipeLeft, onSwipeRight }: SwipeHandlers) {
+    // Always calls the latest handlers, without re-running the effect below
+    const handleSwipe = useEffectEvent((distanceX: number) => {
+        if (distanceX > 0) {
+            onSwipeRight();
+        } else {
+            onSwipeLeft();
+        }
+    });
+
+    useEffect(() => {
+        let start: { x: number; y: number; time: number } | null = null;
+
+        const handleTouchStart = ({ touches, target }: TouchEvent) => {
+            start = null;
+            const [touch] = touches;
+            const isZoomedIn = (window.visualViewport?.scale ?? 1) > 1;
+            if (!touch || touches.length > 1 || isZoomedIn) {
+                return;
+            }
+            const { clientX, clientY } = touch;
+            const isAtScreenEdge =
+                clientX < SCREEN_EDGE_WIDTH_PX ||
+                clientX > window.innerWidth - SCREEN_EDGE_WIDTH_PX;
+            if (!isAtScreenEdge && !isInSidewaysScroller(target)) {
+                start = { x: clientX, y: clientY, time: performance.now() };
+            }
+        };
+
+        const handleTouchEnd = ({ changedTouches }: TouchEvent) => {
+            const [touch] = changedTouches;
+            if (!start || !touch) {
+                return;
+            }
+            const distanceX = touch.clientX - start.x;
+            const distanceY = touch.clientY - start.y;
+            const duration = performance.now() - start.time;
+            start = null;
+            if (
+                Math.abs(distanceX) >= SWIPE_MIN_DISTANCE_PX &&
+                Math.abs(distanceX) >=
+                    Math.abs(distanceY) * SWIPE_MIN_SIDEWAYS_RATIO &&
+                duration <= SWIPE_MAX_DURATION_MS
+            ) {
+                handleSwipe(distanceX);
+            }
+        };
+
+        // The browser took the touch over, for example to scroll
+        const handleTouchCancel = () => {
+            start = null;
+        };
+
+        // Passive: these never block scrolling, so the browser needn't wait
+        document.addEventListener('touchstart', handleTouchStart, {
+            passive: true,
+        });
+        document.addEventListener('touchend', handleTouchEnd, {
+            passive: true,
+        });
+        document.addEventListener('touchcancel', handleTouchCancel, {
+            passive: true,
+        });
+
+        return () => {
+            document.removeEventListener('touchstart', handleTouchStart);
+            document.removeEventListener('touchend', handleTouchEnd);
+            document.removeEventListener('touchcancel', handleTouchCancel);
+        };
+    }, []);
+}
 
 interface HamburgerNavBarProps {
     scrollSpyIndex: number;
@@ -24,6 +129,11 @@ export function HamburgerNavBar({ scrollSpyIndex }: HamburgerNavBarProps) {
     const handleMenuClose = () => {
         setShowMenu(false);
     };
+
+    usePageSwipe({
+        onSwipeLeft: handleMenuClose,
+        onSwipeRight: handleMenuOpen,
+    });
 
     return (
         <>
