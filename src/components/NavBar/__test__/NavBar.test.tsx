@@ -29,21 +29,21 @@ describe('NavBar', () => {
         vi.mocked(useIsDeviceNarrower).mockReturnValue(isNarrow);
         const { rerender } = render(<TestNavBar />);
 
-        // On narrow devices the button is in the menu, which stays open
+        // On narrow devices the switch is in the menu, which stays open
         if (isNarrow) {
             await userEvent.click(
                 screen.getByRole('button', { name: 'Open navigation menu' }),
             );
         }
-        await userEvent.click(
-            screen.getByRole('button', { name: 'Pause background' }),
-        );
+        const toggle = screen.getByRole('switch', {
+            name: 'Moving background',
+        });
+        expect(toggle).toBeChecked();
+        await userEvent.click(toggle);
         expect(handleWallpaperToggle).toHaveBeenCalledOnce();
 
         rerender(<TestNavBar isWallpaperPaused />);
-        expect(
-            screen.getByRole('button', { name: 'Play background' }),
-        ).toBeInTheDocument();
+        expect(toggle).not.toBeChecked();
     });
 
     test('render wide device nav', () => {

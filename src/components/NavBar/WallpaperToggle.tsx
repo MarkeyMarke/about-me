@@ -7,11 +7,11 @@ import styles from './__styles__/WallpaperToggle.module.scss';
 interface WallpaperToggleProps {
     isPaused: boolean;
     onToggle: () => void;
-    /** Places the button in the nav that shows it */
+    /** Places the switch in the nav that shows it */
     className?: string;
 }
 
-/** Pauses or plays the moving circles behind the page. */
+/** A switch that's on while the circles behind the page move. */
 export function WallpaperToggle({
     isPaused,
     onToggle,
@@ -20,11 +20,18 @@ export function WallpaperToggle({
     return (
         <button
             type="button"
+            role="switch"
+            aria-checked={!isPaused}
             className={cn(styles.wallpaperToggle, className)}
             onClick={onToggle}
         >
-            <FontAwesomeIcon icon={isPaused ? faPlay : faPause} />
-            <span>{isPaused ? 'Play background' : 'Pause background'}</span>
+            <span>Moving background</span>
+            <span className={styles.track}>
+                {/* Shows what the background does now, as a switch does */}
+                <span className={styles.knob}>
+                    <FontAwesomeIcon icon={isPaused ? faPause : faPlay} />
+                </span>
+            </span>
         </button>
     );
 }

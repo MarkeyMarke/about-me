@@ -128,12 +128,11 @@ $item-divider-end: 20px;
 
         .wallpaper-toggle {
             // At the bottom of the menu, away from the section links
-            margin: auto auto 20px;
+            margin-top: auto;
         }
 
         nav {
             flex-shrink: 0;
-            margin-bottom: 20px;
         }
 
         .navigation-item {
