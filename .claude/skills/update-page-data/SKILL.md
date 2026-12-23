@@ -144,7 +144,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 - At least 15 quotes, and no quote twice.
 - The text is at most `MAX_QUOTE_LENGTH` characters (160) and the credit, `Character, Work`, at most `MAX_QUOTE_CREDIT_LENGTH` (60), both set in the data test, `__test__/favoriteQuotes.test.ts`. Shorten a quote by picking a shorter line, never by raising a cap.
-- At most two quotes from the same work.
+- At most three quotes from the same work.
 - `href` is `getAniListAnimeUrl(<id>)` for anime or `getSteamStoreUrl(<app id>)` for games, or left out when the work is on neither. For anime, use the AniList entry for the season the line is said in.
 - Only from anime and games Mark likes, and safe for work.
 - Leave out lines that could read, out of context, like Mark's own mean or selfish view.
