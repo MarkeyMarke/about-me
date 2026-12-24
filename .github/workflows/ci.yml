@@ -82,6 +82,15 @@ jobs:
   browser-tests:
     name: Browser tests
     runs-on: ubuntu-latest
+    # Fails a stuck run soon, instead of after GitHub's 6 hours
+    timeout-minutes: 10
+    # Playwright's own image, with the browsers and the system packages they
+    # need already in it: installing those here takes long when Ubuntu's
+    # servers are slow. Its version has to match @playwright/test in
+    # package.json, so update both together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
     steps:
       - name: Check out the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -96,11 +105,6 @@ jobs:
 
       - name: Install exact dependencies
         run: npm ci
-
-      # The browsers that match the pinned Playwright version, and the system
-      # libraries they need
-      - name: Install the browsers
-        run: npx playwright install --with-deps --only-shell chromium webkit
 
       - name: Build the site and test it
         run: npm run test:browser

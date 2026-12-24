@@ -45,6 +45,7 @@ npx playwright install chromium webkit
 
 - **One test or browser:** `npm run test:browser -- mobileMenu --project=iphone`.
 - **Other sites are stubbed:** AniList always gives the same answer and remote pictures are a single pixel, so a test never fails because another site is down.
+- **Updating Playwright:** also change the version and digest of its Docker image in `.github/workflows/ci.yml`. CI runs the tests in that image, and the two versions have to match.
 - **When a test fails:** open its recording with `npx playwright show-trace <trace.zip>`. The file is in `test-results/`, or in the CI run's `playwright-traces` artifact.
 - **Still check on a real iPhone:** WebKit is Safari's engine, not Safari itself, so swipes and the collapsing address bar aren't covered.
 
