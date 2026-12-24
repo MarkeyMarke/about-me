@@ -5,7 +5,7 @@ import { Paragraph } from '@/components/Paragraph';
 import { Tabs, type TabItem } from '@/components/Tab';
 import { CoverGrid, type Cover } from '@/components/CoverGrid';
 import { sectionData } from '@/constants/sectionData';
-import { NARROW_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { NARROW_VIEWPORT_MAX_WIDTH_PX } from '@/constants/deviceDimensions';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { useSlideSwitch } from '@/utils/useSlideSwitch';
 import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
@@ -93,7 +93,7 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
         FAVORITE_ANIME_TABS.find(({ id }) => id === selectedId) ?? defaultTab;
     // Narrow screens stack the avatar under the text. It's moved in the HTML,
     // not with CSS order, so Tab reaches it in the order it's shown.
-    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
+    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MAX_WIDTH_PX);
     const avatar = (
         <ImageLink
             href={ANILIST_PROFILE_URL}

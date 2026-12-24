@@ -21,14 +21,14 @@
             font-size: fonts.$heading-size;
             border-bottom: 1px solid colors.$heading-underline;
 
-            @media (max-width: dimensions.$narrow-viewport-min-width) {
+            @media (max-width: dimensions.$narrow-viewport-max-width) {
                 font-size: fonts.$heading-size-narrow;
             }
 
             h3 {
                 font-size: fonts.$heading-size;
 
-                @media (max-width: dimensions.$narrow-viewport-min-width) {
+                @media (max-width: dimensions.$narrow-viewport-max-width) {
                     font-size: fonts.$heading-size-narrow;
                 }
             }

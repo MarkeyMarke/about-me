@@ -8,7 +8,7 @@
     padding-bottom: 4px;
     font-size: fonts.$heading-size;
 
-    @media (max-width: dimensions.$narrow-viewport-min-width) {
+    @media (max-width: dimensions.$narrow-viewport-max-width) {
         font-size: fonts.$heading-size-narrow;
     }
 }
@@ -23,7 +23,7 @@
         margin: 0;
         font-size: fonts.$body-size;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             font-size: fonts.$body-size-narrow;
         }
     }

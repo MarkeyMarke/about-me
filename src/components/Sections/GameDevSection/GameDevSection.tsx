@@ -5,7 +5,7 @@ import { ImageLink } from '@/components/ImageLink';
 import { Paragraph } from '@/components/Paragraph';
 import { InlineLink } from '@/components/InlineLink';
 import { CoverGrid } from '@/components/CoverGrid';
-import { NARROW_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { NARROW_VIEWPORT_MAX_WIDTH_PX } from '@/constants/deviceDimensions';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import styles from './__styles__/GameDevSection.module.scss';
 import steamAvatar from './images/steamAvatar.jpg';
@@ -32,7 +32,7 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
 
     // Narrow screens stack the avatar under the text. It's moved in the HTML,
     // not with CSS order, so Tab reaches it in the order it's shown.
-    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
+    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MAX_WIDTH_PX);
     // A saved copy of the avatar: Steam doesn't let a browser read profile data
     // from another site, and its Web API needs a key that can't ship in a page
     const avatar = (

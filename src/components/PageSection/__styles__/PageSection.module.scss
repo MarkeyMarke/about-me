@@ -22,14 +22,14 @@ $title-background: primitives.$blue-600;
     // padding and, on narrower screens, the sticky header
     scroll-margin-top: dimensions.$main-page-vertical-padding;
 
-    @media (max-width: dimensions.$desktop-viewport-min-width) {
+    @media (max-width: dimensions.$menu-button-viewport-max-width) {
         scroll-margin-top: calc(
             dimensions.$hamburger-nav-height +
                 dimensions.$main-page-vertical-padding
         );
     }
 
-    @media (max-width: dimensions.$narrow-viewport-min-width) {
+    @media (max-width: dimensions.$narrow-viewport-max-width) {
         min-width: fit-content;
         scroll-margin-top: calc(
             dimensions.$hamburger-nav-height +
@@ -49,7 +49,7 @@ $title-background: primitives.$blue-600;
         background-color: $title-background;
         color: colors.$on-surface;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             font-size: fonts.$heading-size-narrow;
         }
     }
@@ -58,7 +58,7 @@ $title-background: primitives.$blue-600;
         color: colors.$on-surface;
         padding: 40px;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             padding: 10px;
         }
     }

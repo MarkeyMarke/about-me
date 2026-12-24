@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { NARROW_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { NARROW_VIEWPORT_MAX_WIDTH_PX } from '@/constants/deviceDimensions';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
 import { CoverCard } from './CoverCard';
 import type { Cover } from './types';
@@ -26,7 +26,7 @@ interface CoverGridProps {
  */
 const useColumnCount = (phoneColumns: number) => {
     const isPhone = useIsDeviceNarrower(PHONE_VIEWPORT_MAX_WIDTH_PX);
-    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
+    const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MAX_WIDTH_PX);
     if (isPhone) {
         return phoneColumns;
     }

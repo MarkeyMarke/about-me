@@ -13,12 +13,12 @@ $page-background: primitives.$gray-100;
     flex-direction: column;
     align-items: center;
 
-    @media (max-width: dimensions.$desktop-viewport-min-width) {
+    @media (max-width: dimensions.$menu-button-viewport-max-width) {
         margin-left: 0;
         align-items: flex-start;
     }
 
-    @media (max-width: dimensions.$narrow-viewport-min-width) {
+    @media (max-width: dimensions.$narrow-viewport-max-width) {
         padding: dimensions.$mini-main-page-vertical-padding
             dimensions.$mini-main-page-horizontal-padding;
     }

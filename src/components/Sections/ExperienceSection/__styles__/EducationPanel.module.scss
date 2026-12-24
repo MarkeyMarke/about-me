@@ -14,7 +14,7 @@ $group-label-spacing: 0.08em;
         display: flex;
         gap: 40px;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             flex-direction: column;
             gap: 10px;
             align-items: center;
@@ -32,7 +32,7 @@ $group-label-spacing: 0.08em;
                 padding-bottom: 8px;
                 margin: 0;
 
-                @media (max-width: dimensions.$narrow-viewport-min-width) {
+                @media (max-width: dimensions.$narrow-viewport-max-width) {
                     font-size: fonts.$heading-size-narrow;
                 }
             }

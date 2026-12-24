@@ -8,9 +8,9 @@ $mini-main-page-vertical-padding: 10px;
 $hamburger-nav-height: 56px;
 
 // The widest screen that gets the narrow spacing and font sizes
-$narrow-viewport-min-width: calc(
+$narrow-viewport-max-width: calc(
     ($main-page-horizontal-padding * 2) + $page-section-min-width
 );
 
 // The widest screen that gets the menu button instead of the side nav
-$desktop-viewport-min-width: calc($nav-width + $narrow-viewport-min-width);
+$menu-button-viewport-max-width: calc($nav-width + $narrow-viewport-max-width);

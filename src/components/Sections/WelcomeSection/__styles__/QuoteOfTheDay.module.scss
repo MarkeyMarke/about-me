@@ -29,7 +29,7 @@ $button-halo: 4px;
     flex-direction: column;
     perspective: 1100px;
 
-    @media (max-width: dimensions.$narrow-viewport-min-width) {
+    @media (max-width: dimensions.$narrow-viewport-max-width) {
         width: 100%;
         // Stacked under the photo, `flex: 1` would override the height that
         // slides during a flip
@@ -66,7 +66,7 @@ $button-halo: 4px;
         padding: 1.6em 1em 1em;
         border-radius: 20px;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             font-size: $quote-size-narrow;
         }
 

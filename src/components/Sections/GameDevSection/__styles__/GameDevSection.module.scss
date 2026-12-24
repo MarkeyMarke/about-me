@@ -8,7 +8,7 @@
         align-items: center;
         gap: 20px;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             flex-direction: column;
         }
 
@@ -28,7 +28,7 @@
             padding-bottom: 4px;
             border-bottom: 1px solid colors.$heading-underline;
 
-            @media (max-width: dimensions.$narrow-viewport-min-width) {
+            @media (max-width: dimensions.$narrow-viewport-max-width) {
                 font-size: fonts.$heading-size-narrow;
             }
         }
