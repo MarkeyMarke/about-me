@@ -57,7 +57,7 @@ Warnings fail every linter, the same as errors.
 
 ### Comments
 
-Every exported function, hook, component and type needs a [JSDoc](https://jsdoc.app/) comment, which editors show when you hover over its name. ESLint checks this. Private helpers and constants get one when it helps.
+Every exported function, hook, component, constant and type needs a [JSDoc](https://jsdoc.app/) comment, which editors show when you hover over its name. ESLint checks this. Functions and constants that aren't exported get a comment only when they aren't simple: when someone who sees just the name and types could use them wrong, or be surprised by what's inside.
 
 - **Functions and hooks:** what it does, each `@param`, and what it `@returns`.
 - **Components:** what it's for. Its props are documented on their interface.
