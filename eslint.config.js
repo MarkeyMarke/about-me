@@ -43,6 +43,10 @@ const selectExportedFunctions = (name) => [
 ];
 const exportedComponents = selectExportedFunctions('/^[A-Z]/');
 const exportedFunctions = selectExportedFunctions('/^[a-z]/');
+// Every exported value the selectors above don't cover. It selects the whole
+// export, since that's what the doc comment sits on.
+const exportedConstants =
+    'ExportNamedDeclaration[declaration.type="VariableDeclaration"][declaration.declarations.0.init.type!="ArrowFunctionExpression"]';
 
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
@@ -126,9 +130,9 @@ export default [
         eslintReact.configs['strict-type-checked'],
         eslintReact.configs['disable-conflict-eslint-plugin-react'],
     ].map((config) => ({ ...config, files: appFiles })),
-    // Exported functions, components and types have a doc comment, and so does
-    // every prop and interface property: that's what a caller sees in the
-    // editor.
+    // Exported functions, components, constants and types have a doc comment,
+    // and so does every prop and interface property: that's what a caller sees
+    // in the editor.
     { ...jsdoc.configs['flat/recommended-typescript-error'], files: tsFiles },
     {
         files: tsFiles,
@@ -142,6 +146,7 @@ export default [
                     contexts: [
                         ...exportedComponents,
                         ...exportedFunctions,
+                        exportedConstants,
                         'ExportNamedDeclaration > TSInterfaceDeclaration',
                         'ExportNamedDeclaration > TSTypeAliasDeclaration',
                         'TSInterfaceDeclaration[id.name=/Props$/]',

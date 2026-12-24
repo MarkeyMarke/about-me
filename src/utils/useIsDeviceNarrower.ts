@@ -12,6 +12,12 @@ const subscribe = (onChange: () => void) => {
     };
 };
 
+/**
+ * Measures the viewport the way CSS media queries do, scrollbar included.
+ * `innerWidth` counts the scrollbar and `clientWidth` doesn't, so the larger
+ * one is right.
+ * @returns The width in pixels.
+ */
 const getViewportWidth = () =>
     Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
 
