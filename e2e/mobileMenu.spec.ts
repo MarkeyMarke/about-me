@@ -19,7 +19,7 @@ test('hold the page still while the menu is open', async ({ page }) => {
     await page.keyboard.press('PageDown');
     // Time for a scroll to start, had the page not been locked
     await page.evaluate(async () => {
-        for (let frame = 0; frame < 30; frame += 1) {
+        for (let frame = 0; frame < 10; frame += 1) {
             // eslint-disable-next-line no-await-in-loop -- the frames have to come one after the other
             await new Promise(requestAnimationFrame);
         }

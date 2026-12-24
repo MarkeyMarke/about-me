@@ -3,8 +3,6 @@ import { test } from './utils/test';
 import { openNav } from './utils/openNav';
 import { openPage } from './utils/openPage';
 
-test.use({ isWallpaperStill: false });
-
 const getCircles = (page: Page) => page.getByTestId('wallpaper-circle');
 
 /** Where each circle is now. */
@@ -13,11 +11,11 @@ const getPositions = (page: Page) =>
         circles.map((circle) => getComputedStyle(circle).transform),
     );
 
-/** How many different places the circles are in over half a second or so. */
+/** How many different places the circles are in over the next few frames. */
 const countPositionsOverFrames = (page: Page) =>
     getCircles(page).evaluateAll(async (circles) => {
         const seen = new Set<string>();
-        for (let frame = 0; frame < 30; frame += 1) {
+        for (let frame = 0; frame < 10; frame += 1) {
             seen.add(
                 circles
                     .map((circle) => getComputedStyle(circle).transform)

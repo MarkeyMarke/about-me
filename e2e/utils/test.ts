@@ -15,38 +15,12 @@ const ANILIST_ANSWER = {
     },
 };
 
-interface Fixtures {
-    /** Holds the circles behind the page still. On unless a test turns it off. */
-    isWallpaperStill: boolean;
-    stillWallpaper: undefined;
-    stubbedSites: undefined;
-}
-
 /**
  * Playwright's `test`, with every other site stubbed: AniList always gives
  * the same answer and every remote picture is a single pixel, so results never
  * depend on the network. A test can add its own route on top.
  */
-export const test = base.extend<Fixtures>({
-    isWallpaperStill: [true, { option: true }],
-    // CI machines have no graphics card, so redrawing the moving circles there
-    // can take a second per frame, and scrolling tests run out of time
-    stillWallpaper: [
-        async ({ context, isWallpaperStill }, use) => {
-            if (isWallpaperStill) {
-                await context.addInitScript(() => {
-                    document.addEventListener('DOMContentLoaded', () => {
-                        const style = document.createElement('style');
-                        style.textContent =
-                            '[data-testid="wallpaper-circle"] { animation-play-state: paused !important; }';
-                        document.head.append(style);
-                    });
-                });
-            }
-            await use(undefined);
-        },
-        { auto: true },
-    ],
+export const test = base.extend<{ stubbedSites: undefined }>({
     stubbedSites: [
         async ({ context }, use) => {
             await context.route(
