@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import cn from 'classnames';
+import { useSlideSwitch } from '@/utils/useSlideSwitch';
 import { Tab } from './Tab';
 import { TabPanel } from './TabPanel';
 import type { TabItem } from './types';
@@ -39,14 +40,22 @@ export function Tabs({
     const ownTabListRef = useRef<HTMLDivElement>(null);
     const tabListRef = parentTabListRef ?? ownTabListRef;
     const selectedTab = selectedId ?? ownSelectedTab;
+    const { panelRef, switchPanel } = useSlideSwitch();
 
     const tabsClassName = cn(styles.tabs, className);
 
     // A parent that sets selectedId decides what shows; otherwise the tabs
     // switch themselves and onSelect only reports the choice
     const handleSelectTab = (_event: unknown, id: string) => {
-        setOwnSelectedTab(id);
-        onSelect?.(id);
+        const getIndex = (tabId: string) =>
+            tabData.findIndex((tab) => tab.id === tabId);
+        switchPanel(
+            () => {
+                setOwnSelectedTab(id);
+                onSelect?.(id);
+            },
+            getIndex(id) > getIndex(selectedTab),
+        );
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -100,6 +109,7 @@ export function Tabs({
                     className={tabPanelClassName}
                     key={id}
                     selected={selectedTab === id}
+                    ref={panelRef}
                 >
                     {content}
                 </TabPanel>

@@ -35,7 +35,7 @@ npm start
 
 ## Browser tests
 
-The unit tests run in a simulated page with no layout, scrolling or CSS. The [Playwright](https://playwright.dev/) tests in `e2e/` cover only what that leaves out: where links scroll to, the layout at each width, the wallpaper's motion, the quote box's flip, and colour contrast. Logic, text and ARIA stay in the unit tests.
+The unit tests run in a simulated page with no layout, scrolling or CSS. The [Playwright](https://playwright.dev/) tests in `e2e/` cover only what that leaves out: where links scroll to, the layout at each width, the wallpaper's motion, the quote box's flip, the slide between tabs, and colour contrast. Logic, text and ARIA stay in the unit tests.
 
 Before the first run, and after each Playwright update, install its browsers:
 

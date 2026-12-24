@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { PHONE_VIEWPORT } from './constants/phoneViewport';
 import { test } from './utils/test';
+import { holdAnimations } from './utils/holdAnimations';
 import { openPage } from './utils/openPage';
 
 const PRESS_COUNT = 8;
@@ -58,20 +59,7 @@ test('slide the content below to its new place', async ({ page }) => {
         // eslint-disable-next-line no-await-in-loop -- presses happen one after another
         await getNewQuoteButton(page).click();
     }
-    // Holds the slide at its halfway point, so a slow machine can't miss it
-    await page.evaluate(() => {
-        // eslint-disable-next-line @typescript-eslint/unbound-method -- called with its element below
-        const { animate } = Element.prototype;
-        Element.prototype.animate = function animateAndHold(frames, options) {
-            const animation = animate.call(this, frames, options);
-            if (frames && 'height' in frames) {
-                const duration = animation.effect?.getComputedTiming().duration;
-                animation.pause();
-                animation.currentTime = Number(duration) / 2;
-            }
-            return animation;
-        };
-    });
+    await holdAnimations(page, ['height'], 0.5);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await getNewQuoteButton(page).click();
     await expect(getQuote(page)).toHaveText(quotes[press]?.text ?? '');

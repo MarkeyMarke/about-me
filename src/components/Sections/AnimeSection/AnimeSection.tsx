@@ -7,6 +7,7 @@ import { CoverGrid, type Cover } from '@/components/CoverGrid';
 import { sectionData } from '@/constants/sectionData';
 import { NARROW_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
+import { useSlideSwitch } from '@/utils/useSlideSwitch';
 import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
 import { FAVORITE_ANIME_TABS } from './constants/favoriteAnime';
 import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
@@ -37,6 +38,9 @@ const renderCoverGrid = ({ label, anime }: AnimeTab) => (
     <CoverGrid covers={anime.map(toCover)} label={label} phoneColumns={2} />
 );
 
+const getGenreIndex = (genreId: string) =>
+    FAVORITE_ANIME_TABS.findIndex(({ id }) => id === genreId);
+
 const [defaultTab] = FAVORITE_ANIME_TABS;
 const tabData = FAVORITE_ANIME_TABS.map((tab): TabItem => ({
     id: tab.id,
@@ -49,6 +53,8 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const tabListRef = useRef<HTMLDivElement>(null);
     const layout = useTabsLayout(containerRef, tabListRef);
+    // For the dropdown's covers; the tabs slide their own
+    const { panelRef, switchPanel } = useSlideSwitch();
     // Whether keyboard focus is on the tabs or the dropdown. The browser does
     // fire a blur when the focused control is removed, but React ignores
     // events during its commit, so this stays true across a switch.
@@ -141,10 +147,19 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                         <GenreSelect
                             tabs={FAVORITE_ANIME_TABS}
                             selectedId={selectedId}
-                            onSelect={setSelectedId}
+                            onSelect={(id) => {
+                                switchPanel(
+                                    () => {
+                                        setSelectedId(id);
+                                    },
+                                    getGenreIndex(id) >
+                                        getGenreIndex(selectedId),
+                                );
+                            }}
                         />
                         {/* Keyed by genre, so each genre starts at its first card */}
                         <div
+                            ref={panelRef}
                             className={styles.genrePanel}
                             key={selectedTab?.id}
                         >
