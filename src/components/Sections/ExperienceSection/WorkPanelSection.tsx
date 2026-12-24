@@ -40,7 +40,7 @@ export function WorkPanelSection({ job }: WorkPanelSectionProps) {
                     >
                         {roles.map((role) => (
                             <li
-                                key={role.title}
+                                key={role.id}
                                 className={styles.workPanelTimelineRole}
                             >
                                 <WorkRoleDetails role={role} />
