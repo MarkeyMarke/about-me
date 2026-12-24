@@ -4,11 +4,21 @@ import { WORK_EXPERIENCE } from '../workExperience';
 
 const getIds = (items: readonly { id: string }[]) => items.map(({ id }) => id);
 
-const idLists: [string, string[]][] = [
+const keyLists: [string, string[]][] = [
     ['skills', getIds(SKILLS)],
     ['work experience', getIds(WORK_EXPERIENCE)],
     ['education', getIds(EDUCATION)],
-    // Role titles are keys, so they must be unique within a job
+    // Role titles and bullets have no id: their text is the React key
+    ...SKILLS.map(({ title, items }): [string, string[]] => [
+        `${title} bullets`,
+        items,
+    ]),
+    ...WORK_EXPERIENCE.flatMap(({ company, roles }) =>
+        roles.map(({ title, highlights }): [string, string[]] => [
+            `${company} ${title} bullets`,
+            highlights,
+        ]),
+    ),
     ...WORK_EXPERIENCE.map(({ company, roles }): [string, string[]] => [
         `${company} roles`,
         roles.map(({ title }) => title),
@@ -20,7 +30,7 @@ const idLists: [string, string[]][] = [
 ];
 
 describe('experience data', () => {
-    test.each(idLists)('every entry in %s has a unique id', (_, list) => {
+    test.each(keyLists)('no two entries in %s share a React key', (_, list) => {
         expect(new Set(list).size).toBe(list.length);
     });
 

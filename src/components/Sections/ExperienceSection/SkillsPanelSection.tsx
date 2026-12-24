@@ -1,6 +1,5 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getStringHashCode } from './utils/getStringHashCode';
 import styles from './__styles__/SkillsPanel.module.scss';
 
 /** Props for {@link SkillsPanelSection} */
@@ -28,7 +27,7 @@ export function SkillsPanelSection({
             <div className={styles.skillsPanelSectionListContainer}>
                 <ul className={styles.skillsPanelSectionList}>
                     {listItems.map((listItem) => (
-                        <li key={getStringHashCode(listItem)}>{listItem}</li>
+                        <li key={listItem}>{listItem}</li>
                     ))}
                 </ul>
             </div>
