@@ -3,6 +3,8 @@ import { test } from './utils/test';
 import { openNav } from './utils/openNav';
 import { openPage } from './utils/openPage';
 
+test.use({ isWallpaperStill: false });
+
 const getCircles = (page: Page) => page.getByTestId('wallpaper-circle');
 
 /** Where each circle is now. */

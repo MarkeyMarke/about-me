@@ -10,7 +10,7 @@ const { ANIME, ...sectionsAbove } = sectionData;
 
 // A monitor turned upright: tall enough that the section above Anime still
 // shows at the bottom of the page
-const TALL_VIEWPORT = { width: 1440, height: 2560 };
+const TALL_VIEWPORT = { width: 1080, height: 1920 };
 
 test.describe('the current section in the nav', () => {
     Object.values(sectionsAbove).forEach((section) => {
@@ -23,9 +23,6 @@ test.describe('the current section in the nav', () => {
                     behavior: 'instant',
                 });
             });
-            // Also makes the browser draw some frames. On Linux, WebKit can
-            // take seconds to draw one after a single scripted jump, and only
-            // then reports which sections are on screen.
             await expectTitleInView(page, section);
 
             const nav = await openNav(page);
