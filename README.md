@@ -35,7 +35,7 @@ npm start
 
 ## Browser tests
 
-The unit tests run in a simulated page with no layout, scrolling or CSS. The [Playwright](https://playwright.dev/) tests in `e2e/` cover only what that leaves out: where links scroll to, the layout at each width, the wallpaper's motion, and colour contrast. Logic, text and ARIA stay in the unit tests.
+The unit tests run in a simulated page with no layout, scrolling or CSS. The [Playwright](https://playwright.dev/) tests in `e2e/` cover only what that leaves out: where links scroll to, the layout at each width, the wallpaper's motion, the quote box's flip, and colour contrast. Logic, text and ARIA stay in the unit tests.
 
 Before the first run, and after each Playwright update, install its browsers:
 
@@ -59,7 +59,7 @@ Next to the picture is a quote from an anime or game I like, the same for every 
 
 - **Updating:** ask Claude. The rules for the quotes are in `.claude/skills/update-page-data/SKILL.md`.
 - **How it's picked:** the visitor's local date picks the quote, with no storage or server. The days run in stretches as long as the list, and each stretch shuffles the list into an order seeded by the stretch's number, so every quote shows once per stretch and every browser gets the same order. Adding or removing a quote reshuffles the order.
-- **New quote button:** shows the next quote in the current order. Nothing is saved, so a reload goes back to the quote of the day.
+- **New quote button:** flips the box over to the next quote in the current order, or changes it at once for visitors who ask for reduced motion. Nothing is saved, so a reload goes back to the quote of the day.
 
 ## Anime section data
 
