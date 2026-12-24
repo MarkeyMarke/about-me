@@ -51,4 +51,14 @@ describe('App', () => {
 
         expect(scrollIntoView).not.toHaveBeenCalled();
     });
+
+    test.each(['/#', '/#123', '/#a=b'])(
+        'show the page when the hash is not a valid CSS selector: %s',
+        (url) => {
+            window.history.replaceState(null, '', url);
+            render(<App />);
+
+            expect(screen.getByRole('main')).toBeInTheDocument();
+        },
+    );
 });

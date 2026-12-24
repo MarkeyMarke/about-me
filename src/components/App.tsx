@@ -45,7 +45,9 @@ export function App() {
     useEffect(() => {
         if (window.location.href.indexOf('#') > 0) {
             const hash = window.location.href.split('#')[1] ?? '';
-            const anchorMarker = document.querySelector(`#${hash}`);
+            // Not querySelector, which throws on a hash like #123 and would
+            // blank the whole page
+            const anchorMarker = document.getElementById(hash);
             if (anchorMarker) {
                 const timeout = setTimeout(() => {
                     anchorMarker.scrollIntoView(true);
