@@ -7,15 +7,14 @@ import { NavItem } from './NavItem';
 import styles from './__styles__/NavBar.module.scss';
 import { HamburgerNavBar } from './HamburgerNavBar';
 import { WallpaperToggle } from './WallpaperToggle';
+import type { NavBarProps } from './types';
 
 const sectionDataValues = Object.values(sectionData);
 
-interface NavBarProps {
-    scrollSpyIndex: number;
-    isWallpaperPaused: boolean;
-    onWallpaperToggle: () => void;
-}
-
+/**
+ * Links to each section, marking the one on screen: a side nav on wide
+ * screens, and a menu behind a button on narrower ones.
+ */
 export function NavBar({
     scrollSpyIndex,
     isWallpaperPaused,

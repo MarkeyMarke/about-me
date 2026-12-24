@@ -12,12 +12,10 @@ import type { Skill } from '../types';
 
 // Font Awesome has no C# icon
 const faCSharp: IconDefinition = {
-    // Use a prefix like 'fac' that doesn't conflict with a prefix in the standard Font Awesome styles
-    // (So avoid fab, fal, fas, far, fa)
-    // Font Awesome's types only list its own prefixes and icon names, so
-    // custom ones need a cast.
+    // 'fac' avoids Font Awesome's own prefixes (fab, fas and so on). Its types
+    // list only its own prefixes and names, so custom ones need a cast.
     prefix: 'fac' as IconPrefix,
-    iconName: 'CSharp' as IconName, // Any name you like
+    iconName: 'CSharp' as IconName,
     icon: [
         1343, // width
         1471.2, // height
@@ -27,10 +25,10 @@ const faCSharp: IconDefinition = {
     ],
 };
 
-/*
-    Skills, in the order they show on narrow screens (one column).
-    On wide screens each column keeps this order.
-*/
+/**
+ * Skills, in the order they show on narrow screens (one column). On wide
+ * screens each column keeps this order.
+ */
 export const SKILLS: readonly Skill[] = [
     {
         id: 'javascript',

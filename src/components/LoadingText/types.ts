@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+/** Props for `LoadingText`, where `T` is the type of the loaded data */
 export interface LoadingTextProps<T> {
     /** The data the text needs. Must be the same promise on every render. */
     data: Promise<T>;

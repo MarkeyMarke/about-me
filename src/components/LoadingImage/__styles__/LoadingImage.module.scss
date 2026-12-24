@@ -3,7 +3,6 @@
 
 @include shimmer.keyframes;
 
-// The stand-in shown while the image loads
 .loading {
     @include fillParent.fill-parent;
     @include shimmer.shimmer;

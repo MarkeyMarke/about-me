@@ -37,7 +37,6 @@ describe('WorkPanel', () => {
                     name: `Roles at ${company}`,
                 });
                 const titles = roles.map(({ title }) => title);
-                // Matches each title's own text, in page order
                 const shownTitles = within(timeline)
                     .getAllByText((text) => titles.includes(text))
                     .map(({ textContent }) => textContent);

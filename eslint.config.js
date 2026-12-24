@@ -32,6 +32,18 @@ const configFiles = [
 const nodeFiles = ['eslint/**/*.ts', ...configFiles];
 const projectRoot = import.meta.dirname;
 
+/**
+ * Selects exported functions by name, for the jsdoc rules.
+ * @param name A regex the name has to match, as an ESLint selector writes it.
+ * @returns The selectors, for function declarations and arrow functions.
+ */
+const selectExportedFunctions = (name) => [
+    `ExportNamedDeclaration > FunctionDeclaration[id.name=${name}]`,
+    `ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name=${name}] > ArrowFunctionExpression`,
+];
+const exportedComponents = selectExportedFunctions('/^[A-Z]/');
+const exportedFunctions = selectExportedFunctions('/^[a-z]/');
+
 export default [
     { ignores: ['build/**', 'node_modules/**'] },
     // A disable comment that no longer hides a problem fails the lint, so it
@@ -47,15 +59,12 @@ export default [
         },
     },
 
-    // The same rule sets the old .eslintrc.json extended, in the same order:
-    // airbnb, eslint:recommended, plugin:react/recommended and
-    // plugin:prettier/recommended. Airbnb's TypeScript configs swap its rules
-    // for their typescript-eslint versions in .ts and .tsx files.
+    // Airbnb's TypeScript configs swap its rules for their typescript-eslint
+    // versions in .ts and .tsx files.
     ...airbnb.react.recommended,
     ...airbnb.react.typescript,
     js.configs.recommended,
     react.configs.flat.recommended,
-    // typescript-eslint's strictest rule set, using type information.
     ...tseslint.configs.strictTypeChecked.map((config) => ({
         ...config,
         files: tsFiles,
@@ -117,18 +126,55 @@ export default [
         eslintReact.configs['strict-type-checked'],
         eslintReact.configs['disable-conflict-eslint-plugin-react'],
     ].map((config) => ({ ...config, files: appFiles })),
-    // Doc comments that exist are well formed: real tags, parameter names
-    // that match the function, and no types, which TypeScript already has.
+    // Exported functions, components and types have a doc comment, and so does
+    // every prop and interface property: that's what a caller sees in the
+    // editor.
     { ...jsdoc.configs['flat/recommended-typescript-error'], files: tsFiles },
     {
         files: tsFiles,
         rules: {
-            // Doc comments are prose where a name and type don't say enough,
-            // not something every function or parameter has to have.
+            'jsdoc/require-jsdoc': [
+                'error',
+                {
+                    // An empty comment added by --fix would hide the gap
+                    enableFixer: false,
+                    require: { FunctionDeclaration: false },
+                    contexts: [
+                        ...exportedComponents,
+                        ...exportedFunctions,
+                        'ExportNamedDeclaration > TSInterfaceDeclaration',
+                        'ExportNamedDeclaration > TSTypeAliasDeclaration',
+                        'TSInterfaceDeclaration[id.name=/Props$/]',
+                        ':matches(ExportNamedDeclaration > TSInterfaceDeclaration, TSInterfaceDeclaration[id.name=/Props$/]) > TSInterfaceBody > :matches(TSPropertySignature, TSMethodSignature)',
+                    ],
+                },
+            ],
+            // Not on components: their props are documented on the interface,
+            // and they all return an element.
+            'jsdoc/require-param': [
+                'error',
+                {
+                    contexts: exportedFunctions,
+                    checkDestructured: false,
+                    enableFixer: false,
+                },
+            ],
+            'jsdoc/require-returns': [
+                'error',
+                { contexts: exportedFunctions, enableFixer: false },
+            ],
+            // A destructured parameter's properties are documented on its
+            // interface.
+            'jsdoc/check-param-names': ['error', { checkDestructured: false }],
+        },
+    },
+    {
+        // Test helpers aren't an API, so their doc comments are optional
+        files: testFiles,
+        rules: {
             'jsdoc/require-jsdoc': 'off',
             'jsdoc/require-param': 'off',
             'jsdoc/require-returns': 'off',
-            'jsdoc/require-property': 'off',
         },
     },
     // Code that runs in Node (scripts, local lint rules, config files) only
@@ -278,7 +324,6 @@ export default [
                 'error',
                 { assert: 'either' },
             ],
-            // Every export is named, including from index barrel files.
             'import/no-default-export': 'error',
             'import/prefer-default-export': 'off',
         },

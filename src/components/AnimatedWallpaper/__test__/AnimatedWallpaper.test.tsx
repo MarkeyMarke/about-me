@@ -43,7 +43,6 @@ describe('AnimatedWallpaper', () => {
         // Inline values as the code sets them: computed styles would turn vh
         // into pixels, and tests load no CSS animations to compare against
         expect(circle.style.getPropertyValue('height')).toBe('10vh');
-        // The animation restarts on the next frame
         expect(circle.style.getPropertyValue('animation-name')).toBe('none');
         vi.runAllTimers();
         expect(circle.style.getPropertyValue('animation-name')).toBe('');
@@ -68,7 +67,6 @@ describe('AnimatedWallpaper', () => {
             expect(parseFloat(circle.style.animationDelay)).toBeLessThan(0);
         });
 
-        // The next drift starts from the beginning again
         const circle = circles[0] as HTMLElement;
         fireEvent.animationEnd(circle);
         expect(circle).toHaveStyle({ animationDelay: '0s' });

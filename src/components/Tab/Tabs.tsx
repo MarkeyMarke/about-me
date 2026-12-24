@@ -6,16 +6,25 @@ import { TabPanel } from './TabPanel';
 import type { TabItem } from './types';
 import styles from './__styles__/Tabs.module.scss';
 
+/** Props for {@link Tabs} */
 interface TabsProps {
     /** At least one tab. The first one starts selected. */
     tabData: readonly [TabItem, ...TabItem[]];
     /** Names the tab list for screen readers */
     label: string;
+    /** Extra classes for the tab list */
     className?: string;
-    /** Set with onSelect to choose the shown tab from outside */
+    /**
+     * The tab to show, when the parent decides. Left out, the tabs switch
+     * themselves.
+     */
     selectedId?: string;
-    /** Called with a tab's id when it is clicked or activated by keyboard */
+    /**
+     * Called with a tab's id when it is clicked or activated by keyboard. A
+     * parent that sets `selectedId` has to update it here.
+     */
     onSelect?: (id: string) => void;
+    /** Small tabs have smaller text and padding, to fit more on a line */
     size?: 'regular' | 'small';
     /** Gives the parent the tab list, to measure the tabs inside it */
     tabListRef?: RefObject<HTMLDivElement | null>;
@@ -46,8 +55,6 @@ export function Tabs({
 
     const tabsClassName = cn(styles.tabs, className);
 
-    // A parent that sets selectedId decides what shows; otherwise the tabs
-    // switch themselves and onSelect only reports the choice
     const handleSelectTab = (_event: unknown, id: string) => {
         prepareSlide();
         setOwnSelectedTab(id);

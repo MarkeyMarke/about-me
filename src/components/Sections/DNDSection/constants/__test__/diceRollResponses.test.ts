@@ -1,13 +1,8 @@
 import { DICE_ROLL_RESPONSES } from '../diceRollResponses';
 
-/*
-    Agreed so the longest line fits in the bubble's fixed space under the
-    die: three lines of text at every screen width. Raising it means making
-    that space bigger too ($bubble-lines in
-    ../../__styles__/DiceRoller.module.scss).
-    Checked with sentence-case lines: capital letters are wider, so a line
-    written mostly in capitals may need a fourth line and spill out.
-*/
+// The longest line that fits the bubble's three lines of text. Raising it means
+// raising $bubble-lines in ../../__styles__/DiceRoller.module.scss too. Capital
+// letters are wider, so a line mostly in capitals may still spill out.
 const MAX_ROLL_RESPONSE_LENGTH = 60;
 
 const allLines = DICE_ROLL_RESPONSES.flatMap(({ lines }) => lines);

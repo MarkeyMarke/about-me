@@ -3,8 +3,14 @@ import { ANILIST_PROFILE_URL } from './constants/anilistProfileUrl';
 import { formatAnimeStats } from './utils/formatAnimeStats';
 import type { AnimeStats } from './types';
 
-/** The watch history paragraph's text for the given totals */
-export function WatchHistoryText({ stats }: { stats: AnimeStats }) {
+/** Props for {@link WatchHistoryText} */
+interface WatchHistoryTextProps {
+    /** The totals to put in the text */
+    stats: AnimeStats;
+}
+
+/** The watch history paragraph's text for the given totals. */
+export function WatchHistoryText({ stats }: WatchHistoryTextProps) {
     const { shows, episodes, days } = formatAnimeStats(stats);
 
     return (

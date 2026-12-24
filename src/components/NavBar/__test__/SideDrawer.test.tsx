@@ -92,7 +92,6 @@ describe('SideDrawer', () => {
 
         close();
 
-        // Stays while it slides out, then unmounts
         expect(screen.getByRole('dialog')).toBeInTheDocument();
 
         finishTransition();

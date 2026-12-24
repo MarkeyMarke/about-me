@@ -13,10 +13,13 @@ import { FAVORITE_GAMES } from './constants/favoriteGames';
 
 const steamProfileHref = 'https://steamcommunity.com/id/finaistar/';
 
+/** Props for {@link GameDevSection} */
 interface GameDevSectionProps {
+    /** Gives the parent the section, to track which one is on screen */
     sectionRef: Ref<HTMLElement>;
 }
 
+/** Why Mark plays games, the game Mark helped make, and favorite games. */
 export function GameDevSection({ sectionRef }: GameDevSectionProps) {
     const shootyLink = (
         <InlineLink
@@ -30,6 +33,8 @@ export function GameDevSection({ sectionRef }: GameDevSectionProps) {
     // Narrow screens stack the avatar under the text. It's moved in the HTML,
     // not with CSS order, so Tab reaches it in the order it's shown.
     const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
+    // A saved copy of the avatar: Steam doesn't let a browser read profile data
+    // from another site, and its Web API needs a key that can't ship in a page
     const avatar = (
         <ImageLink
             href={steamProfileHref}

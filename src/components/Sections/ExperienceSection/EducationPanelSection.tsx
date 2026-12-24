@@ -4,10 +4,13 @@ import type { Education } from './types';
 import { EducationGroup } from './EducationGroup';
 import styles from './__styles__/EducationPanel.module.scss';
 
+/** Props for {@link EducationPanelSection} */
 interface EducationPanelSectionProps {
+    /** The school to show */
     school: Education;
 }
 
+/** One school: its logo, the degree, and any honors and activities. */
 export function EducationPanelSection({ school }: EducationPanelSectionProps) {
     const headingId = useId();
     const {
@@ -23,7 +26,6 @@ export function EducationPanelSection({ school }: EducationPanelSectionProps) {
     } = school;
 
     return (
-        // A self-contained entry, named by its heading for screen readers
         <article
             className={styles.educationPanelSection}
             aria-labelledby={headingId}

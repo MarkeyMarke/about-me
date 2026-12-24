@@ -1,8 +1,16 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { REDUCED_MOTION_QUERY } from '@/constants/reducedMotionQuery';
 
 const SLIDE_MS = 280;
 const SLIDE_DISTANCE_PX = 60;
+
+/** What {@link useSlideSwitch} returns */
+export interface SlideSwitch {
+    /** Goes on the panel whose content switches */
+    panelRef: RefObject<HTMLDivElement | null>;
+    /** Call it just before the state update that switches the panel */
+    prepareSlide: () => void;
+}
 
 /**
  * Slides a panel's new content in when a visitor switches what it shows, and
@@ -10,12 +18,14 @@ const SLIDE_DISTANCE_PX = 60;
  * comes in from the right when moving forward through the choices, and from
  * the left when moving back. With reduced motion, nothing slides.
  *
- * Give panelRef to the panel, with a different key for each choice so that
- * every switch makes a new element. An old slide then leaves the page with
- * its element, and can't get in the way of the next one. Call prepareSlide
- * just before the state update that switches the panel.
+ * The panel needs a different key for each choice, so that every switch makes
+ * a new element. An old slide then leaves the page with its element, and can't
+ * get in the way of the next one.
+ * @param selectedIndex The shown choice's place among the choices, which
+ * decides the side new content comes in from.
+ * @returns The panel's ref, and the function that has to run before a switch.
  */
-export function useSlideSwitch(selectedIndex: number) {
+export function useSlideSwitch(selectedIndex: number): SlideSwitch {
     const panelRef = useRef<HTMLDivElement>(null);
     // The panel being switched away from. Only set by a visitor's choice, so
     // nothing slides when the page loads.

@@ -9,7 +9,9 @@ import skillsStyles from './__styles__/SkillsPanel.module.scss';
 import workStyles from './__styles__/WorkPanel.module.scss';
 import educationStyles from './__styles__/EducationPanel.module.scss';
 
+/** Props for {@link ExperienceSection} */
 interface ExperienceSectionProps {
+    /** Gives the parent the section, to track which one is on screen */
     sectionRef: Ref<HTMLElement>;
 }
 
@@ -34,6 +36,7 @@ const tabData: [TabItem, ...TabItem[]] = [
     },
 ];
 
+/** Mark's skills, work history and education, in tabs. */
 export function ExperienceSection({ sectionRef }: ExperienceSectionProps) {
     return (
         <PageSection

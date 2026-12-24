@@ -8,7 +8,9 @@ import styles from './__styles__/CoverGrid.module.scss';
 // Matches $phone-viewport-max-width in CoverGrid.module.scss
 const PHONE_VIEWPORT_MAX_WIDTH_PX = 600;
 
+/** Props for {@link CoverGrid} */
 interface CoverGridProps {
+    /** The cards, in the order they show, left to right and row by row */
     covers: readonly Cover[];
     /** Names the grid for screen readers */
     label: string;
@@ -16,8 +18,12 @@ interface CoverGridProps {
     phoneColumns?: 2 | 3;
 }
 
-// The rows are real elements, so the column count the stylesheet uses at
-// each width has to be known here too.
+/**
+ * Works out how many columns the stylesheet shows at the current width. The
+ * rows are real elements, so the count has to be known here too.
+ * @param phoneColumns The number of columns on phones.
+ * @returns The number of covers in each full row.
+ */
 const useColumnCount = (phoneColumns: number) => {
     const isPhone = useIsDeviceNarrower(PHONE_VIEWPORT_MAX_WIDTH_PX);
     const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
@@ -27,13 +33,27 @@ const useColumnCount = (phoneColumns: number) => {
     return isNarrow ? 4 : 5;
 };
 
+/**
+ * Splits a list into rows.
+ * @param items The items, in reading order.
+ * @param columns How many items go in each row.
+ * @returns The rows. The last one may be shorter.
+ */
 const splitIntoRows = <T,>(items: readonly T[], columns: number): T[][] =>
     Array.from({ length: Math.ceil(items.length / columns) }, (_, row) =>
         items.slice(row * columns, (row + 1) * columns),
     );
 
-// Where a key moves focus, following the APG grid pattern. Left and right
-// carry on into the row before or after.
+/**
+ * Works out where a key moves focus, following the APG grid pattern. Left and
+ * right carry on into the row before or after.
+ * @param event The key press.
+ * @param index The focused card's index.
+ * @param columns How many cards are in each full row.
+ * @param lastIndex The last card's index.
+ * @returns The index to focus, which may be outside the grid, or undefined
+ * for a key that doesn't move focus.
+ */
 const getTargetIndex = (
     event: KeyboardEvent,
     index: number,

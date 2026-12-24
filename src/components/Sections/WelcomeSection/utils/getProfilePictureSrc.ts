@@ -8,9 +8,10 @@ const GITHUB_AVATAR_URL =
 let src: Promise<string | null> | undefined;
 
 /**
- * Mark's profile picture, for reading with React's `use()`: his live GitHub
- * avatar, or null if it doesn't load. It's loaded once per page load, so every
- * caller shares the same promise, and resolves once the picture has loaded.
+ * Gets Mark's live GitHub avatar, for reading with React's `use()`. It's
+ * loaded once per page load, so every call returns the same promise.
+ * @returns A promise that resolves once the picture has loaded, to its
+ * address, or to null if it doesn't load.
  */
 export const getProfilePictureSrc = (): Promise<string | null> => {
     src ??= loadImage(GITHUB_AVATAR_URL).then((loaded) =>

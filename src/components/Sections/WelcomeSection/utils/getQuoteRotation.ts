@@ -1,6 +1,7 @@
 import { getLocalDayNumber } from './getLocalDayNumber';
 import { getPassOrder } from './getPassOrder';
 
+/** One pass through the quotes, and a date's place in it */
 export interface QuoteRotation {
     /** The quote indices in the order this pass shows them */
     order: readonly number[];
@@ -9,9 +10,13 @@ export interface QuoteRotation {
 }
 
 /**
- * Where a date falls in the quote rotation. Each pass through the list has
- * its own shuffle, so every quote shows once before any repeats. Changing the
- * number of quotes reshuffles the order.
+ * Finds where a date falls in the quote rotation. Each pass through the list
+ * takes one day per quote and has its own shuffle, so every quote shows once
+ * before any repeats. The shuffle depends only on the date and the count, so
+ * every visitor gets the same order with nothing stored.
+ * @param count How many quotes there are, at least 3.
+ * @param date The visitor's current date.
+ * @returns The pass the date falls in, and the date's place in it.
  */
 export function getQuoteRotation(count: number, date: Date): QuoteRotation {
     const day = getLocalDayNumber(date);

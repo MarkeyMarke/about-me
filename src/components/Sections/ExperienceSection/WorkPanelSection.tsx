@@ -4,16 +4,18 @@ import type { WorkExperience } from './types';
 import { WorkRoleDetails } from './WorkRoleDetails';
 import styles from './__styles__/WorkPanel.module.scss';
 
+/** Props for {@link WorkPanelSection} */
 interface WorkPanelSectionProps {
+    /** The job to show */
     job: WorkExperience;
 }
 
+/** One job. Several roles at it, from promotions, show as a timeline. */
 export function WorkPanelSection({ job }: WorkPanelSectionProps) {
     const headingId = useId();
     const { company, href, logo, logoAltText, description, roles } = job;
 
     return (
-        // A self-contained entry, named by its heading for screen readers
         <article
             className={styles.workPanelSection}
             aria-labelledby={headingId}
@@ -32,7 +34,6 @@ export function WorkPanelSection({ job }: WorkPanelSectionProps) {
                         <WorkRoleDetails role={roles[0]} />
                     </div>
                 ) : (
-                    // Promotions at one job read as a timeline, newest first
                     <ol
                         className={`${styles.workPanelCompanyRoleDetails} ${styles.workPanelRoleTimeline}`}
                         aria-label={`Roles at ${company}`}

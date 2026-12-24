@@ -3,7 +3,6 @@
 @use 'src/constants/scss/focus';
 @use 'src/constants/scss/pressed';
 
-// The line that sets the switch apart from the section links
 $divider: primitives.$blue-700;
 $label-size: 18px;
 $knob-size: 22px;

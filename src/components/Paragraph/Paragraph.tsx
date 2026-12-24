@@ -1,13 +1,17 @@
 import type { ReactNode } from 'react';
 import styles from './__styles__/Paragraph.module.scss';
 
+/** Props for {@link Paragraph} */
 interface ParagraphProps {
+    /** The text. It goes in a `<p>`, so it can only hold inline content. */
     children: ReactNode;
+    /** A heading above the box */
     title?: string;
     /** One level below the section's heading */
     headingLevel?: 2 | 3;
 }
 
+/** Text in a raised box, with an optional heading. */
 export function Paragraph({
     children,
     title = '',

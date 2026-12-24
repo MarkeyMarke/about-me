@@ -4,6 +4,7 @@ import { ANILIST_USER_NAME } from '../constants/anilistUserName';
 const ANILIST_API_URL = 'https://graphql.anilist.co';
 const QUERY = `query { User(name: "${ANILIST_USER_NAME}") { avatar { large } statistics { anime { count episodesWatched minutesWatched } } } }`;
 
+/** AniList's answer to `QUERY`, before its values have been checked */
 interface StatsAnswer {
     data?: {
         User?: {
@@ -20,8 +21,10 @@ const isNumber = (value: unknown): value is number =>
     typeof value === 'number' && Number.isFinite(value);
 
 /**
- * Mark's current anime totals and avatar from AniList. Rejects on any
- * problem, so the page uses its saved copies of both.
+ * Asks AniList for Mark's current anime totals and avatar.
+ * @param signal Cancels the request when aborted.
+ * @returns The checked totals and avatar address. Rejects on any problem, so
+ * the caller can fall back to the saved copies.
  */
 export const fetchAniListProfile = async (
     signal: AbortSignal,

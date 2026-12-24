@@ -23,6 +23,7 @@ const renderSkill = ({ id, icon, title, items }: Skill) => (
     />
 );
 
+/** Every skill group, in two columns on wide screens and one elsewhere. */
 export function SkillsPanel() {
     const isOneColumn = useIsDeviceNarrower(DOUBLE_COLUMN_VIEWPORT_PX);
 

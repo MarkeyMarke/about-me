@@ -8,6 +8,11 @@ const avatarSrcs = new WeakMap<
     Promise<string | null>
 >();
 
+/**
+ * Finds an avatar address that loads.
+ * @param profile The live profile, or null when AniList didn't answer.
+ * @returns The address, or null when its picture doesn't load.
+ */
 const chooseAvatarSrc = async (
     profile: Promise<AniListProfile | null>,
 ): Promise<string | null> => {
@@ -18,9 +23,12 @@ const chooseAvatarSrc = async (
 };
 
 /**
- * The avatar picture to show, for reading with React's `use()`: the address
- * AniList gives, or the last known one if AniList doesn't answer, or null if
- * the picture doesn't load. It resolves once the picture has loaded.
+ * Gets the avatar picture to show, for reading with React's `use()`.
+ * @param profile The live profile. Each one gets a single promise, so passing
+ * the same profile again returns the same promise.
+ * @returns A promise that resolves once the picture has loaded, to the address
+ * AniList gives, or the last known one if AniList doesn't answer. It resolves
+ * to null if the picture doesn't load.
  */
 export const getAvatarSrc = (
     profile: Promise<AniListProfile | null>,

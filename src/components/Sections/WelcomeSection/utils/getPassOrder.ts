@@ -1,7 +1,10 @@
 /**
- * Returns a generator of numbers in [0, 1) that gives the same sequence for
- * the same seed, unlike Math.random. Uses mulberry32
+ * Makes a random number generator that, unlike Math.random, gives the same
+ * sequence for the same seed. Uses mulberry32
  * (https://github.com/bryc/code/blob/master/jshash/PRNGs.md#mulberry32).
+ * @param seed Which sequence to give.
+ * @returns A function that gives the next number, from 0 up to but not
+ * including 1.
  */
 function createSeededRandom(seed: number): () => number {
     /* eslint-disable no-bitwise -- the generator relies on 32-bit integer math */
@@ -16,8 +19,12 @@ function createSeededRandom(seed: number): () => number {
     /* eslint-enable no-bitwise -- only the generator needs it */
 }
 
-// Shuffles 0..count-1 by sorting on seeded random keys, so it's the same
-// every time for the same pass
+/**
+ * Shuffles the quote indices, the same way every time for the same pass.
+ * @param count How many quotes there are.
+ * @param pass Which pass through the list it is.
+ * @returns The numbers from 0 to `count - 1`, shuffled.
+ */
 function shuffleForPass(count: number, pass: number): number[] {
     const random = createSeededRandom(pass);
 
@@ -34,8 +41,11 @@ function shuffleForPass(count: number, pass: number): number[] {
 }
 
 /**
- * The order quotes are shown in during one pass through the list. Needs at
- * least 3 quotes.
+ * Works out the order quotes are shown in during one pass through the list.
+ * @param count How many quotes there are, at least 3.
+ * @param pass Which pass it is. Each one has its own order.
+ * @returns The quote indices in the order to show them. The first is never
+ * the quote the previous pass ended on.
  */
 export function getPassOrder(count: number, pass: number): number[] {
     const order = shuffleForPass(count, pass);

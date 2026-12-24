@@ -3,7 +3,6 @@
 
 $title-size: primitives.$font-size-16;
 $background: primitives.$blue-600;
-// Behind a cover's title when its card is hovered or focused
 $overlay: rgba(colors.$hover-background, 0.85);
 $overlay-pressed: rgba(colors.$pressed-background, 0.85);
 
@@ -72,7 +71,6 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
         outline: 3px solid transparent;
     }
 
-    // Pressed: the card sinks back a little, with the soft blue pressed look
     &:active {
         transform: translateY(-2px);
 

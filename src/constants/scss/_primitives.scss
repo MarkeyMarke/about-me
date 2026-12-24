@@ -2,7 +2,6 @@
 // colors and font stacks are written. Shared roles (colors, fonts) and local
 // variables in component styles point at these.
 
-// Palette
 $white: #fff;
 $black: #000;
 $gray-100: #e8e8e8;
@@ -21,13 +20,11 @@ $navy-800: #1a2d59;
 $navy-900: #16244a;
 $navy-950: #0f1a38;
 
-// Font stacks
 $font-arial: 'Arial', 'Helvetica', sans-serif;
 $font-franklin: 'Franklin Gothic Medium', 'Arial Narrow', 'Arial', sans-serif;
 $font-impact: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
 $font-georgia: 'Georgia', serif;
 
-// Type scale
 $font-size-16: 16px;
 $font-size-20: 20px;
 $font-size-28: 28px;

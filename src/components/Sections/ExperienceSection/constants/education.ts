@@ -2,7 +2,7 @@ import mhsLogo from '../images/mhsLogo.jpg';
 import sjsuLogo from '../images/sjsuLogo.png';
 import type { Education } from '../types';
 
-/* Schools, most recent first. */
+/** Schools, most recent first */
 export const EDUCATION: readonly Education[] = [
     {
         id: 'sjsu',

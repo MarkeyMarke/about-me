@@ -1,10 +1,7 @@
 import { FAVORITE_QUOTES } from '../favoriteQuotes';
 
-/*
-    The longest a quote's text and its credit ("Character, Work") may be, so
-    a quote reads at a glance and doesn't push the rest of the page far down.
-    Shorten a quote that's too long, or leave it out.
-*/
+// Keeps a quote readable at a glance, without pushing the rest of the page far
+// down. The credit is "Character, Work".
 const MAX_QUOTE_LENGTH = 160;
 const MAX_QUOTE_CREDIT_LENGTH = 60;
 

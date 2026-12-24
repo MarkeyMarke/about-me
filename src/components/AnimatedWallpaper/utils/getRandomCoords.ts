@@ -6,7 +6,10 @@ export type CircleCoords = Record<
     string
 >;
 
-/** A random start and end point anywhere on the screen. */
+/**
+ * Picks a random start and end point anywhere on the screen.
+ * @returns The CSS variables the drift animation reads, in `vw` and `vh`.
+ */
 export const getRandomCoords = (): CircleCoords => {
     return {
         '--start-x': `${getRandomNumber()}vw`,

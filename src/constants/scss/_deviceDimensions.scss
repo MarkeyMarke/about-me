@@ -7,16 +7,10 @@ $mini-main-page-vertical-padding: 10px;
 
 $hamburger-nav-height: 56px;
 
-/*
-    The minimum width needed to support normal spacing and font sizes
-    Calculates: Main page padding + page section width
-*/
+// The widest screen that gets the narrow spacing and font sizes
 $narrow-viewport-min-width: calc(
     ($main-page-horizontal-padding * 2) + $page-section-min-width
 );
 
-/*
-    The minimum width needed for screens to support side nav
-    Calculates: Side nav width + main page padding + page section width
-*/
+// The widest screen that gets the menu button instead of the side nav
 $desktop-viewport-min-width: calc($nav-width + $narrow-viewport-min-width);

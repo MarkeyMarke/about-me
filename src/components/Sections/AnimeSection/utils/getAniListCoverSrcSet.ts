@@ -1,6 +1,10 @@
 import type { FavoriteAnime } from '../types';
 
-/** The large cover at 1x, plus the extra large one for 2x screens. */
+/**
+ * Lists an anime's covers for sharp and regular screens.
+ * @param anime The anime whose covers to use.
+ * @returns A `srcset` with the large cover at 1x and the extra large at 2x.
+ */
 export const getAniListCoverSrcSet = ({
     coverUrl,
     coverUrl2x,

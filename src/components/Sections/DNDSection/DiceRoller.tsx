@@ -6,9 +6,9 @@ import { getRandomNumber } from '@/utils/getRandomNumber';
 import { getRollResponse } from './utils/getRollResponse';
 import styles from './__styles__/DiceRoller.module.scss';
 
-// Shown in the bubble before the first roll
 const ROLL_PROMPT = 'Roll for initiative!';
 
+/** A d20 to click, with a chat bubble for the DM's reaction to each roll. */
 export function DiceRoller() {
     const diceRef = useRef<SVGSVGElement>(null);
     const [diceText, setDiceText] = useState('20');
@@ -72,13 +72,11 @@ export function DiceRoller() {
                     ref={diceRef}
                 />
             </button>
-            {/* Keeps the bubble's space so nothing moves between rolls */}
             <div className={styles.bubbleSpace}>
                 <p className={cn(styles.bubble, isRolling && styles.rolling)}>
                     {response}
                 </p>
             </div>
-            {/* Read out each new roll with its reaction */}
             <div className="visually-hidden" aria-live="polite">
                 {announcement}
             </div>

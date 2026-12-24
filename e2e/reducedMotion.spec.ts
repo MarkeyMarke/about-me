@@ -5,7 +5,6 @@ import { openPage } from './utils/openPage';
 
 const getCircles = (page: Page) => page.getByTestId('wallpaper-circle');
 
-/** Where each circle is now. */
 const getPositions = (page: Page) =>
     getCircles(page).evaluateAll((circles) =>
         circles.map((circle) => getComputedStyle(circle).transform),

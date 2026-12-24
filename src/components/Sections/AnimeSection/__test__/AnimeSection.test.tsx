@@ -27,7 +27,6 @@ const answerWith = (profile: AniListProfile | null) => {
     vi.mocked(getAniListProfile).mockReturnValue(Promise.resolve(profile));
 };
 
-// AniList hasn't answered yet
 const createPendingRequest = () =>
     new Promise<never>(() => {
         // Never answers
@@ -51,7 +50,6 @@ const renderSection = async () => {
     let result: ReturnType<typeof render> | undefined;
     await act(async () => {
         result = render(<AnimeSection sectionRef={{ current: null }} />);
-        // Lets answered promises (AniList, then the avatar picture) settle
         await waitForNextTask();
     });
     if (!result) {
@@ -169,7 +167,6 @@ describe('AnimeSection', () => {
         await renderSection();
 
         const paragraph = getStatsParagraph();
-        // Screen readers hear "Loading" in a part of the page marked busy
         expect(
             within(paragraph).getByText('Loading', {
                 selector: '[aria-busy="true"] *',
