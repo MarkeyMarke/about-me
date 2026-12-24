@@ -27,13 +27,20 @@ $button-halo: 4px;
     align-self: stretch;
     display: flex;
     flex-direction: column;
+    // Gives the flip its depth
+    perspective: 1100px;
 
     @media (max-width: dimensions.$narrow-viewport-min-width) {
         width: 100%;
+        // Stacked under the photo, `flex: 1` would override the height that
+        // slides during a flip
+        flex: none;
     }
 
     .badge {
         position: absolute;
+        // Stays in front of the box while it flips
+        z-index: 1;
         top: -14px;
         left: 20px;
         padding: 6px 14px;
@@ -52,6 +59,9 @@ $button-halo: 4px;
         line-height: 1.4;
         font-family: $quote-family;
         flex: 1;
+        // Lets the box be shorter than its text while its height slides
+        min-height: 0;
+        overflow: clip;
         margin: 0;
         background-color: $quote-background;
         padding: 1.6em 1em 1em;
@@ -70,6 +80,8 @@ $button-halo: 4px;
     // each quote, so the button never moves under the finger
     .new-quote-button {
         position: absolute;
+        // Stays in front of the box while it flips
+        z-index: 1;
         top: -$button-size * 0.5;
         right: $button-inset;
         box-shadow: 0 0 0 $button-halo colors.$surface;

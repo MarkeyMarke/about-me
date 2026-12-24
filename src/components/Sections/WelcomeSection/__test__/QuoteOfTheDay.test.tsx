@@ -58,6 +58,9 @@ describe('QuoteOfTheDay', () => {
     beforeEach(() => {
         vi.useFakeTimers({ toFake: ['Date'] });
         vi.setSystemTime(LOAD_DATE);
+        // Reduced motion, which changes the quote at once. jsdom can't play
+        // the flip, so e2e/newQuote.spec.ts covers it.
+        vi.stubGlobal('matchMedia', () => ({ matches: true }));
     });
 
     afterEach(() => {
