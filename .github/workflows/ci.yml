@@ -1,8 +1,8 @@
 # Runs the checks on every pull request and on pushes to main: type-check,
-# lint (these workflow files included), unit tests, the production build and
-# browser tests. A push to main (a merged pull request) then publishes that
-# build to the gh-pages branch, which GitHub Pages serves. PR previews are in
-# preview.yml.
+# lint (these workflow files included), unit tests and the production build.
+# Pull requests also run the browser tests. A push to main (a merged pull
+# request) then publishes that build to the gh-pages branch, which GitHub Pages
+# serves. PR previews are in preview.yml.
 name: CI
 
 on:
@@ -81,6 +81,9 @@ jobs:
   # Its own job, so it runs alongside the other checks
   browser-tests:
     name: Browser tests
+    # Not on main: a pull request has to pass them, up to date with main, before
+    # it can merge, so there they could only fail at random
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     # Fails a stuck run soon, instead of after GitHub's 6 hours
     timeout-minutes: 10
@@ -120,8 +123,6 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    # Not browser-tests: they already had to pass on the pull request, and a
-    # random browser failure shouldn't hold up a deploy
     needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
