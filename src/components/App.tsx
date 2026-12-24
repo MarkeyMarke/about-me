@@ -74,6 +74,7 @@ export function App() {
                 <DNDSection sectionRef={dndRef} />
                 <GameDevSection sectionRef={gameDevRef} />
                 <AnimeSection sectionRef={animeRef} />
+                {/* Tells the nav when the end of the page is on screen */}
                 <div ref={pageEndRef} />
             </main>
         </div>
