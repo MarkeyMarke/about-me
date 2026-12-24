@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { DESKTOP_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX } from '@/constants/deviceDimensions';
 
 /**
  * Finds the section links, after opening the menu on screens that hide them
@@ -9,7 +9,7 @@ import { DESKTOP_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
  */
 export const openNav = async (page: Page): Promise<Locator> => {
     const width = page.viewportSize()?.width ?? 0;
-    if (width <= DESKTOP_VIEWPORT_MIN_WIDTH_PX) {
+    if (width <= MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX) {
         await page
             .getByRole('button', { name: 'Open navigation menu' })
             .click();

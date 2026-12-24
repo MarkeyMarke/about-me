@@ -12,7 +12,7 @@ $phone-viewport-max-width: 600px;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
 
-    @media (max-width: dimensions.$narrow-viewport-min-width) {
+    @media (max-width: dimensions.$narrow-viewport-max-width) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
         padding: 14px;

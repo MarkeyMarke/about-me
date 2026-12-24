@@ -1,4 +1,3 @@
-import { getStringHashCode } from './utils/getStringHashCode';
 import type { WorkRole } from './types';
 
 /** Props for {@link WorkRoleDetails} */
@@ -17,7 +16,7 @@ export function WorkRoleDetails({ role }: WorkRoleDetailsProps) {
             <span>{role.dates}</span>
             <ul>
                 {role.highlights.map((highlight) => (
-                    <li key={getStringHashCode(highlight)}>{highlight}</li>
+                    <li key={highlight}>{highlight}</li>
                 ))}
             </ul>
         </>

@@ -10,7 +10,7 @@ import {
     useWallpaperPause,
 } from '@/components/AnimatedWallpaper';
 import {
-    DESKTOP_VIEWPORT_MIN_WIDTH_PX,
+    MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX,
     HAMBURGER_NAV_HEIGHT_PX,
 } from '@/constants/deviceDimensions';
 import { useCurrentSectionIndex } from '@/utils/useCurrentSectionIndex';
@@ -36,7 +36,9 @@ export function App() {
 
     // On narrower screens the sticky header covers the top of the page, and
     // a section hidden under it shouldn't count as the one on screen
-    const hasStickyHeader = useIsDeviceNarrower(DESKTOP_VIEWPORT_MIN_WIDTH_PX);
+    const hasStickyHeader = useIsDeviceNarrower(
+        MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX,
+    );
     const currentSectionIndex = useCurrentSectionIndex(sectionRefs, {
         topInsetPx: hasStickyHeader ? HAMBURGER_NAV_HEIGHT_PX : 0,
         pageEndRef,

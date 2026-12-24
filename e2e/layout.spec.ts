@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import {
-    DESKTOP_VIEWPORT_MIN_WIDTH_PX,
-    NARROW_VIEWPORT_MIN_WIDTH_PX,
+    MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX,
+    NARROW_VIEWPORT_MAX_WIDTH_PX,
 } from '@/constants/deviceDimensions';
 import { PHONE_VIEWPORT } from './constants/phoneViewport';
 import { test } from './utils/test';
@@ -14,10 +14,10 @@ const widths = [
     PHONE_VIEWPORT.width,
     600,
     768,
-    NARROW_VIEWPORT_MIN_WIDTH_PX,
-    NARROW_VIEWPORT_MIN_WIDTH_PX + 1,
-    DESKTOP_VIEWPORT_MIN_WIDTH_PX,
-    DESKTOP_VIEWPORT_MIN_WIDTH_PX + 1,
+    NARROW_VIEWPORT_MAX_WIDTH_PX,
+    NARROW_VIEWPORT_MAX_WIDTH_PX + 1,
+    MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX,
+    MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX + 1,
     1440,
     1920,
 ];
@@ -50,8 +50,8 @@ widths.forEach((width) => {
     });
 });
 
-test('show the menu button up to the desktop width', async ({ page }) => {
-    await openPageAtWidth(page, DESKTOP_VIEWPORT_MIN_WIDTH_PX);
+test('show the menu button up to its widest screen', async ({ page }) => {
+    await openPageAtWidth(page, MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX);
 
     await expect(
         page.getByRole('button', { name: 'Open navigation menu' }),
@@ -63,7 +63,7 @@ test('show the menu button up to the desktop width', async ({ page }) => {
 });
 
 test('show the side nav beside the page above that width', async ({ page }) => {
-    await openPageAtWidth(page, DESKTOP_VIEWPORT_MIN_WIDTH_PX + 1);
+    await openPageAtWidth(page, MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX + 1);
 
     await expect(
         page.getByRole('button', { name: 'Open navigation menu' }),

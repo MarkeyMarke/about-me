@@ -16,7 +16,7 @@ $timeline-role-gap: 20px;
         display: flex;
         gap: 40px;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             flex-direction: column;
             gap: 10px;
             align-items: center;
@@ -34,7 +34,7 @@ $timeline-role-gap: 20px;
                 padding-bottom: 8px;
                 margin: 0;
 
-                @media (max-width: dimensions.$narrow-viewport-min-width) {
+                @media (max-width: dimensions.$narrow-viewport-max-width) {
                     font-size: fonts.$heading-size-narrow;
                 }
             }

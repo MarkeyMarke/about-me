@@ -11,7 +11,7 @@
         gap: 20px;
         justify-content: center;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             flex-direction: column;
         }
 

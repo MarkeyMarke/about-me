@@ -2,7 +2,7 @@ import { faLaptopCode } from '@fortawesome/free-solid-svg-icons/faLaptopCode';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { sectionData } from '@/constants/sectionData';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
-import { DESKTOP_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
+import { MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX } from '@/constants/deviceDimensions';
 import { NavItem } from './NavItem';
 import styles from './__styles__/NavBar.module.scss';
 import { HamburgerNavBar } from './HamburgerNavBar';
@@ -20,7 +20,7 @@ export function NavBar({
     isWallpaperPaused,
     onWallpaperToggle,
 }: NavBarProps) {
-    const isNarrow = useIsDeviceNarrower(DESKTOP_VIEWPORT_MIN_WIDTH_PX);
+    const isNarrow = useIsDeviceNarrower(MENU_BUTTON_VIEWPORT_MAX_WIDTH_PX);
 
     if (isNarrow) {
         return (

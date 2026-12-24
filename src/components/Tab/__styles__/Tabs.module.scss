@@ -71,7 +71,7 @@ $small-tab-font-size: primitives.$font-size-16;
     font-size: fonts.$body-size;
     border-radius: 0 8px 8px;
 
-    @media (max-width: dimensions.$narrow-viewport-min-width) {
+    @media (max-width: dimensions.$narrow-viewport-max-width) {
         font-size: fonts.$body-size-narrow;
     }
 }

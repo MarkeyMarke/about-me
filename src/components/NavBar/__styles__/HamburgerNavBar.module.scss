@@ -61,7 +61,7 @@ $item-divider-end: 20px;
         font-family: fonts.$nav-family;
         color: colors.$on-surface;
 
-        @media (max-width: dimensions.$narrow-viewport-min-width) {
+        @media (max-width: dimensions.$narrow-viewport-max-width) {
             svg {
                 display: none;
             }
