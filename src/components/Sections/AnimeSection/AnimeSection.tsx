@@ -38,9 +38,6 @@ const renderCoverGrid = ({ label, anime }: AnimeTab) => (
     <CoverGrid covers={anime.map(toCover)} label={label} phoneColumns={2} />
 );
 
-const getGenreIndex = (genreId: string) =>
-    FAVORITE_ANIME_TABS.findIndex(({ id }) => id === genreId);
-
 const [defaultTab] = FAVORITE_ANIME_TABS;
 const tabData = FAVORITE_ANIME_TABS.map((tab): TabItem => ({
     id: tab.id,
@@ -54,7 +51,9 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     const tabListRef = useRef<HTMLDivElement>(null);
     const layout = useTabsLayout(containerRef, tabListRef);
     // For the dropdown's covers; the tabs slide their own
-    const { panelRef, switchPanel } = useSlideSwitch();
+    const { panelRef, prepareSlide } = useSlideSwitch(
+        FAVORITE_ANIME_TABS.findIndex(({ id }) => id === selectedId),
+    );
     // Whether keyboard focus is on the tabs or the dropdown. The browser does
     // fire a blur when the focused control is removed, but React ignores
     // events during its commit, so this stays true across a switch.
@@ -148,13 +147,8 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
                             tabs={FAVORITE_ANIME_TABS}
                             selectedId={selectedId}
                             onSelect={(id) => {
-                                switchPanel(
-                                    () => {
-                                        setSelectedId(id);
-                                    },
-                                    getGenreIndex(id) >
-                                        getGenreIndex(selectedId),
-                                );
+                                prepareSlide();
+                                setSelectedId(id);
                             }}
                         />
                         {/* Keyed by genre, so each genre starts at its first card */}

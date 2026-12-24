@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { faArrowRotateRight } from '@fortawesome/free-solid-svg-icons/faArrowRotateRight';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { InlineLink } from '@/components/InlineLink';
@@ -35,47 +34,77 @@ const SPIN_TIMING: KeyframeAnimationOptions = {
 /**
  * Which quote to show: the day's quote at first, then the next one in the
  * rotation each time showNext is called, wrapping round to the day's quote.
+ * changeCount is how many times it has been called.
  */
 function useQuoteRotation(count: number) {
     // Picked once on load, so the quote doesn't change while the page is open
     const [rotation] = useState(() => getQuoteRotation(count, new Date()));
-    const [position, setPosition] = useState(rotation.start);
+    const [changeCount, setChangeCount] = useState(0);
 
     return {
-        index: rotation.order[position] ?? 0,
+        index: rotation.order[(rotation.start + changeCount) % count] ?? 0,
+        changeCount,
         showNext: () => {
-            setPosition((current) => (current + 1) % count);
+            setChangeCount((current) => current + 1);
         },
     };
 }
 
 /**
- * Flips the card over, calling showNext while it's edge-on, and slides the
- * content below to its new place as the card lands. With reduced motion, only
- * calls showNext.
+ * Flips the card over to the next quote, spinning the button's icon, and
+ * slides the content below to its new place as the card lands. With reduced
+ * motion, only calls showNext.
  */
-function useFlip(showNext: () => void) {
+function useFlip(changeCount: number, showNext: () => void) {
     const containerRef = useRef<HTMLDivElement>(null);
     const cardRef = useRef<HTMLElement>(null);
     const iconRef = useRef<SVGSVGElement>(null);
     const turnRef = useRef<Animation>(undefined);
     const slideRef = useRef<Animation>(undefined);
     const isNextPendingRef = useRef(false);
+    // The box as it was just before the quote changed, and the finished
+    // tip-away that is holding the card edge-on, if there is one
+    const oldBoxRef = useRef<{ height: number; tipAway?: Animation }>(
+        undefined,
+    );
 
-    const showNextAndSlide = (container: HTMLElement) => {
+    const showNextAndSlide = (container: HTMLElement, tipAway?: Animation) => {
         isNextPendingRef.current = false;
-        // Measured mid-slide too, so a new slide carries on from there
-        const oldHeight = container.getBoundingClientRect().height;
+        oldBoxRef.current = {
+            // Mid-slide too, so a new slide carries on from there
+            height: container.getBoundingClientRect().height,
+            tipAway,
+        };
+        showNext();
+    };
+
+    // Runs once the new quote is on the page but before the browser paints,
+    // so the box can be measured without showing at its full height first
+    useLayoutEffect(() => {
+        const container = containerRef.current;
+        const card = cardRef.current;
+        const oldBox = oldBoxRef.current;
+        oldBoxRef.current = undefined;
+        if (!container || !card || !oldBox) {
+            return;
+        }
+
         slideRef.current?.cancel();
-        // Updates the page right away, so the new height can be measured
-        // eslint-disable-next-line @eslint-react/dom-no-flush-sync -- one small update per press
-        flushSync(showNext);
         const newHeight = container.getBoundingClientRect().height;
         slideRef.current = container.animate(
-            { height: [`${oldHeight}px`, `${newHeight}px`] },
+            { height: [`${oldBox.height}px`, `${newHeight}px`] },
             { duration: LANDING_MS, easing: 'ease-out' },
         );
-    };
+
+        // Not when another press has already started the next flip
+        if (oldBox.tipAway && turnRef.current === oldBox.tipAway) {
+            oldBox.tipAway.cancel();
+            turnRef.current = card.animate(LANDING_FRAMES, {
+                duration: LANDING_MS,
+                easing: 'ease-out',
+            });
+        }
+    }, [changeCount]);
 
     const flip = () => {
         const container = containerRef.current;
@@ -101,15 +130,9 @@ function useFlip(showNext: () => void) {
         turnRef.current = tipAway;
         tipAway.addEventListener('finish', () => {
             // Finished just as another press cut it off
-            if (turnRef.current !== tipAway) {
-                return;
+            if (turnRef.current === tipAway) {
+                showNextAndSlide(container, tipAway);
             }
-            showNextAndSlide(container);
-            tipAway.cancel();
-            turnRef.current = card.animate(LANDING_FRAMES, {
-                duration: LANDING_MS,
-                easing: 'ease-out',
-            });
         });
     };
 
@@ -121,8 +144,11 @@ interface QuoteOfTheDayProps {
 }
 
 export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
-    const { index, showNext } = useQuoteRotation(quotes.length);
-    const { containerRef, cardRef, iconRef, flip } = useFlip(showNext);
+    const { index, changeCount, showNext } = useQuoteRotation(quotes.length);
+    const { containerRef, cardRef, iconRef, flip } = useFlip(
+        changeCount,
+        showNext,
+    );
     const quote = quotes[index];
 
     if (!quote) {

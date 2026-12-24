@@ -91,3 +91,27 @@ test('count every press made during a flip', async ({ page }) => {
         )
         .toBeCloseTo(quotes[PRESS_COUNT]?.contentTop ?? 0, 0);
 });
+
+test('swing the box back in with the new quote on it', async ({ page }) => {
+    const quotes = await getNextQuotes(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openPage(page);
+    // Notes the box's text as each half of the flip starts
+    await getQuote(page).evaluate((box) => {
+        const animate = box.animate.bind(box);
+        const startTexts: (string | null)[] = [];
+        const noteTextAndAnimate: typeof box.animate = (frames, options) => {
+            startTexts.push(box.textContent);
+            box.setAttribute('data-start-texts', JSON.stringify(startTexts));
+            return animate(frames, options);
+        };
+        Object.assign(box, { animate: noteTextAndAnimate });
+    });
+
+    await getNewQuoteButton(page).click();
+
+    await expect(getQuote(page)).toHaveAttribute(
+        'data-start-texts',
+        JSON.stringify([quotes[0]?.text, quotes[1]?.text]),
+    );
+});

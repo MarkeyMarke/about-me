@@ -40,22 +40,18 @@ export function Tabs({
     const ownTabListRef = useRef<HTMLDivElement>(null);
     const tabListRef = parentTabListRef ?? ownTabListRef;
     const selectedTab = selectedId ?? ownSelectedTab;
-    const { panelRef, switchPanel } = useSlideSwitch();
+    const { panelRef, prepareSlide } = useSlideSwitch(
+        tabData.findIndex(({ id }) => id === selectedTab),
+    );
 
     const tabsClassName = cn(styles.tabs, className);
 
     // A parent that sets selectedId decides what shows; otherwise the tabs
     // switch themselves and onSelect only reports the choice
     const handleSelectTab = (_event: unknown, id: string) => {
-        const getIndex = (tabId: string) =>
-            tabData.findIndex((tab) => tab.id === tabId);
-        switchPanel(
-            () => {
-                setOwnSelectedTab(id);
-                onSelect?.(id);
-            },
-            getIndex(id) > getIndex(selectedTab),
-        );
+        prepareSlide();
+        setOwnSelectedTab(id);
+        onSelect?.(id);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
