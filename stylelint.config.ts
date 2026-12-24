@@ -1,3 +1,5 @@
+import type { Config } from 'stylelint';
+
 export default {
     extends: ['stylelint-config-standard-scss'],
     rules: {
@@ -18,4 +20,4 @@ export default {
         'scss/dollar-variable-empty-line-before': null,
         'scss/operator-no-newline-after': null,
     },
-};
+} satisfies Config;

@@ -49,8 +49,8 @@ Warnings fail every linter, the same as errors.
 
 | Tool                                                                               | Checks                                                  | Config                |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------- |
-| [ESLint](https://eslint.org/)                                                      | Code, including its formatting and doc comments         | `eslint.config.js`    |
-| [Stylelint](https://stylelint.io/)                                                 | SCSS                                                    | `stylelint.config.js` |
+| [ESLint](https://eslint.org/)                                                      | Code, including its formatting and doc comments         | `eslint.config.ts`    |
+| [Stylelint](https://stylelint.io/)                                                 | SCSS                                                    | `stylelint.config.ts` |
 | [knip](https://knip.dev/)                                                          | Unused files, exports and dependencies                  | `knip.config.ts`      |
 | [Prettier](https://prettier.io/)                                                   | Formatting                                              | `.prettierrc.json`    |
 | [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://zizmor.sh/) | Mistakes and security problems in workflows, in CI only | `ci.yml`              |
