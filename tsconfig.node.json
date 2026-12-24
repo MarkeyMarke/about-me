@@ -25,6 +25,8 @@
         "vite.config.ts",
         "playwright.config.ts",
         "knip.config.ts",
+        "eslint.config.ts",
+        "stylelint.config.ts",
         "eslint"
     ]
 }

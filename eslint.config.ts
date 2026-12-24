@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import type { Linter } from 'eslint';
 import globals from 'globals';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -15,8 +16,8 @@ import regexp from 'eslint-plugin-regexp';
 import unicorn from 'eslint-plugin-unicorn';
 import node from 'eslint-plugin-n';
 import jsdoc from 'eslint-plugin-jsdoc';
-import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass.ts';
-import { importPathStyle } from './eslint/rules/importPathStyle.ts';
+import { noUndefinedStyleClass } from './eslint/rules/noUndefinedStyleClass';
+import { importPathStyle } from './eslint/rules/importPathStyle';
 
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
@@ -26,8 +27,8 @@ const configFiles = [
     'vite.config.ts',
     'playwright.config.ts',
     'knip.config.ts',
-    'eslint.config.js',
-    'stylelint.config.js',
+    'eslint.config.ts',
+    'stylelint.config.ts',
 ];
 const nodeFiles = ['eslint/**/*.ts', ...configFiles];
 const projectRoot = import.meta.dirname;
@@ -37,7 +38,7 @@ const projectRoot = import.meta.dirname;
  * @param name A regex the name has to match, as an ESLint selector writes it.
  * @returns The selectors, for function declarations and arrow functions.
  */
-const selectExportedFunctions = (name) => [
+const selectExportedFunctions = (name: string) => [
     `ExportNamedDeclaration > FunctionDeclaration[id.name=${name}]`,
     `ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name=${name}] > ArrowFunctionExpression`,
 ];
@@ -68,7 +69,8 @@ export default [
     ...airbnb.react.recommended,
     ...airbnb.react.typescript,
     js.configs.recommended,
-    react.configs.flat.recommended,
+    // Spread, since the plugin types it as possibly missing
+    { ...react.configs.flat.recommended },
     ...tseslint.configs.strictTypeChecked.map((config) => ({
         ...config,
         files: tsFiles,
@@ -119,10 +121,7 @@ export default [
         },
     },
     // Rules of Hooks plus the React 19 / React Compiler checks.
-    {
-        plugins: { 'react-hooks': reactHooks },
-        rules: reactHooks.configs['recommended-latest'].rules,
-    },
+    reactHooks.configs.flat['recommended-latest'],
     // React best practices that know React 19, with type information. It
     // replaces eslint-plugin-react's rules that check the same things; the
     // official react-hooks rules above stay on.
@@ -491,7 +490,7 @@ export default [
     },
 
     {
-        files: ['eslint.config.js'],
+        files: ['eslint.config.ts'],
         rules: {
             // These packages only expose ES module entry points, which the
             // import plugin's resolver can't follow.
@@ -507,4 +506,4 @@ export default [
             ],
         },
     },
-];
+] satisfies Linter.Config[];

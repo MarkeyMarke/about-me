@@ -44,7 +44,7 @@ export default {
     compilers: { scss: compileScss },
     // The local lint rule's tests read these stylesheets by file name.
     ignore: ['eslint/rules/__test__/fixtures/**'],
-    // eslint.config.js sets a jsx-a11y rule, which knip doesn't trace back
+    // eslint.config.ts sets a jsx-a11y rule, which knip doesn't trace back
     // to this package.
     ignoreDependencies: ['eslint-plugin-jsx-a11y'],
 } satisfies KnipConfig;
