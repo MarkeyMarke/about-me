@@ -42,22 +42,12 @@ export function App() {
         pageEndRef,
     });
 
+    // On load, the browser looks for the hash's section before React has
+    // rendered it. An unusual hash like #123 is safe here, but would make
+    // querySelector throw and blank the page.
     useEffect(() => {
-        if (window.location.href.indexOf('#') > 0) {
-            const hash = window.location.href.split('#')[1] ?? '';
-            // Not querySelector, which throws on a hash like #123 and would
-            // blank the whole page
-            const anchorMarker = document.getElementById(hash);
-            if (anchorMarker) {
-                const timeout = setTimeout(() => {
-                    anchorMarker.scrollIntoView(true);
-                }, 50);
-                return () => {
-                    clearTimeout(timeout);
-                };
-            }
-        }
-        return undefined;
+        const sectionId = window.location.hash.slice(1);
+        document.getElementById(sectionId)?.scrollIntoView();
     }, []);
 
     return (
