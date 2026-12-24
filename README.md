@@ -82,7 +82,7 @@ npx playwright install chromium webkit
 
 ## Updating the page's content
 
-Ask Claude to update the anime, games, quotes, skills, work history, education or Steam avatar. The sources, rules and steps are in [`update-page-data`](.claude/skills/update-page-data/SKILL.md).
+Ask Claude to update the anime, games, quotes, skills, work history, education, Steam avatar or link preview thumbnail (the picture LinkedIn shows). After every update it also checks whether the thumbnail still has your current GitHub photo. A browser test checks the rest of the thumbnail against the site. The sources, rules and steps are in [`update-page-data`](.claude/skills/update-page-data/SKILL.md).
 
 ## Pull requests
 
