@@ -119,7 +119,7 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 **Rules:**
 
-- Most recent first, each with a unique `id`.
+- Most recent first, each with a unique `id`, including the roles within a job.
 - Same fields as the existing entries (`src/components/Sections/ExperienceSection/types.ts`). Dates read like `August 2020 - Present`.
 - Logo: save it in `src/components/Sections/ExperienceSection/images/` (camelCase name ending in `Logo`), import it, and set its alt text to `<Name> logo`. Delete a logo nothing imports anymore.
 

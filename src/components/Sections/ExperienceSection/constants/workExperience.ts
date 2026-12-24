@@ -14,6 +14,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
             'A company leading the production of cloud-based software for the global life sciences industry',
         roles: [
             {
+                id: 'senior-software-engineer',
                 title: 'Senior Software Engineer, UI Components',
                 dates: 'March 2025 - Present',
                 highlights: [
@@ -25,6 +26,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
                 ],
             },
             {
+                id: 'software-engineer',
                 title: 'Software Engineer',
                 dates: 'April 2022 - March 2025',
                 highlights: [
@@ -37,6 +39,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
                 ],
             },
             {
+                id: 'associate-software-engineer',
                 title: 'Associate Software Engineer',
                 dates: 'August 2020 - April 2022',
                 highlights: [
@@ -57,6 +60,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
             "A student resource center under one of San Jose State University's academic programs",
         roles: [
             {
+                id: 'supplemental-instruction-lead',
                 title: 'Supplemental Instruction Lead',
                 dates: 'January 2018 - May 2019',
                 highlights: [

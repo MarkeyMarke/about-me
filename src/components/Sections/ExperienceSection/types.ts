@@ -16,7 +16,9 @@ export interface Skill {
 
 /** One title held at a job, such as before or after a promotion */
 export interface WorkRole {
-    /** The job title. Unique within its job. */
+    /** Unique within its job */
+    id: string;
+    /** The job title */
     title: string;
     /** When it was held, like "April 2022 - March 2025" */
     dates: string;
