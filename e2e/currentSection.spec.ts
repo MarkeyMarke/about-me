@@ -4,6 +4,7 @@ import { test } from './utils/test';
 import { openNav } from './utils/openNav';
 import { openPage } from './utils/openPage';
 import { getSectionTitle } from './utils/getSectionTitle';
+import { expectTitleInView } from './utils/expectTitleInView';
 
 const { ANIME, ...sectionsAbove } = sectionData;
 
@@ -22,6 +23,10 @@ test.describe('the current section in the nav', () => {
                     behavior: 'instant',
                 });
             });
+            // Also makes the browser draw some frames. On Linux, WebKit can
+            // take seconds to draw one after a single scripted jump, and only
+            // then reports which sections are on screen.
+            await expectTitleInView(page, section);
 
             const nav = await openNav(page);
 
@@ -40,6 +45,7 @@ test.describe('the current section in the nav', () => {
                 behavior: 'instant',
             });
         });
+        await expectTitleInView(page, ANIME);
         await expect(
             page.getByRole('region', { name: sectionData.GAME_DEV.label }),
         ).toBeInViewport();
