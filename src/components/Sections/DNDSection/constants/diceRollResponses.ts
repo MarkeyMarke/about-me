@@ -1,12 +1,9 @@
-/*
-    What the DM says after each roll of the D&D section's d20, in bands
-    from natural 1 to natural 20. A line from the roll's band is picked at
-    random, never the same line twice in a row.
-    To add a line, put it in its band and keep it within
-    MAX_ROLL_RESPONSE_LENGTH characters (in
-    __test__/diceRollResponses.test.ts).
-*/
-
+/**
+ * What the DM says after each roll of the d20, in bands from natural 1 to
+ * natural 20. Each band needs at least two lines, so the same one never shows
+ * twice in a row. New lines have to fit within `MAX_ROLL_RESPONSE_LENGTH`, in
+ * `__test__/diceRollResponses.test.ts`.
+ */
 export const DICE_ROLL_RESPONSES = [
     {
         lowest: 1,

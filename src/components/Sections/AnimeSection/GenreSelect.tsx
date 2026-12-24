@@ -1,9 +1,13 @@
 import { useId } from 'react';
 import styles from './__styles__/GenreSelect.module.scss';
 
+/** Props for {@link GenreSelect} */
 interface GenreSelectProps {
+    /** The genres to choose from, in the order they're listed */
     tabs: readonly { id: string; label: string }[];
+    /** The id of the genre being shown */
     selectedId: string;
+    /** Called with a genre's id when it's chosen */
     onSelect: (id: string) => void;
 }
 

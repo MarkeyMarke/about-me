@@ -8,8 +8,9 @@ import { compile } from 'sass';
 const cache = new Map<string, { modified: number; classes: Set<string> }>();
 
 /**
- * A class as code reads it from the stylesheet: Vite's camelCaseOnly turns
- * `.image-link` into `styles.imageLink`. Class names here are kebab-case.
+ * Renames a class the way Vite's camelCaseOnly setting does.
+ * @param className The class as the stylesheet writes it, like `image-link`.
+ * @returns The name code reads it by, like `imageLink`.
  */
 const toCamelCase = (className: string) =>
     className
@@ -23,6 +24,12 @@ const toCamelCase = (className: string) =>
         })
         .join('');
 
+/**
+ * Compiles a stylesheet and collects its classes.
+ * @param path The stylesheet's full path.
+ * @param loadPaths Where Sass looks for `@use` paths.
+ * @returns The classes, in camelCase.
+ */
 const readClasses = (path: string, loadPaths: string[]) => {
     const modified = statSync(path).mtimeMs;
     const cached = cache.get(path);

@@ -8,6 +8,8 @@ const CHECK_INTERVAL_MS = 250;
  * and below the sticky header on screens that have one. Titles also pass by
  * while the page is still scrolling, so only a title that's in the same place
  * on two checks in a row counts.
+ * @param page The page to check.
+ * @param section The section whose title to look for.
  */
 export const expectTitleInView = async (page: Page, section: Section) => {
     const title = getSectionTitle(page, section);

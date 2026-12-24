@@ -169,7 +169,6 @@ describe('NavBar', () => {
         expect(experience).toHaveAttribute('aria-current', 'location');
         expect(welcome).not.toHaveAttribute('aria-current');
 
-        // Picking a section closes the menu
         await userEvent.click(dnd);
         expect(hamburgerButton).toHaveAttribute('aria-expanded', 'false');
     });

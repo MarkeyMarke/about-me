@@ -27,7 +27,6 @@ $button-halo: 4px;
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    // Gives the flip its depth
     perspective: 1100px;
 
     @media (max-width: dimensions.$narrow-viewport-min-width) {

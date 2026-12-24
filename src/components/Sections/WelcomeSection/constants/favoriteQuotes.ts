@@ -2,13 +2,11 @@ import { getAniListAnimeUrl } from '@/utils/getAniListAnimeUrl';
 import { getSteamStoreUrl } from '@/utils/getSteamStoreUrl';
 import type { FavoriteQuote } from '../types';
 
-/*
-    Quotes for the quote of the day, from anime and games Mark likes.
-    To add one: keep it SFW, within the length caps in
-    __test__/favoriteQuotes.test.ts, and at most three per work.
-    Leave out lines that could read, out of context, like Mark's own mean or
-    selfish view. Adding or removing a quote reshuffles the daily order.
-*/
+/**
+ * Quotes for the quote of the day. The rules for picking them are in
+ * `.claude/skills/update-page-data/SKILL.md`. Adding or removing one
+ * reshuffles the daily order.
+ */
 export const FAVORITE_QUOTES: readonly FavoriteQuote[] = [
     {
         text: 'Youth is a lie, and it is evil.',

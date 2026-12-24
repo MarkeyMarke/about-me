@@ -1,6 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-interface CurrentSectionOptions {
+/** Options for {@link useCurrentSectionIndex} */
+export interface CurrentSectionOptions {
     /** How much of the top of the screen a sticky header covers */
     topInsetPx: number;
     /**
@@ -12,10 +13,13 @@ interface CurrentSectionOptions {
 }
 
 /**
- * The index of the first section with any part on screen, not counting what's
- * hidden under a sticky header, or -1 before the browser has reported.
- * `sectionRefs` must keep the same identity between renders, or the sections
- * are observed again on every render.
+ * Tracks which section is on screen, so the nav can mark it.
+ * @param sectionRefs The sections, from top to bottom. Must be the same array
+ * on every render, or the sections are observed again each time.
+ * @param options What else decides which section counts as current.
+ * @returns The index of the first section with any part on screen, not
+ * counting what's hidden under a sticky header, or -1 before the browser has
+ * reported.
  */
 export function useCurrentSectionIndex(
     sectionRefs: readonly RefObject<Element | null>[],

@@ -2,9 +2,10 @@
 const IMAGE_TIMEOUT_MS = 3000;
 
 /**
- * Loads a picture in the background, so it can show fully loaded. Resolves to
- * true once it has loaded, or false if it fails or takes over 3 seconds.
- * Never rejects.
+ * Loads a picture in the background, so it can show fully loaded.
+ * @param src The picture's URL.
+ * @returns A promise of true once it has loaded, or false if it fails or takes
+ * over 3 seconds. It never rejects.
  */
 export const loadImage = (src: string): Promise<boolean> =>
     new Promise((resolve) => {

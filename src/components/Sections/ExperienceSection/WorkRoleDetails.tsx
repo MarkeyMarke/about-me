@@ -1,10 +1,13 @@
 import { getStringHashCode } from './utils/getStringHashCode';
 import type { WorkRole } from './types';
 
+/** Props for {@link WorkRoleDetails} */
 interface WorkRoleDetailsProps {
+    /** The role to show */
     role: WorkRole;
 }
 
+/** A role's title, dates and highlights. */
 export function WorkRoleDetails({ role }: WorkRoleDetailsProps) {
     return (
         <>
@@ -14,7 +17,6 @@ export function WorkRoleDetails({ role }: WorkRoleDetailsProps) {
             <span>{role.dates}</span>
             <ul>
                 {role.highlights.map((highlight) => (
-                    // Technically the contents are unique already, but we shouldn't use display values as keys
                     <li key={getStringHashCode(highlight)}>{highlight}</li>
                 ))}
             </ul>

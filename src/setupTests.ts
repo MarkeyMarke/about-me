@@ -1,15 +1,9 @@
-// jest-dom adds custom matchers for asserting on DOM nodes.
-// allows you to do things like:
-// expect(element).toHaveTextContent(/react/i)
-// learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom/vitest';
 import { REDUCED_MOTION_QUERY } from '@/constants/reducedMotionQuery';
 
-// No test reaches the network. Tests that need an answer stub fetch again.
-// jsdom has no ResizeObserver or IntersectionObserver, so both get one that
-// never reports anything. It has no matchMedia either, so it gets one that
-// matches only reduced motion, since jsdom can't play animations. Tests that
-// need more stub them again.
+// jsdom lacks these browser APIs and tests must not reach the network, so each
+// gets a stand-in. matchMedia matches only reduced motion, since jsdom can't
+// play animations. Tests that need more stub them again.
 class SilentObserver {
     observe = vi.fn();
 

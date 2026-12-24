@@ -5,10 +5,13 @@ const MINUTES_PER_DAY = 1440;
 const formatWithCommas = (value: number) => value.toLocaleString('en-US');
 
 /**
- * Words a total as a lower bound, like "more than 800": rounded down to a
- * multiple of `step`, so it stays true as the total grows, even when the
- * saved numbers are out of date. A total that's already round, or under one
- * step, reads best as the exact number.
+ * Words a total as a lower bound, like "more than 800", so it stays true as
+ * the total grows, even when the saved numbers are out of date.
+ * @param value The exact total.
+ * @param step Rounds the total down to a multiple of this.
+ * @param prefix The words before the number, like "more than".
+ * @returns The wording, or just the exact number when it's already round or
+ * under one step.
  */
 const formatLowerBound = (value: number, step: number, prefix: string) => {
     const roundedDown = Math.floor(value / step) * step;
@@ -17,7 +20,12 @@ const formatLowerBound = (value: number, step: number, prefix: string) => {
         : `${prefix} ${formatWithCommas(roundedDown)}`;
 };
 
-/** Words the statistics for the Anime paragraph. */
+/**
+ * Words the statistics for the Anime paragraph.
+ * @param stats The exact totals.
+ * @returns Each total's wording, like "more than 800", with the minutes
+ * turned into days.
+ */
 export const formatAnimeStats = ({
     count,
     episodesWatched,

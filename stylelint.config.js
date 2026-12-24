@@ -1,6 +1,3 @@
-// Checks the SCSS files for mistakes Prettier doesn't look for: unknown or
-// duplicate properties, invalid values, redundant shorthands and so on.
-// Prettier still owns the layout.
 export default {
     extends: ['stylelint-config-standard-scss'],
     rules: {

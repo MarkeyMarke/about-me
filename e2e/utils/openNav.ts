@@ -1,7 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 import { DESKTOP_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
 
-/** The section links, after opening the menu on screens that hide them in it. */
+/**
+ * Finds the section links, after opening the menu on screens that hide them
+ * in it.
+ * @param page The page to look in.
+ * @returns The locator of the nav that holds the links.
+ */
 export const openNav = async (page: Page): Promise<Locator> => {
     const width = page.viewportSize()?.width ?? 0;
     if (width <= DESKTOP_VIEWPORT_MIN_WIDTH_PX) {

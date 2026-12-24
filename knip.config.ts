@@ -2,14 +2,16 @@ import { existsSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
 import type { KnipConfig } from 'knip';
 
-// knip finds files, exports and dependencies that nothing uses:
-// `npm run lint:unused`.
-
 const projectRoot = import.meta.dirname;
 const sassModuleRule = /@(?:use|forward|import)\s+'([^']+)'/g;
 
-// Sass looks for a partial next to the stylesheet first, then in the project
-// root, which vite.config.ts adds to its loadPaths.
+/**
+ * Finds the file a Sass `@use` loads. Sass looks next to the stylesheet first,
+ * then in the project root, which vite.config.ts adds to its loadPaths.
+ * @param fromDir The stylesheet's folder.
+ * @param spec The path the `@use` names.
+ * @returns The file's full path, or undefined when there's none.
+ */
 const findPartial = (fromDir: string, spec: string) =>
     [fromDir, projectRoot]
         .map((base) => resolve(base, spec))
@@ -19,8 +21,13 @@ const findPartial = (fromDir: string, spec: string) =>
         ])
         .find((path) => existsSync(path));
 
-// Turns each `@use` into an import knip can follow, so a partial counts as
-// used when a stylesheet loads it.
+/**
+ * Turns each `@use` into an import knip can follow, so a partial counts as
+ * used when a stylesheet loads it.
+ * @param text The stylesheet's source.
+ * @param filePath The stylesheet's full path.
+ * @returns JavaScript that imports every partial it loads.
+ */
 const compileScss = (text: string, filePath: string) => {
     const fromDir = dirname(filePath);
     return [...text.matchAll(sassModuleRule)]

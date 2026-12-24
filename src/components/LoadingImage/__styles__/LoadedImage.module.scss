@@ -4,7 +4,6 @@
 
 @include fadeIn.keyframes;
 
-// The stand-in shown when there's no image
 .missing {
     @include fillParent.fill-parent;
 

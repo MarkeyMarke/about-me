@@ -6,6 +6,7 @@ import { sectionData } from '@/constants/sectionData';
 import { NavItem } from './NavItem';
 import { SideDrawer } from './SideDrawer';
 import { WallpaperToggle } from './WallpaperToggle';
+import type { NavBarProps } from './types';
 import styles from './__styles__/HamburgerNavBar.module.scss';
 
 const sectionDataValues = Object.values(sectionData);
@@ -18,7 +19,11 @@ const SWIPE_MAX_DURATION_MS = 500;
 // Phones use swipes from the screen's edges to go back or forward a page
 const SCREEN_EDGE_WIDTH_PX = 30;
 
-/** Whether the element, or anything around it, can scroll sideways. */
+/**
+ * Checks whether an element, or anything around it, can scroll sideways.
+ * @param target Where the touch started.
+ * @returns True when a sideways swipe there would scroll something.
+ */
 const isInSidewaysScroller = (target: EventTarget | null): boolean => {
     let element = target instanceof Element ? target : null;
     while (element) {
@@ -33,8 +38,11 @@ const isInSidewaysScroller = (target: EventTarget | null): boolean => {
     return false;
 };
 
+/** What to do for each swipe {@link usePageSwipe} hears */
 interface SwipeHandlers {
+    /** Called when a finger swipes from right to left */
     onSwipeLeft: () => void;
+    /** Called when a finger swipes from left to right */
     onSwipeRight: () => void;
 }
 
@@ -42,9 +50,9 @@ interface SwipeHandlers {
  * Listens for quick one-finger sideways swipes anywhere on the page. Leaves
  * out touches that already mean something else: scrolling, pinching, panning
  * a zoomed-in page, and the phone's own back and forward swipes.
+ * @param handlers What to do for each direction. They needn't be memoized.
  */
 function usePageSwipe({ onSwipeLeft, onSwipeRight }: SwipeHandlers) {
-    // Always calls the latest handlers, without re-running the effect below
     const handleSwipe = useEffectEvent((distanceX: number) => {
         if (distanceX > 0) {
             onSwipeRight();
@@ -115,17 +123,12 @@ function usePageSwipe({ onSwipeLeft, onSwipeRight }: SwipeHandlers) {
     }, []);
 }
 
-interface HamburgerNavBarProps {
-    scrollSpyIndex: number;
-    isWallpaperPaused: boolean;
-    onWallpaperToggle: () => void;
-}
-
+/** The nav on narrower screens: a sticky header with a slide-out menu. */
 export function HamburgerNavBar({
     scrollSpyIndex,
     isWallpaperPaused,
     onWallpaperToggle,
-}: HamburgerNavBarProps) {
+}: NavBarProps) {
     const [showMenu, setShowMenu] = useState(false);
     const menuId = useId();
 

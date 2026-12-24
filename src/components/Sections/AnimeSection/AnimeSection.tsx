@@ -20,11 +20,17 @@ import { getAvatarSrc } from './utils/getAvatarSrc';
 import { getAniListCoverSrcSet } from './utils/getAniListCoverSrcSet';
 import styles from './__styles__/AnimeSection.module.scss';
 
+/** Props for {@link AnimeSection} */
 interface AnimeSectionProps {
+    /** Gives the parent the section, to track which one is on screen */
     sectionRef: Ref<HTMLElement>;
 }
 
-/** A favorite anime as a card in the cover grid. */
+/**
+ * Turns a favorite anime into a card for the cover grid.
+ * @param anime The anime to show.
+ * @returns The card, linking to the anime's AniList page.
+ */
 const toCover = (anime: FavoriteAnime): Cover => ({
     id: String(anime.anilistId),
     title: anime.title,
@@ -45,6 +51,10 @@ const tabData = FAVORITE_ANIME_TABS.map((tab): TabItem => ({
     content: renderCoverGrid(tab),
 }));
 
+/**
+ * Mark's favorite anime by genre and live AniList numbers. The genres are tabs,
+ * or a dropdown when the tabs don't fit.
+ */
 export function AnimeSection({ sectionRef }: AnimeSectionProps) {
     const [selectedId, setSelectedId] = useState(defaultTab?.id ?? '');
     const containerRef = useRef<HTMLDivElement>(null);
@@ -78,16 +88,12 @@ export function AnimeSection({ sectionRef }: AnimeSectionProps) {
             )
             ?.focus();
     }, [layout]);
-    // Requested once per page load and shared, so this is the same promise
-    // on every render
     const profile = getAniListProfile();
     const selectedTab =
         FAVORITE_ANIME_TABS.find(({ id }) => id === selectedId) ?? defaultTab;
     // Narrow screens stack the avatar under the text. It's moved in the HTML,
     // not with CSS order, so Tab reaches it in the order it's shown.
     const isNarrow = useIsDeviceNarrower(NARROW_VIEWPORT_MIN_WIDTH_PX);
-    // Shimmers until AniList answers and the chosen picture has loaded, then
-    // fades it in
     const avatar = (
         <ImageLink
             href={ANILIST_PROFILE_URL}

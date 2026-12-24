@@ -24,7 +24,7 @@ $title-size: primitives.$font-size-40;
     box-shadow: 0 5px 5px colors.$shadow;
     z-index: zIndex.$nav-bar;
 
-    /* CSS specific to iOS devices */
+    // iOS only: there, 100vh reaches under Safari's address bar
     @supports (-webkit-touch-callout: none) {
         height: -webkit-fill-available;
     }
@@ -77,7 +77,6 @@ $title-size: primitives.$font-size-40;
     }
 
     .wallpaper-toggle {
-        // Pushed to the bottom of the nav, away from the section links
         margin-top: auto;
     }
 }

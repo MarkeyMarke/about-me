@@ -4,7 +4,9 @@ import styles from './__styles__/ImageLink.module.scss';
 
 type ImageFit = 'logo' | 'photo';
 
+/** Props for {@link ImageLink} */
 interface ImageLinkProps {
+    /** The page the link opens, in a new tab */
     href: string;
     /**
      * The image's URL, or a promise of one. A promise must be the same object
@@ -12,12 +14,14 @@ interface ImageLinkProps {
      * fades in, or a plain disc shows if it resolves to null.
      */
     image: string | Promise<string | null>;
+    /** Describes the image for screen readers */
     imageAltText: string;
     /**
      * Where the link goes. The link reads as "More info: <label>", starting
      * with the words shown on hover so voice control users can say them.
      */
     label: string;
+    /** A caption under the circle */
     subText?: string;
     /** Extra classes for the outer container, so a parent can place it */
     className?: string;
@@ -25,6 +29,7 @@ interface ImageLinkProps {
     imageFit?: ImageFit;
 }
 
+/** A round image that links to another site, showing "More info" on hover. */
 export function ImageLink({
     href,
     image,

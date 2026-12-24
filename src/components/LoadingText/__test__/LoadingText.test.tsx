@@ -33,7 +33,6 @@ describe('LoadingText', () => {
             </p>,
         );
 
-        // Screen readers hear "Loading" in a part of the page marked busy
         expect(
             screen.getByText('Loading', { selector: '[aria-busy="true"] *' }),
         ).toBeInTheDocument();

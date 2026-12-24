@@ -15,11 +15,11 @@ import {
 } from '@/constants/deviceDimensions';
 import { useCurrentSectionIndex } from '@/utils/useCurrentSectionIndex';
 import { useIsDeviceNarrower } from '@/utils/useIsDeviceNarrower';
-// Loaded after the components' styles, like the old App.scss, so the cascade
-// stays the same.
+// Has to load after the components' styles: the cascade depends on the order
 import '@/styles/global.scss';
 import styles from './__styles__/App.module.scss';
 
+/** The whole page: the wallpaper, the nav and every section. */
 export function App() {
     const welcomeRef = useRef<HTMLElement>(null);
     const expRef = useRef<HTMLElement>(null);
@@ -64,7 +64,6 @@ export function App() {
                 <DNDSection sectionRef={dndRef} />
                 <GameDevSection sectionRef={gameDevRef} />
                 <AnimeSection sectionRef={animeRef} />
-                {/* Tells the nav when the end of the page is on screen */}
                 <div ref={pageEndRef} />
             </main>
         </div>

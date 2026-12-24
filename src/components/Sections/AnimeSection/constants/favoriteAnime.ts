@@ -12,6 +12,7 @@ export const ANIME_STATS_FALLBACK: AnimeStats = {
     minutesWatched: 238023,
 };
 
+/** The genre tabs, in the order they show */
 export const FAVORITE_ANIME_TABS: readonly AnimeTab[] = [
     {
         id: 'anime-sports-music',

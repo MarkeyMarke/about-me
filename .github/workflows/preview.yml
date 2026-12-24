@@ -1,6 +1,6 @@
-# Publishes each pull request's build as a preview at
-# https://www.markcasapao.dev/pr-preview/pr-<number>/ and, once it is live,
-# comments the link on the PR (or a link to the logs if it failed). The preview is updated on every push and removed when the PR closes.
+# Publishes each pull request's build at
+# https://www.markcasapao.dev/pr-preview/pr-<number>/ and comments the link once
+# it's live.
 name: PR preview
 
 on:

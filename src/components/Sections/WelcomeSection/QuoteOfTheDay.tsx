@@ -32,9 +32,11 @@ const SPIN_TIMING: KeyframeAnimationOptions = {
 };
 
 /**
- * Which quote to show: the day's quote at first, then the next one in the
- * rotation each time showNext is called, wrapping round to the day's quote.
- * changeCount is how many times it has been called.
+ * Picks which quote to show: the day's quote at first, then the next one in
+ * the rotation, wrapping round to the day's quote.
+ * @param count How many quotes there are.
+ * @returns The quote's index, how many times it has changed, and `showNext`,
+ * which moves on to the next quote.
  */
 function useQuoteRotation(count: number) {
     // Picked once on load, so the quote doesn't change while the page is open
@@ -54,6 +56,11 @@ function useQuoteRotation(count: number) {
  * Flips the card over to the next quote, spinning the button's icon, and
  * slides the content below to its new place as the card lands. With reduced
  * motion, only calls showNext.
+ * @param changeCount How many times the quote has changed, which tells the
+ * hook when the next one is on the page.
+ * @param showNext Switches to the next quote. Called once the card is edge-on.
+ * @returns Refs for the box, the card inside it and the button's icon, and
+ * `flip`, which starts the flip.
  */
 function useFlip(changeCount: number, showNext: () => void) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -139,10 +146,16 @@ function useFlip(changeCount: number, showNext: () => void) {
     return { containerRef, cardRef, iconRef, flip };
 }
 
+/** Props for {@link QuoteOfTheDay} */
 interface QuoteOfTheDayProps {
+    /** The quotes to rotate through, at least 3 */
     quotes: readonly FavoriteQuote[];
 }
 
+/**
+ * A quote that's the same for every visitor on a given day, with a button for
+ * the next one. Nothing is saved, so a reload goes back to the day's quote.
+ */
 export function QuoteOfTheDay({ quotes }: QuoteOfTheDayProps) {
     const { index, changeCount, showNext } = useQuoteRotation(quotes.length);
     const { containerRef, cardRef, iconRef, flip } = useFlip(

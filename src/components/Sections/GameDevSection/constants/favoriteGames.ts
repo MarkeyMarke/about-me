@@ -7,15 +7,21 @@ import threeHousesCover2x from '../images/threeHousesCover2x.jpg';
 import unicornOverlordCover from '../images/unicornOverlordCover.jpg';
 import unicornOverlordCover2x from '../images/unicornOverlordCover2x.jpg';
 
+/** A game whose link and cover come from its Steam app ID */
 interface SteamGame {
+    /** A short unique abbreviation */
     id: string;
+    /** The store's name for the game */
     title: string;
     /** From the store URL: store.steampowered.com/app/<steamAppId>/... */
     steamAppId: number;
 }
 
+/** A game that isn't on Steam, with its cover saved in `../images/` */
 interface NintendoGame {
+    /** A short unique abbreviation */
     id: string;
+    /** The store's name for the game */
     title: string;
     /** The game's page on the Nintendo store */
     href: string;
@@ -25,7 +31,11 @@ interface NintendoGame {
     cover2x: string;
 }
 
-/** A game on Steam: its link and cover come from its app ID. */
+/**
+ * Makes the card for a game on Steam.
+ * @param game The game's name and app ID.
+ * @returns A card linking to the Steam store.
+ */
 const createSteamCover = ({ id, title, steamAppId }: SteamGame): Cover => ({
     id,
     title,
@@ -36,8 +46,10 @@ const createSteamCover = ({ id, title, steamAppId }: SteamGame): Cover => ({
 });
 
 /**
- * A game only on consoles: it links to the Nintendo store, and its cover is
- * saved in the project, since the store has no portrait cover to load.
+ * Makes the card for a game that's only on consoles. Its cover is saved in the
+ * project, since the Nintendo store has no portrait cover to load.
+ * @param game The game's name, store page and saved covers.
+ * @returns A card linking to the Nintendo store.
  */
 const createNintendoCover = ({
     id,
@@ -54,11 +66,7 @@ const createNintendoCover = ({
     siteName: 'Nintendo',
 });
 
-/*
-    Favorite games, in the same order as on the Discord profile.
-    Games on Steam use createSteamCover(); the rest use createNintendoCover(), with
-    their covers saved in ../images/.
-*/
+/** Favorite games, in the same order as on Mark's Discord profile */
 export const FAVORITE_GAMES: readonly Cover[] = [
     createSteamCover({
         id: 'GoT',

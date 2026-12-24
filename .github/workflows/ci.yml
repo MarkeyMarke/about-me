@@ -1,8 +1,5 @@
-# Runs the checks on every pull request and on pushes to main: type-check,
-# lint (these workflow files included), unit tests and the production build.
-# Pull requests also run the browser tests. A push to main (a merged pull
-# request) then publishes that build to the gh-pages branch, which GitHub Pages
-# serves. PR previews are in preview.yml.
+# Checks every pull request, and deploys main once its checks pass. PR previews
+# are in preview.yml.
 name: CI
 
 on:
@@ -126,7 +123,6 @@ jobs:
     needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    # Pushes the build to the gh-pages branch, which GitHub Pages serves.
     permissions:
       contents: write
     steps:

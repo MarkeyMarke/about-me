@@ -2,12 +2,18 @@ import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 import { pickTabsLayout } from './pickTabsLayout';
 import type { TabsLayout } from '../types';
 
+/** The pixels each size of tabs needs, left out until it's been measured */
 interface TabWidths {
     regular?: number;
     small?: number;
 }
 
-// The tab buttons don't shrink, so together they are as wide as the tabs need.
+/**
+ * Measures the width the tabs need. The tab buttons don't shrink, so it's
+ * their widths added up.
+ * @param tabList The element that holds the tabs.
+ * @returns The width in pixels.
+ */
 const measureTabs = (tabList: HTMLElement | null) =>
     Array.from(tabList?.querySelectorAll('[role="tab"]') ?? []).reduce(
         (sum, tab) => sum + tab.getBoundingClientRect().width,
@@ -20,6 +26,10 @@ const measureTabs = (tabList: HTMLElement | null) =>
  * measures them before the browser paints, then rechecks the fit whenever the
  * container resizes. Once the web fonts load it measures again, since the
  * fallback font has different widths.
+ * @param containerRef The element whose width the tabs have to fit in.
+ * @param tabListRef The tab list to measure. The caller has to render it in
+ * whichever size this returns, or the measurements are wrong.
+ * @returns The layout to render.
  */
 export const useTabsLayout = (
     containerRef: RefObject<HTMLElement | null>,

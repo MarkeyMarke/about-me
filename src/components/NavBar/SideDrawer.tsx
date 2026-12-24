@@ -17,23 +17,31 @@ import styles from './__styles__/SideDrawer.module.scss';
 const FOCUSABLE =
     'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
+/** Props for {@link SideDrawer} */
 interface SideDrawerProps {
-    /** Names the dialog for screen readers */
+    /** Names the dialog and its close button for screen readers */
     label: string;
+    /** The dialog's id, for the opener's `aria-controls` */
     id?: string;
+    /** Whether it's open. It stays mounted until it has slid out. */
     show: boolean;
+    /** Called when the visitor asks to close it; the parent sets `show` */
     onHide: () => void;
+    /** The panel's content, below its header */
     children?: ReactNode;
-    /** Extra classes for the panel, the header and the body, for theming */
+    /** Extra classes for the panel */
     className?: string;
+    /** Extra classes for the header, which holds the close button */
     headerClassName?: string;
+    /** Extra classes for the body, which holds the content */
     bodyClassName?: string;
 }
 
 /**
- * A panel that slides in from the left over a dimmed backdrop.
- * It closes on Escape, a backdrop click, or the close button, keeps focus
- * inside while open, and gives focus back to the opener when it closes.
+ * A panel that slides in from the left over a dimmed backdrop. It closes on
+ * Escape, a backdrop click, or the close button. While open it keeps focus
+ * inside and the page behind it from scrolling, and it gives focus back to
+ * the opener when it closes.
  */
 export function SideDrawer({
     label,
@@ -48,13 +56,11 @@ export function SideDrawer({
     const [isMounted, setIsMounted] = useState(show);
     const [isVisible, setIsVisible] = useState(false);
     const drawerRef = useRef<HTMLDivElement>(null);
-    // Always calls the latest onHide, without re-running the effect below.
     const hide = useEffectEvent(() => {
         onHide();
     });
 
-    // On show, mount first. On hide, remove "show" right away. Setting state
-    // while rendering, instead of in an effect, saves an extra render.
+    // Setting state while rendering, not in an effect, saves an extra render
     if (show && !isMounted) {
         setIsMounted(true);
     }
@@ -62,7 +68,6 @@ export function SideDrawer({
         setIsVisible(false);
     }
 
-    // On hide, unmount after the slide-out transition.
     useEffect(() => {
         if (show) {
             return undefined;
@@ -76,8 +81,6 @@ export function SideDrawer({
         };
     }, [show]);
 
-    // Once mounted off-screen, force a layout and then add the "show" class,
-    // so the browser animates the slide-in from the starting position.
     useLayoutEffect(() => {
         if (show && isMounted && !isVisible) {
             // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- reading offsetWidth makes the browser apply the hidden position before "show" is added
@@ -87,8 +90,6 @@ export function SideDrawer({
         }
     }, [show, isMounted, isVisible]);
 
-    // While mounted: lock page scroll, trap focus, close on Escape, and
-    // restore focus to whatever had it before the drawer opened.
     useEffect(() => {
         if (!isMounted) {
             return undefined;

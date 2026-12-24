@@ -8,11 +8,8 @@
 @use 'src/constants/scss/currentSection';
 
 $title-size: primitives.$font-size-30;
-// The menu's close X
 $close-size: 1.25rem;
-// The line under the menu's header
 $divider: primitives.$blue-700;
-// The faint lines between menu items, starting at the labels
 $item-divider: rgba(primitives.$white, 0.18);
 $item-divider-start: 48px;
 $item-divider-end: 20px;
@@ -70,7 +67,6 @@ $item-divider-end: 20px;
             }
         }
 
-        // The first and last name share a line, and stack when they don't fit
         .nav-title-names {
             display: flex;
             flex-wrap: wrap;
@@ -94,8 +90,7 @@ $item-divider-end: 20px;
         background-color: colors.$surface;
         border-bottom: 1px solid $divider;
 
-        // The close X: white, with a round background that shows only on
-        // hover, keyboard focus and press
+        // The close X
         button {
             color: colors.$on-surface;
             opacity: 1;
@@ -127,7 +122,6 @@ $item-divider-end: 20px;
         padding: 0;
 
         .wallpaper-toggle {
-            // At the bottom of the menu, away from the section links
             margin-top: auto;
         }
 
@@ -153,8 +147,8 @@ $item-divider-end: 20px;
             @include currentSection.bar('.scrollspy-active', 20px);
             @include focus.ring(-4px, 6px);
 
-            // A faint line between items, from the label to just short of the
-            // edge, so it separates them without boxing each one in
+            // Stops short of both edges, so it separates the items without
+            // boxing each one in
             &:not(:last-child)::after {
                 content: '';
                 position: absolute;

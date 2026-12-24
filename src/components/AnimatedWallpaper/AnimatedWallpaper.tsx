@@ -10,10 +10,19 @@ const CIRCLE_COUNT = 20;
 // How long a circle's drift takes, matching the animation in the styles
 const DRIFT_SECONDS = 20;
 
-/** Spreads the circles over the drift, so all of them already show. */
+/**
+ * Spreads the circles over the drift, so all of them already show.
+ * @param index Which circle it is, counting from 0.
+ * @returns A negative animation delay in seconds, which starts the circle
+ * partway through its drift.
+ */
 const getMidDriftDelay = (index: number): number =>
     (-DRIFT_SECONDS * (index + 1)) / (CIRCLE_COUNT + 1);
 
+/**
+ * Sends a circle on a new random drift once its last one ends.
+ * @param event The circle's `animationend` event.
+ */
 const changePosition = (event: AnimationEvent) => {
     const circle = event.target;
     if (!(circle instanceof HTMLElement)) {
@@ -40,6 +49,10 @@ const changePosition = (event: AnimationEvent) => {
     });
 };
 
+/**
+ * Keeps the circles moving, by starting a new drift whenever one ends.
+ * @param containerRef The element that holds the circles.
+ */
 function useMovingCircles(containerRef: RefObject<HTMLElement | null>) {
     useEffect(() => {
         const container = containerRef.current;
@@ -53,10 +66,13 @@ function useMovingCircles(containerRef: RefObject<HTMLElement | null>) {
     }, [containerRef]);
 }
 
+/** Props for {@link AnimatedWallpaper} */
 interface AnimatedWallpaperProps {
+    /** Holds every circle still where it is */
     isPaused: boolean;
 }
 
+/** The circles that drift behind the page. Hidden from screen readers. */
 export function AnimatedWallpaper({ isPaused }: AnimatedWallpaperProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     // Circles normally appear one by one. Paused from the start, they never
@@ -64,8 +80,7 @@ export function AnimatedWallpaper({ isPaused }: AnimatedWallpaperProps) {
     const [hasStartedPaused] = useState(isPaused);
     useMovingCircles(containerRef);
     return (
-        // Decoration only, so screen readers skip it. With no role or name to
-        // find it by, tests use the test ids.
+        // With no role or name to find it by, tests use the test ids
         <div
             className={cn(styles.wallpaper, isPaused && styles.paused)}
             ref={containerRef}

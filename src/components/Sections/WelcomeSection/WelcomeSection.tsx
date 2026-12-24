@@ -12,10 +12,13 @@ import { getProfilePictureSrc } from './utils/getProfilePictureSrc';
 import { QuoteOfTheDay } from './QuoteOfTheDay';
 import styles from './__styles__/WelcomeSection.module.scss';
 
+/** Props for {@link WelcomeSection} */
 interface WelcomeSectionProps {
+    /** Gives the parent the section, to track which one is on screen */
     sectionRef: Ref<HTMLElement>;
 }
 
+/** The first section: Mark's picture, a quote, an intro and contact links. */
 export function WelcomeSection({ sectionRef }: WelcomeSectionProps) {
     return (
         <PageSection

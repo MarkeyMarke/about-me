@@ -1,9 +1,12 @@
 import type { Page } from '@playwright/test';
 
 /**
- * From now on, holds every new script animation of any of these CSS
- * properties at a point between 0 (its start) and 1 (its end), so a slow
- * machine can't miss it.
+ * From now on, holds every new script animation of the given properties still,
+ * so a slow machine can't miss it.
+ * @param page The page whose animations to hold.
+ * @param properties The CSS properties. An animation of any of them is held.
+ * @param progress Where to hold it, from 0 (its start) to 1 (its end).
+ * @returns A promise that resolves once the page is set up.
  */
 export const holdAnimations = (
     page: Page,

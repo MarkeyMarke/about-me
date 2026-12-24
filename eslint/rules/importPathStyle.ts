@@ -27,12 +27,23 @@ const MODULE_PATH_CALLS = new Set([
 
 const toPosix = (path: string) => path.replaceAll('\\', '/');
 
-// A relative import path, which must start with a dot
+/**
+ * Writes a path the way an import needs it.
+ * @param fromDir The importing file's folder.
+ * @param target The path to import.
+ * @returns A relative path that starts with a dot.
+ */
 const toRelativePath = (fromDir: string, target: string) => {
     const path = toPosix(relative(fromDir, target));
     return path.startsWith('.') ? path : `./${path}`;
 };
 
+/**
+ * Checks whether a path is a folder or anything in it.
+ * @param folder The folder.
+ * @param path The path that may be inside it.
+ * @returns True when it is.
+ */
 const isInside = (folder: string, path: string) => {
     const fromFolder = relative(folder, path);
     return (
@@ -41,8 +52,13 @@ const isInside = (folder: string, path: string) => {
     );
 };
 
-// The outermost folder above the path, short of src, with an index.ts
-// barrel. A nested barrel moves with its parent, so the parent is the unit.
+/**
+ * Finds the barrel a path belongs to: the outermost folder with an index.ts.
+ * A nested barrel moves with its parent, so the parent is the unit.
+ * @param fromPath The path to look upwards from.
+ * @param srcRoot The src folder, where the search stops.
+ * @returns The barrel's folder, or undefined when there's none.
+ */
 const findBarrel = (fromPath: string, srcRoot: string) => {
     let barrel: string | undefined;
     for (
@@ -61,9 +77,13 @@ const stripCompanionFolder = (dir: string) =>
     COMPANION_FOLDERS.has(basename(dir)) ? dirname(dir) : dir;
 
 /**
- * Whether a file may reach a path with a relative import: anywhere in its own
- * barrel (its outermost one, nested barrels included), or, for a file in no
- * barrel, only its own folder.
+ * Checks whether a file may reach a path with a relative import: anywhere in
+ * its own barrel (its outermost one, nested barrels included), or, for a file
+ * in no barrel, only its own folder.
+ * @param fileDir The importing file's folder.
+ * @param target The path to import.
+ * @param srcRoot The src folder.
+ * @returns True for a relative import, false for the alias.
  */
 const canImportRelatively = (
     fileDir: string,
@@ -88,7 +108,11 @@ interface StringNode {
     range?: [number, number];
 }
 
-/** The module path in a TypeScript `import('...')` type, if any */
+/**
+ * Finds the module path in a TypeScript `import('...')` type.
+ * @param node The type's node, whose shape depends on the parser's version.
+ * @returns The path's node, if there is one.
+ */
 const importTypeSource = (node: unknown): StringNode | undefined => {
     const { argument, source } = node as {
         argument?: { type: string; literal?: StringNode };

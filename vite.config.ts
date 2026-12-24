@@ -7,8 +7,13 @@ import react from '@vitejs/plugin-react';
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 
-// A short hash of where a class comes from. Based on the path relative to the
-// project, so every machine builds the same class names.
+/**
+ * Hashes where a class comes from. Based on the path relative to the project,
+ * so every machine builds the same class names.
+ * @param className The class as the stylesheet writes it.
+ * @param filePath The stylesheet's full path.
+ * @returns A 6-character hash.
+ */
 const hashClassName = (className: string, filePath: string) =>
     createHash('sha256')
         .update(
@@ -76,7 +81,6 @@ export default defineConfig(({ command }) => ({
                 'src/index.tsx',
                 'src/**/*.d.ts',
             ],
-            // `npm test` fails if coverage drops below this.
             thresholds: {
                 statements: 90,
                 branches: 90,

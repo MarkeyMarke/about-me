@@ -14,10 +14,13 @@ const foundryHref = 'https://foundryvtt.com/';
 const forgeHref = 'https://forge-vtt.com/';
 const dndBeyondHref = 'https://www.dndbeyond.com/';
 
+/** Props for {@link DNDSection} */
 interface DNDSectionProps {
+    /** Gives the parent the section, to track which one is on screen */
     sectionRef: Ref<HTMLElement>;
 }
 
+/** Why Mark plays D&D, a d20 to roll, and links to the tools behind the game. */
 export function DNDSection({ sectionRef }: DNDSectionProps) {
     const foundryVTTLink = (
         <InlineLink href={foundryHref} linkText="Foundry VTT" />
