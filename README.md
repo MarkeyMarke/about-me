@@ -74,7 +74,7 @@ The Video Games section shows my Steam avatar, linking to my Steam profile. It's
 
 ## Continuous Integration and deployment
 
-Every pull request, and every push to `main`, runs the checks on GitHub Actions: `npm run check`, the unit tests (with the 90% coverage threshold) and the production build. The same job then lints the workflow files themselves with actionlint and zizmor. A second job runs the browser tests alongside it. It doesn't hold up a deploy, since real browsers can fail now and then for reasons that have nothing to do with the site. The workflow is in `.github/workflows/ci.yml`.
+Every pull request, and every push to `main`, runs the checks on GitHub Actions: `npm run check`, the unit tests (with the 90% coverage threshold) and the production build. The same job then lints the workflow files themselves with actionlint and zizmor. A second job runs the browser tests alongside it. Both have to pass before a pull request can merge, but a deploy doesn't wait for the browser tests: they already passed on the pull request, and a random browser failure shouldn't hold it up. The workflow is in `.github/workflows/ci.yml`.
 
 Merging into `main` deploys the site: once the first job's checks pass on `main`, the workflow publishes that build to the `gh-pages` branch, which GitHub Pages serves at <https://www.markcasapao.dev>. Nothing is published if one of those checks fails. To redeploy without a new commit, run the CI workflow on `main` from the repository's Actions tab.
 

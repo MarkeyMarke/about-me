@@ -120,8 +120,8 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    # Not browser-tests: real browsers can fail now and then for reasons that
-    # have nothing to do with the site, which shouldn't hold up a deploy
+    # Not browser-tests: they already had to pass on the pull request, and a
+    # random browser failure shouldn't hold up a deploy
     needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
