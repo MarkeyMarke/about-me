@@ -1,10 +1,14 @@
 @use 'src/constants/scss/primitives';
 @use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/fadeIn';
+@use 'src/constants/scss/shimmer';
 
 $title-size: primitives.$font-size-16;
-$background: primitives.$blue-600;
 $overlay: rgba(colors.$hover-background, 0.85);
 $overlay-pressed: rgba(colors.$pressed-background, 0.85);
+
+@include fadeIn.keyframes;
+@include shimmer.keyframes;
 
 .cover-card {
     position: relative;
@@ -13,7 +17,7 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
     border-radius: 6px;
     overflow: hidden;
     outline: none;
-    background-color: $background;
+    background-color: colors.$placeholder;
     // Room for the lift and glow when keyboard focus scrolls a card into
     // view, so its top or bottom is not cut off
     scroll-margin: 16px;
@@ -22,12 +26,26 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
         transform 0.2s ease,
         box-shadow 0.2s ease;
 
+    &.loading {
+        @include shimmer.shimmer;
+
+        // Browsers draw a slow picture bit by bit. Hidden until it's whole, it
+        // doesn't blink when the fade-in starts from invisible.
+        .cover-card-image {
+            opacity: 0;
+        }
+    }
+
     .cover-card-image {
         display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
         transition: transform 0.3s ease;
+
+        &.fade-in {
+            @include fadeIn.fade-in;
+        }
     }
 
     .cover-card-overlay {
