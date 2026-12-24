@@ -5,6 +5,7 @@ import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
 import { sectionData } from '@/constants/sectionData';
 import { NavItem } from './NavItem';
 import { SideDrawer } from './SideDrawer';
+import { WallpaperToggle } from './WallpaperToggle';
 import styles from './__styles__/HamburgerNavBar.module.scss';
 
 const sectionDataValues = Object.values(sectionData);
@@ -116,9 +117,15 @@ function usePageSwipe({ onSwipeLeft, onSwipeRight }: SwipeHandlers) {
 
 interface HamburgerNavBarProps {
     scrollSpyIndex: number;
+    isWallpaperPaused: boolean;
+    onWallpaperToggle: () => void;
 }
 
-export function HamburgerNavBar({ scrollSpyIndex }: HamburgerNavBarProps) {
+export function HamburgerNavBar({
+    scrollSpyIndex,
+    isWallpaperPaused,
+    onWallpaperToggle,
+}: HamburgerNavBarProps) {
     const [showMenu, setShowMenu] = useState(false);
     const menuId = useId();
 
@@ -179,6 +186,11 @@ export function HamburgerNavBar({ scrollSpyIndex }: HamburgerNavBarProps) {
                         />
                     ))}
                 </nav>
+                <WallpaperToggle
+                    isPaused={isWallpaperPaused}
+                    onToggle={onWallpaperToggle}
+                    className={styles.wallpaperToggle}
+                />
             </SideDrawer>
         </>
     );

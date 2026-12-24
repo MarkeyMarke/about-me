@@ -1,6 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { HamburgerNavBar } from '../HamburgerNavBar';
 
+function TestHamburgerNavBar() {
+    return (
+        <HamburgerNavBar
+            scrollSpyIndex={0}
+            isWallpaperPaused={false}
+            onWallpaperToggle={vi.fn()}
+        />
+    );
+}
+
 interface Point {
     x: number;
     y: number;
@@ -41,7 +51,7 @@ describe('HamburgerNavBar swipes', () => {
     });
 
     test('open the menu with a swipe right and close it with a swipe left', () => {
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
 
         swipeRight();
         expect(getMenuButton()).toHaveAttribute('aria-expanded', 'true');
@@ -51,7 +61,7 @@ describe('HamburgerNavBar swipes', () => {
     });
 
     test('leave the menu as it is when swiping the other way', () => {
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
 
         swipeLeft();
         expect(getMenuButton()).toHaveAttribute('aria-expanded', 'false');
@@ -71,7 +81,7 @@ describe('HamburgerNavBar swipes', () => {
             { x: 200, y: 300 },
         ],
     ])('ignore %s', (_, from, to) => {
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
 
         swipe(from, to);
 
@@ -79,7 +89,7 @@ describe('HamburgerNavBar swipes', () => {
     });
 
     test('ignore a slow drag, like selecting text', () => {
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
 
         swipeRight({ durationMs: 1000 });
 
@@ -87,7 +97,7 @@ describe('HamburgerNavBar swipes', () => {
     });
 
     test('ignore a pinch, even once one finger has lifted', () => {
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
         const first = toTouch({ x: 100, y: 300 });
         const second = toTouch({ x: 200, y: 300 });
 
@@ -106,7 +116,7 @@ describe('HamburgerNavBar swipes', () => {
     });
 
     test('ignore a swipe the browser took over', () => {
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
 
         fireEvent.touchStart(document.body, {
             touches: [toTouch({ x: 100, y: 300 })],
@@ -122,7 +132,7 @@ describe('HamburgerNavBar swipes', () => {
 
     test('ignore swipes that pan a zoomed-in page', () => {
         vi.stubGlobal('visualViewport', { scale: 2 });
-        render(<HamburgerNavBar scrollSpyIndex={0} />);
+        render(<TestHamburgerNavBar />);
 
         swipeRight();
 
@@ -132,7 +142,7 @@ describe('HamburgerNavBar swipes', () => {
     test('ignore swipes on something that scrolls sideways', () => {
         render(
             <>
-                <HamburgerNavBar scrollSpyIndex={0} />
+                <TestHamburgerNavBar />
                 <div data-testid="scroller" style={{ overflowX: 'auto' }}>
                     <p>Wide content</p>
                 </div>

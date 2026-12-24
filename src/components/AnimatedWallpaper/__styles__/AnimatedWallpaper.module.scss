@@ -17,6 +17,10 @@
         --end-x: 80vw;
         --end-y: 80vh;
     }
+
+    &.paused .wallpaper-circle {
+        animation-play-state: paused;
+    }
 }
 
 @keyframes wallpaper-circle {

@@ -1,0 +1,82 @@
+@use 'src/constants/scss/primitives';
+@use 'src/constants/scss/colors' as colors;
+@use 'src/constants/scss/focus';
+@use 'src/constants/scss/pressed';
+
+// The line that sets the switch apart from the section links
+$divider: primitives.$blue-700;
+$label-size: 18px;
+$knob-size: 22px;
+$knob-icon-size: 11px;
+$knob-travel: 24px;
+$track-border: 2px;
+$track-gap: 2px;
+
+.wallpaper-toggle {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 70px;
+    padding: 0 20px;
+    border: none;
+    border-top: 1px solid $divider;
+    cursor: pointer;
+    text-align: left;
+    font-size: $label-size;
+    color: colors.$on-surface;
+    background-color: colors.$surface;
+    transition: background-color 0.3s;
+
+    @include focus.ring(-4px, 6px);
+
+    &:hover,
+    &:focus-visible {
+        background-color: colors.$nav-hover-background;
+    }
+
+    @include pressed.pressed;
+
+    // Real borders, so High Contrast mode still draws the switch
+    .track {
+        flex-shrink: 0;
+        box-sizing: border-box;
+        width: $knob-size + $knob-travel + 2 * ($track-border + $track-gap);
+        padding: $track-gap;
+        border: $track-border solid currentcolor;
+        border-radius: 100px;
+        background-color: colors.$surface-inset;
+    }
+
+    .knob {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: $knob-size;
+        height: $knob-size;
+        border-radius: 50%;
+        font-size: $knob-icon-size;
+        color: colors.$surface-inset;
+        background-color: colors.$on-surface;
+        transition: transform 0.2s;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    &[aria-checked='true'] {
+        .track {
+            background-color: colors.$on-surface;
+        }
+
+        .knob {
+            transform: translateX($knob-travel);
+            color: colors.$on-surface;
+            background-color: colors.$surface-inset;
+        }
+    }
+}

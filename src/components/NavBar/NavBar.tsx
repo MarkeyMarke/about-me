@@ -6,18 +6,31 @@ import { DESKTOP_VIEWPORT_MIN_WIDTH_PX } from '@/constants/deviceDimensions';
 import { NavItem } from './NavItem';
 import styles from './__styles__/NavBar.module.scss';
 import { HamburgerNavBar } from './HamburgerNavBar';
+import { WallpaperToggle } from './WallpaperToggle';
 
 const sectionDataValues = Object.values(sectionData);
 
 interface NavBarProps {
     scrollSpyIndex: number;
+    isWallpaperPaused: boolean;
+    onWallpaperToggle: () => void;
 }
 
-export function NavBar({ scrollSpyIndex }: NavBarProps) {
+export function NavBar({
+    scrollSpyIndex,
+    isWallpaperPaused,
+    onWallpaperToggle,
+}: NavBarProps) {
     const isNarrow = useIsDeviceNarrower(DESKTOP_VIEWPORT_MIN_WIDTH_PX);
 
     if (isNarrow) {
-        return <HamburgerNavBar scrollSpyIndex={scrollSpyIndex} />;
+        return (
+            <HamburgerNavBar
+                scrollSpyIndex={scrollSpyIndex}
+                isWallpaperPaused={isWallpaperPaused}
+                onWallpaperToggle={onWallpaperToggle}
+            />
+        );
     }
 
     return (
@@ -40,6 +53,11 @@ export function NavBar({ scrollSpyIndex }: NavBarProps) {
                     inView={scrollSpyIndex === index}
                 />
             ))}
+            <WallpaperToggle
+                isPaused={isWallpaperPaused}
+                onToggle={onWallpaperToggle}
+                className={styles.wallpaperToggle}
+            />
         </nav>
     );
 }

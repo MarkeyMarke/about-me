@@ -10,7 +10,9 @@
 $title-size: primitives.$font-size-40;
 
 .desktop-nav {
-    padding: 20px 0;
+    padding: 20px 0 0;
+    // Only on very short windows, so the switch at the bottom stays reachable
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     background-color: colors.$surface;
@@ -72,5 +74,10 @@ $title-size: primitives.$font-size-40;
         }
 
         @include pressed.pressed;
+    }
+
+    .wallpaper-toggle {
+        // Pushed to the bottom of the nav, away from the section links
+        margin-top: auto;
     }
 }

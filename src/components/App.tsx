@@ -5,7 +5,10 @@ import { ExperienceSection } from '@/components/Sections/ExperienceSection';
 import { DNDSection } from '@/components/Sections/DNDSection';
 import { GameDevSection } from '@/components/Sections/GameDevSection';
 import { AnimeSection } from '@/components/Sections/AnimeSection';
-import { AnimatedWallpaper } from '@/components/AnimatedWallpaper';
+import {
+    AnimatedWallpaper,
+    useWallpaperPause,
+} from '@/components/AnimatedWallpaper';
 import {
     DESKTOP_VIEWPORT_MIN_WIDTH_PX,
     HAMBURGER_NAV_HEIGHT_PX,
@@ -24,6 +27,7 @@ export function App() {
     const gameDevRef = useRef<HTMLElement>(null);
     const animeRef = useRef<HTMLElement>(null);
     const pageEndRef = useRef<HTMLDivElement>(null);
+    const { isPaused, togglePause } = useWallpaperPause();
     // The same list every render, so the sections are observed only once
     const sectionRefs = useMemo(
         () => [welcomeRef, expRef, dndRef, gameDevRef, animeRef],
@@ -56,8 +60,12 @@ export function App() {
 
     return (
         <div>
-            <AnimatedWallpaper />
-            <NavBar scrollSpyIndex={currentSectionIndex} />
+            <AnimatedWallpaper isPaused={isPaused} />
+            <NavBar
+                scrollSpyIndex={currentSectionIndex}
+                isWallpaperPaused={isPaused}
+                onWallpaperToggle={togglePause}
+            />
             <main className={styles.mainPage}>
                 <WelcomeSection sectionRef={welcomeRef} />
                 <ExperienceSection sectionRef={expRef} />

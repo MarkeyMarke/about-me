@@ -121,8 +121,19 @@ $item-divider-end: 20px;
     }
 
     .menu-body {
+        display: flex;
+        flex-direction: column;
         background-color: colors.$surface;
         padding: 0;
+
+        .wallpaper-toggle {
+            // At the bottom of the menu, away from the section links
+            margin-top: auto;
+        }
+
+        nav {
+            flex-shrink: 0;
+        }
 
         .navigation-item {
             position: relative;

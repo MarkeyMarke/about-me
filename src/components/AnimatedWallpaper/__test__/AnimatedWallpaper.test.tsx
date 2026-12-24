@@ -1,9 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { AnimatedWallpaper } from '../AnimatedWallpaper';
 
-const renderWallpaper = () => {
-    const { unmount } = render(<AnimatedWallpaper />);
+const renderWallpaper = ({ isPaused = false } = {}) => {
+    const { rerender, unmount } = render(
+        <AnimatedWallpaper isPaused={isPaused} />,
+    );
     return {
+        rerender,
         wallpaper: screen.getByTestId('wallpaper'),
         circles: screen.getAllByTestId('wallpaper-circle'),
         unmount,
@@ -44,6 +47,31 @@ describe('AnimatedWallpaper', () => {
         expect(circle.style.getPropertyValue('animation-name')).toBe('none');
         vi.runAllTimers();
         expect(circle.style.getPropertyValue('animation-name')).toBe('');
+    });
+
+    test('keep every circle as it is when paused or played', () => {
+        const { circles, rerender } = renderWallpaper();
+        const styles = circles.map((circle) => circle.style.cssText);
+
+        rerender(<AnimatedWallpaper isPaused />);
+        rerender(<AnimatedWallpaper isPaused={false} />);
+
+        expect(circles.map((circle) => circle.style.cssText)).toEqual(styles);
+    });
+
+    test('start with every circle already showing when paused', () => {
+        const { circles } = renderWallpaper({ isPaused: true });
+
+        // A negative delay starts the drift partway through. With the usual
+        // delays, a wallpaper paused from the start would be empty.
+        circles.forEach((circle) => {
+            expect(parseFloat(circle.style.animationDelay)).toBeLessThan(0);
+        });
+
+        // The next drift starts from the beginning again
+        const circle = circles[0] as HTMLElement;
+        fireEvent.animationEnd(circle);
+        expect(circle).toHaveStyle({ animationDelay: '0s' });
     });
 
     test('stop moving circles once removed', () => {

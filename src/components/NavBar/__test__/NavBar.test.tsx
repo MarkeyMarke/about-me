@@ -5,10 +5,50 @@ import { NavBar } from '../NavBar';
 
 vi.mock('@/utils/useIsDeviceNarrower');
 
+const handleWallpaperToggle = vi.fn();
+
+function TestNavBar({ isWallpaperPaused = false }) {
+    return (
+        <NavBar
+            scrollSpyIndex={1}
+            isWallpaperPaused={isWallpaperPaused}
+            onWallpaperToggle={handleWallpaperToggle}
+        />
+    );
+}
+
 describe('NavBar', () => {
+    afterEach(() => {
+        handleWallpaperToggle.mockClear();
+    });
+
+    test.each([
+        ['wide', false],
+        ['narrow', true],
+    ])('pause or play the background on a %s device', async (_, isNarrow) => {
+        vi.mocked(useIsDeviceNarrower).mockReturnValue(isNarrow);
+        const { rerender } = render(<TestNavBar />);
+
+        // On narrow devices the switch is in the menu, which stays open
+        if (isNarrow) {
+            await userEvent.click(
+                screen.getByRole('button', { name: 'Open navigation menu' }),
+            );
+        }
+        const toggle = screen.getByRole('switch', {
+            name: 'Moving background',
+        });
+        expect(toggle).toBeChecked();
+        await userEvent.click(toggle);
+        expect(handleWallpaperToggle).toHaveBeenCalledOnce();
+
+        rerender(<TestNavBar isWallpaperPaused />);
+        expect(toggle).not.toBeChecked();
+    });
+
     test('render wide device nav', () => {
         vi.mocked(useIsDeviceNarrower).mockReturnValue(false);
-        render(<NavBar scrollSpyIndex={1} />);
+        render(<TestNavBar />);
 
         const nav = screen.getByRole('navigation', { name: 'Sections' });
         expect(nav).toHaveTextContent(/^MarkCasapao/);
@@ -58,7 +98,7 @@ describe('NavBar', () => {
     test('render narrow device nav', () => {
         vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
 
-        render(<NavBar scrollSpyIndex={1} />);
+        render(<TestNavBar />);
 
         const banner = screen.getByRole('banner');
         expect(banner).toHaveTextContent('MarkCasapao');
@@ -77,7 +117,7 @@ describe('NavBar', () => {
     test('open side menu content', async () => {
         vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
 
-        render(<NavBar scrollSpyIndex={1} />);
+        render(<TestNavBar />);
 
         const hamburgerButton = screen.getByRole('button', {
             name: 'Open navigation menu',
