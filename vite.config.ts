@@ -63,6 +63,8 @@ export default defineConfig(({ command }) => ({
         environment: 'jsdom',
         setupFiles: './src/setupTests.ts',
         css: false,
+        // e2e/ holds the browser tests, which Playwright runs
+        include: ['{src,eslint}/**/*.test.{ts,tsx}'],
         coverage: {
             provider: 'v8',
             include: ['src/**/*.{ts,tsx}', 'eslint/**/*.ts'],

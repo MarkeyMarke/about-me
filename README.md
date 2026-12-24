@@ -15,22 +15,38 @@ npm start
 
 ## Scripts
 
-| Command                | What it does                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                      |
-| `npm start`            | Runs the site at <http://localhost:3000> with live reload while you edit                                           |
-| `npm run preview`      | Builds the site, then serves that production build at <http://localhost:3000> for a last look before merging       |
-| `npm run check`        | Runs `typecheck`, `lint` and `format:check`, the checks that don't change files                                    |
-| `npm run typecheck`    | Type-checks with TypeScript                                                                                        |
-| `npm run lint`         | Runs every `lint:*` command below                                                                                  |
-| `npm run lint:code`    | Lints the code with ESLint, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files             |
-| `npm run lint:styles`  | Lints the SCSS files with Stylelint                                                                                |
-| `npm run lint:unused`  | Finds unused files, exports and dependencies with knip                                                             |
-| `npm run format:check` | Checks that the SCSS, Markdown, workflow and `index.html` files are formatted with Prettier, without changing them |
-| `npm run format:fix`   | Formats those files, and the `.ts`, `.tsx` and `.js` files, with Prettier                                          |
-| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                |
-| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                               |
-| `npm run build`        | Type-checks, then builds the production site into `build/`                                                         |
+| Command                | What it does                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `npm ci`               | Installs exactly the versions in `package-lock.json`. Rerun it whenever the lock file changes                           |
+| `npm start`            | Runs the site at <http://localhost:3000> with live reload while you edit                                                |
+| `npm run preview`      | Builds the site, then serves that production build at <http://localhost:3000> for a last look before merging            |
+| `npm run check`        | Runs `typecheck`, `lint` and `format:check`, the checks that don't change files                                         |
+| `npm run typecheck`    | Type-checks with TypeScript                                                                                             |
+| `npm run lint`         | Runs every `lint:*` command below                                                                                       |
+| `npm run lint:code`    | Lints the code with ESLint, which also checks Prettier formatting of the `.ts`, `.tsx` and `.js` files                  |
+| `npm run lint:styles`  | Lints the SCSS files with Stylelint                                                                                     |
+| `npm run lint:unused`  | Finds unused files, exports and dependencies with knip                                                                  |
+| `npm run format:check` | Checks that the SCSS, Markdown, workflow and `index.html` files are formatted with Prettier, without changing them      |
+| `npm run format:fix`   | Formats those files, and the `.ts`, `.tsx` and `.js` files, with Prettier                                               |
+| `npm test`             | Runs the unit tests once with a coverage report, and fails if coverage is under 90%                                     |
+| `npm run test:watch`   | Runs the unit tests and re-runs them as files change                                                                    |
+| `npm run test:browser` | Builds the site, then tests it in Chromium and WebKit, on desktop and as an iPhone. See [Browser tests](#browser-tests) |
+| `npm run build`        | Type-checks, then builds the production site into `build/`                                                              |
+
+## Browser tests
+
+The unit tests run in a simulated page with no layout, scrolling or CSS. The [Playwright](https://playwright.dev/) tests in `e2e/` cover only what that leaves out: where links scroll to, the layout at each width, the wallpaper's motion, and colour contrast. Logic, text and ARIA stay in the unit tests.
+
+Before the first run, and after each Playwright update, install its browsers:
+
+```sh
+npx playwright install chromium webkit
+```
+
+- **One test or browser:** `npm run test:browser -- mobileMenu --project=iphone`.
+- **Other sites are stubbed:** AniList always gives the same answer and remote pictures are a single pixel, so a test never fails because another site is down.
+- **When a test fails:** open its recording with `npx playwright show-trace <trace.zip>`. The file is in `test-results/`, or in the CI run's `playwright-traces` artifact.
+- **Still check on a real iPhone:** WebKit is Safari's engine, not Safari itself, so swipes and the collapsing address bar aren't covered.
 
 ## Profile picture
 
@@ -57,7 +73,7 @@ The Video Games section shows my Steam avatar, linking to my Steam profile. It's
 
 ## Continuous Integration and deployment
 
-Every pull request, and every push to `main`, runs the checks on GitHub Actions: `npm run check`, the tests (with the 90% coverage threshold) and the production build. The same job then lints the workflow files themselves with actionlint and zizmor. The workflow is in `.github/workflows/ci.yml`.
+Every pull request, and every push to `main`, runs the checks on GitHub Actions: `npm run check`, the unit tests (with the 90% coverage threshold) and the production build. The same job then lints the workflow files themselves with actionlint and zizmor. A second job runs the browser tests alongside it. The workflow is in `.github/workflows/ci.yml`.
 
 Merging into `main` deploys the site: once the checks pass on `main`, the workflow publishes that build to the `gh-pages` branch, which GitHub Pages serves at <https://www.markcasapao.dev>. Nothing is published if a check fails. To redeploy without a new commit, run the CI workflow on `main` from the repository's Actions tab.
 
@@ -72,6 +88,7 @@ For both to work, GitHub Pages must stay set to **Deploy from a branch** (`gh-pa
 - [Vite](https://vite.dev/) is the dev server and build tool (the site was originally bootstrapped with Create React App)
 - [Sass](https://sass-lang.com/) with [CSS modules](https://github.com/css-modules/css-modules): each component has a `*.module.scss` file in its `__styles__` folder, and its class names are scoped to that component. Shared colors, fonts and sizes live in the partials in `src/constants/scss`, and page-wide styles are in `src/styles/global.scss`
 - [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for unit tests, which focus on what the user sees and on accessibility rather than implementation details
+- [Playwright](https://playwright.dev/) for browser tests, with [axe](https://github.com/dequelabs/axe-core) for an accessibility scan
 - [Font Awesome](https://fontawesome.com/) for icons
 - [GitHub Pages](https://pages.github.com/), published from GitHub Actions to the `gh-pages` branch, with a preview for each pull request
 
@@ -99,6 +116,7 @@ When two rules report the same problem, the narrower one is turned off in `eslin
 | [typescript-eslint](https://typescript-eslint.io/) (strict, type-checked)                                                                                                                                                   | Type-aware TypeScript checks, exhaustive switches, one style of type import                                                                                                      | TypeScript          |
 | [ESLint React](https://eslint-react.xyz/) (strict, type-checked) and [React Hooks](https://react.dev/reference/eslint-plugin-react-hooks)                                                                                   | React 19 best practices and the Rules of Hooks                                                                                                                                   | `src`               |
 | [Testing Library](https://github.com/testing-library/eslint-plugin-testing-library), [jest-dom](https://github.com/testing-library/eslint-plugin-jest-dom) and [Vitest](https://github.com/vitest-dev/eslint-plugin-vitest) | Tests use queries and matchers the way they're meant to. They may not import stylesheets: they test what people and screen readers can observe                                   | Tests               |
+| [eslint-plugin-playwright](https://github.com/playwright-community/eslint-plugin-playwright)                                                                                                                                | Browser tests wait for conditions, never a fixed time, and every test checks something                                                                                           | `e2e`               |
 | [eslint-plugin-regexp](https://ota-meshi.github.io/eslint-plugin-regexp/)                                                                                                                                                   | Regexes with mistakes, parts that never match, or backtracking slow enough to freeze the page                                                                                    | All                 |
 | [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) (hand-picked rules)                                                                                                                          | Common mistakes, code that does nothing, and newer built-ins like `.at()` and `replaceAll()`                                                                                     | All                 |
 | [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)                                                                                                                                                      | Node APIs that are deprecated or missing from the Node versions in `package.json`'s engines                                                                                      | Scripts and configs |
