@@ -8,7 +8,7 @@ const keyLists: [string, string[]][] = [
     ['skills', getIds(SKILLS)],
     ['work experience', getIds(WORK_EXPERIENCE)],
     ['education', getIds(EDUCATION)],
-    // Role titles and bullets have no id: their text is the React key
+    // Bullets have no id: their text is the React key
     ...SKILLS.map(({ title, items }): [string, string[]] => [
         `${title} bullets`,
         items,
@@ -21,7 +21,7 @@ const keyLists: [string, string[]][] = [
     ),
     ...WORK_EXPERIENCE.map(({ company, roles }): [string, string[]] => [
         `${company} roles`,
-        roles.map(({ title }) => title),
+        getIds(roles),
     ]),
     ...EDUCATION.map(({ name, honors, activities }): [string, string[]] => [
         `${name} honors and activities`,
