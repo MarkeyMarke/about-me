@@ -9,6 +9,7 @@ import eslintReact from '@eslint-react/eslint-plugin';
 import testingLibrary from 'eslint-plugin-testing-library';
 import jestDom from 'eslint-plugin-jest-dom';
 import vitest from '@vitest/eslint-plugin';
+import playwright from 'eslint-plugin-playwright';
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import regexp from 'eslint-plugin-regexp';
 import unicorn from 'eslint-plugin-unicorn';
@@ -20,8 +21,10 @@ import { importPathStyle } from './eslint/rules/importPathStyle.ts';
 const tsFiles = ['**/*.{ts,tsx}'];
 const appFiles = ['src/**/*.{ts,tsx}'];
 const testFiles = ['**/__test__/**'];
+const browserTestFiles = ['e2e/**/*.ts'];
 const configFiles = [
     'vite.config.ts',
+    'playwright.config.ts',
     'knip.config.ts',
     'eslint.config.js',
     'stylelint.config.js',
@@ -202,6 +205,19 @@ export default [
     },
     { ...jestDom.configs['flat/recommended'], files: ['src/**/__test__/**'] },
     { ...vitest.configs.recommended, files: testFiles },
+    // Browser tests wait for conditions, never a fixed time, and await every
+    // check.
+    { ...playwright.configs['flat/recommended'], files: browserTestFiles },
+    {
+        files: browserTestFiles,
+        rules: {
+            // Helpers named expectSomething() hold checks too
+            'playwright/expect-expect': [
+                'error',
+                { assertFunctionPatterns: ['^expect[A-Z]'] },
+            ],
+        },
+    },
     prettierRecommended,
 
     {
@@ -365,6 +381,21 @@ export default [
     {
         // Lint rules made for this project, run by ESLint in Node.
         files: ['eslint/**/*.ts'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
+            },
+        },
+        rules: {
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+            ],
+        },
+    },
+
+    {
+        files: browserTestFiles,
         languageOptions: {
             globals: {
                 ...globals.node,

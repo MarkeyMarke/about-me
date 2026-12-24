@@ -21,5 +21,10 @@
         "noUncheckedSideEffectImports": true,
         "forceConsistentCasingInFileNames": true
     },
-    "include": ["vite.config.ts", "knip.config.ts", "eslint"]
+    "include": [
+        "vite.config.ts",
+        "playwright.config.ts",
+        "knip.config.ts",
+        "eslint"
+    ]
 }
