@@ -28,6 +28,12 @@ $overlay-pressed: rgba(colors.$pressed-background, 0.85);
 
     &.loading {
         @include shimmer.shimmer;
+
+        // Browsers draw a slow picture bit by bit. Hidden until it's whole, it
+        // doesn't blink when the fade-in starts from invisible.
+        .cover-card-image {
+            opacity: 0;
+        }
     }
 
     .cover-card-image {

@@ -58,10 +58,14 @@ test.beforeEach(async ({ page }) => {
         const card = getFirstCard(page);
         await card.scrollIntoViewIfNeeded();
         expect(await isShimmering(card)).toBe(true);
+        // Hidden, so a slow cover can't show half drawn and then blink
+        const cover = card.getByRole('presentation');
+        await expect(cover).toHaveCSS('opacity', '0');
 
         releaseCovers(outcome);
 
         await expect.poll(() => isShimmering(card)).toBe(false);
+        await expect(cover).toHaveCSS('opacity', '1');
     });
 });
 
