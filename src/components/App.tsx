@@ -42,20 +42,12 @@ export function App() {
         pageEndRef,
     });
 
+    // On load, the browser looks for the hash's section before React has
+    // rendered it. An unusual hash like #123 is safe here, but would make
+    // querySelector throw and blank the page.
     useEffect(() => {
-        if (window.location.href.indexOf('#') > 0) {
-            const hash = window.location.href.split('#')[1] ?? '';
-            const anchorMarker = document.querySelector(`#${hash}`);
-            if (anchorMarker) {
-                const timeout = setTimeout(() => {
-                    anchorMarker.scrollIntoView(true);
-                }, 50);
-                return () => {
-                    clearTimeout(timeout);
-                };
-            }
-        }
-        return undefined;
+        const sectionId = window.location.hash.slice(1);
+        document.getElementById(sectionId)?.scrollIntoView();
     }, []);
 
     return (
@@ -72,6 +64,7 @@ export function App() {
                 <DNDSection sectionRef={dndRef} />
                 <GameDevSection sectionRef={gameDevRef} />
                 <AnimeSection sectionRef={animeRef} />
+                {/* Tells the nav when the end of the page is on screen */}
                 <div ref={pageEndRef} />
             </main>
         </div>

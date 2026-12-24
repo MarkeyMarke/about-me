@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { App } from '../App';
 
 const scrollIntoView = vi.fn();
@@ -11,7 +11,6 @@ describe('App', () => {
 
     afterEach(() => {
         window.history.replaceState(null, '', '/');
-        vi.useRealTimers();
     });
 
     test('show the nav and every section, under one h1', () => {
@@ -29,26 +28,28 @@ describe('App', () => {
     });
 
     test('scroll to the section in the URL on load', () => {
-        vi.useFakeTimers();
         window.history.replaceState(null, '', '/#dnd');
         render(<App />);
 
-        act(() => {
-            vi.runAllTimers();
-        });
-
-        expect(scrollIntoView).toHaveBeenCalledWith(true);
+        expect(scrollIntoView.mock.contexts).toEqual([
+            screen.getByRole('region', { name: 'Dungeons & Dragons' }),
+        ]);
     });
 
     test('ignore a hash that matches no section', () => {
-        vi.useFakeTimers();
         window.history.replaceState(null, '', '/#nowhere');
         render(<App />);
 
-        act(() => {
-            vi.runAllTimers();
-        });
-
         expect(scrollIntoView).not.toHaveBeenCalled();
     });
+
+    test.each(['/#', '/#123', '/#a=b'])(
+        'show the page when the hash is not a valid CSS selector: %s',
+        (url) => {
+            window.history.replaceState(null, '', url);
+            render(<App />);
+
+            expect(screen.getByRole('main')).toBeInTheDocument();
+        },
+    );
 });
