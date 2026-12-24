@@ -1,6 +1,6 @@
 ---
 name: update-page-data
-description: Use when Mark asks to update, refresh or change the page's data - favorite anime, AniList avatar or statistics, Steam avatar, favorite games, work experience, education, skills or the quotes for the quote of the day - or asks what anime or quotes to add.
+description: Use when Mark asks to update, refresh or change the page's data - favorite anime, AniList avatar or statistics, Steam avatar, favorite games, work experience, education, skills, the quotes for the quote of the day or the link preview thumbnail (the picture LinkedIn shows) - or asks if that thumbnail is out of date, or what anime or quotes to add.
 ---
 
 # Updating the page's data
@@ -152,12 +152,45 @@ AniList returns a show once per list it's on (custom lists too), so keep one ent
 
 Adding or removing a quote reshuffles the daily order for everyone (the order is shuffled per run of as many days as there are quotes). That's expected; mention it to Mark.
 
+## Link preview thumbnail
+
+The picture LinkedIn and other sites show when the page is shared.
+
+**Files:** `public/linkPreview.png` (1200x627), rendered from `linkPreview/card.html` and `linkPreview/photo.png` in this skill's folder. The `og:` tags in `index.html` point to it. Never edit the picture itself: change the card and render it again.
+
+**Is it out of date?** Nothing on the card is live, so compare each part with its source. It's out of date if any differs:
+
+| On the card                                 | Source                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `photo.png`                                 | Mark's GitHub avatar, byte for byte (command below)                                             |
+| Name                                        | `src/components/NavBar/NavBar.tsx`                                                              |
+| "Web developer"                             | The About Me text in `src/components/Sections/WelcomeSection/WelcomeSection.tsx`                |
+| `--surface`, `--circle`, `--text`, `--role` | `$surface`, `$placeholder-shimmer`, `$on-surface`, `$link` in `src/constants/scss/_colors.scss` |
+| The name's font                             | `$nav-family` in `src/constants/scss/_fonts.scss`                                               |
+
+Run in Git Bash from the project's root. The address is `GITHUB_AVATAR_URL` in `src/components/Sections/WelcomeSection/utils/getProfilePictureSrc.ts`:
+
+```sh
+curl -sSf -o <scratchpad>/photo.png '<GITHUB_AVATAR_URL>' && cmp <scratchpad>/photo.png .claude/skills/update-page-data/linkPreview/photo.png && echo same
+```
+
+`same` means the photo is current. `differ` or `EOF` means Mark changed it. A `curl` error means it couldn't be checked, so say that instead of calling it current.
+
+**Steps to update it:**
+
+1. Copy the downloaded photo over `linkPreview/photo.png`, and change whatever else differs in `card.html`. If the name or role changed, update the title, descriptions and `og:image:alt` in `index.html` too.
+2. Render it on Mark's Windows PC, since the name needs the Impact font: `npx playwright screenshot --browser=chromium --viewport-size=1200,627 "file:///<project root>/.claude/skills/update-page-data/linkPreview/card.html" public/linkPreview.png`
+3. Look at the picture: the photo loaded, and nothing is cut off.
+4. Run `npm run test:browser -- linkPreview`, as well as the checks at the end.
+5. Tell Mark to enter the site's address in [LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/) once it's deployed. LinkedIn keeps the old picture for about a week otherwise.
+
 ## Not covered
 
-The profile picture at the top is Mark's live GitHub avatar, with no copy in the project, so there's nothing to update. The About Me text and contact links live in the Welcome section's component and rarely change. Edit them there if Mark asks.
+The profile picture at the top is Mark's live GitHub avatar, so the page itself needs no update when it changes, but the link preview thumbnail does. The About Me text and contact links live in the Welcome section's component and rarely change. Edit them there if Mark asks.
 
 ## Checks after any update
 
 1. `npm run check` (types, lint, formatting) and `npm test`. Format a data file you edited with `npx prettier --write <file>` if lint reports formatting.
 2. Look at the changed section in the browser (`npm start`, <http://localhost:3000>): covers, logos and the avatar load and look right.
-3. Tell Mark what changed (for anime: which cards moved, any tab that changed place).
+3. Check whether the link preview thumbnail is out of date, as its section says, whatever the update was about. If it is, tell Mark what differs and offer to update it. Don't change it unless he asked.
+4. Tell Mark what changed (for anime: which cards moved, any tab that changed place).
