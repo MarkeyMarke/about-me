@@ -28,6 +28,7 @@ describe('GenreSelect', () => {
     });
 
     test('report the chosen genre', async () => {
+        const user = userEvent.setup();
         const onSelect = vi.fn();
         render(
             <GenreSelect
@@ -37,7 +38,7 @@ describe('GenreSelect', () => {
             />,
         );
 
-        await userEvent.selectOptions(
+        await user.selectOptions(
             screen.getByRole('combobox', { name: 'Genre' }),
             'Drama',
         );

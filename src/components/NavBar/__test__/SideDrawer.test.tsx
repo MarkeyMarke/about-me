@@ -1,5 +1,5 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { act, render, screen } from '@testing-library/react';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { useState } from 'react';
 import { SideDrawer } from '../SideDrawer';
 import { SIDE_DRAWER_TRANSITION_MS } from '../constants/sideDrawerTransitionMs';
@@ -30,11 +30,12 @@ function DrawerHarness() {
     );
 }
 
-const openDrawer = () => {
+const renderOpenDrawer = async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<DrawerHarness />);
     const opener = screen.getByRole('button', { name: 'Open' });
-    opener.focus();
-    fireEvent.click(opener);
-    return opener;
+    await user.click(opener);
+    return { user, opener };
 };
 
 const finishTransition = () => {
@@ -45,7 +46,8 @@ const finishTransition = () => {
 
 describe('SideDrawer', () => {
     beforeEach(() => {
-        vi.useFakeTimers();
+        // user-event hangs if the fake clock stands still
+        vi.useFakeTimers({ shouldAdvanceTime: true });
     });
 
     afterEach(() => {
@@ -61,9 +63,8 @@ describe('SideDrawer', () => {
         ).not.toBeInTheDocument();
     });
 
-    test('open as a modal dialog with focus and scroll lock', () => {
-        render(<DrawerHarness />);
-        openDrawer();
+    test('open as a modal dialog with focus and scroll lock', async () => {
+        await renderOpenDrawer();
 
         const dialog = screen.getByRole('dialog');
         expect(dialog).toHaveAttribute('aria-modal', 'true');
@@ -76,21 +77,21 @@ describe('SideDrawer', () => {
     test.each([
         [
             'the close button',
-            () =>
-                fireEvent.click(
+            (user: UserEvent) =>
+                user.click(
                     screen.getByRole('button', { name: 'Close test drawer' }),
                 ),
         ],
         [
             'the backdrop',
-            () => fireEvent.click(screen.getByTestId('side-drawer-backdrop')),
+            (user: UserEvent) =>
+                user.click(screen.getByTestId('side-drawer-backdrop')),
         ],
-        ['Escape', () => fireEvent.keyDown(document, { key: 'Escape' })],
-    ])('close with %s and restore focus', (_, close) => {
-        render(<DrawerHarness />);
-        const opener = openDrawer();
+        ['Escape', (user: UserEvent) => user.keyboard('{Escape}')],
+    ])('close with %s and restore focus', async (_, close) => {
+        const { user, opener } = await renderOpenDrawer();
 
-        close();
+        await close(user);
 
         expect(screen.getByRole('dialog')).toBeInTheDocument();
 
@@ -101,9 +102,8 @@ describe('SideDrawer', () => {
         expect(document.body).not.toHaveStyle({ overflow: 'hidden' });
     });
 
-    test('keep focus inside while open', () => {
-        render(<DrawerHarness />);
-        const opener = openDrawer();
+    test('keep focus inside while open', async () => {
+        const { opener } = await renderOpenDrawer();
 
         opener.focus();
 
@@ -111,11 +111,7 @@ describe('SideDrawer', () => {
     });
 
     test('wrap Tab from the last control to the first', async () => {
-        // user-event waits on real timers
-        vi.useRealTimers();
-        const user = userEvent.setup();
-        render(<DrawerHarness />);
-        openDrawer();
+        const { user } = await renderOpenDrawer();
         screen.getByRole('link', { name: 'Welcome' }).focus();
 
         await user.tab();
@@ -131,11 +127,7 @@ describe('SideDrawer', () => {
     ] as const)(
         'wrap Shift+Tab from %s to the last control',
         async (_, startRole) => {
-            // user-event waits on real timers
-            vi.useRealTimers();
-            const user = userEvent.setup();
-            render(<DrawerHarness />);
-            openDrawer();
+            const { user } = await renderOpenDrawer();
             const start =
                 startRole === 'button'
                     ? screen.getByRole('button', { name: 'Close test drawer' })

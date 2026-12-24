@@ -106,6 +106,7 @@ describe('CoverGrid', () => {
     );
 
     test('take a single Tab stop', async () => {
+        const user = userEvent.setup();
         render(
             <>
                 <button type="button">Before</button>
@@ -119,10 +120,10 @@ describe('CoverGrid', () => {
             expect(getCard(i)).toHaveAttribute('tabindex', '-1');
         });
 
-        await userEvent.click(screen.getByRole('button', { name: 'Before' }));
-        await userEvent.tab();
+        await user.click(screen.getByRole('button', { name: 'Before' }));
+        await user.tab();
         expect(getCard(0)).toHaveFocus();
-        await userEvent.tab();
+        await user.tab();
         expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
     });
 
@@ -139,11 +140,12 @@ describe('CoverGrid', () => {
         ['Control>}{Home', 4, 0],
         ['Control>}{End', 1, 7],
     ])('%s from card %i moves to card %i', async (key, from, to) => {
+        const user = userEvent.setup();
         setViewportWidth(400);
         render(<CoverGrid covers={makeGames(8)} label="Favorite games" />);
         getCard(from).focus();
 
-        await userEvent.keyboard(`{${key}}`);
+        await user.keyboard(`{${key}}`);
 
         expect(getCard(to)).toHaveFocus();
         expect(getCard(to)).toHaveAttribute('tabindex', '0');
@@ -156,26 +158,29 @@ describe('CoverGrid', () => {
         ['ArrowRight', 7],
         ['ArrowDown', 5],
     ])('%s at the edge of the grid stays on card %i', async (key, at) => {
+        const user = userEvent.setup();
         setViewportWidth(400);
         render(<CoverGrid covers={makeGames(8)} label="Favorite games" />);
         getCard(at).focus();
 
-        await userEvent.keyboard(`{${key}}`);
+        await user.keyboard(`{${key}}`);
 
         expect(getCard(at)).toHaveFocus();
     });
 
     test('ignore other keys', async () => {
+        const user = userEvent.setup();
         render(<CoverGrid covers={makeGames(6)} label="Favorite games" />);
         getCard(2).focus();
 
-        await userEvent.keyboard('a');
-        await userEvent.keyboard('{Control>}a{/Control}');
+        await user.keyboard('a');
+        await user.keyboard('{Control>}a{/Control}');
 
         expect(getCard(2)).toHaveFocus();
     });
 
     test('come back to the last focused card', async () => {
+        const user = userEvent.setup();
         render(
             <>
                 <CoverGrid covers={makeGames(6)} label="Favorite games" />
@@ -183,10 +188,10 @@ describe('CoverGrid', () => {
             </>,
         );
         getCard(0).focus();
-        await userEvent.keyboard('{ArrowDown}');
+        await user.keyboard('{ArrowDown}');
 
-        await userEvent.tab();
-        await userEvent.tab({ shift: true });
+        await user.tab();
+        await user.tab({ shift: true });
 
         expect(getCard(5)).toHaveFocus();
     });

@@ -36,6 +36,7 @@ describe('IconButton', () => {
     });
 
     test('trigger button onClick', async () => {
+        const user = userEvent.setup();
         const handleClick = vi.fn();
         render(
             <IconButton
@@ -46,7 +47,7 @@ describe('IconButton', () => {
         );
 
         const button = screen.getByRole('button', { name: 'Aria label' });
-        await userEvent.click(button);
+        await user.click(button);
         expect(handleClick).toHaveBeenCalledTimes(1);
     });
 });
