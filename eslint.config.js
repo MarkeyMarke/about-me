@@ -252,6 +252,20 @@ export default [
                 'error',
                 { isStrict: false },
             ],
+            // user-event acts like a person would. fireEvent is only for what
+            // it can't produce: the end of an animation, and touches that move.
+            'testing-library/prefer-user-event': [
+                'error',
+                {
+                    allowedMethods: [
+                        'animationEnd',
+                        'touchStart',
+                        'touchEnd',
+                        'touchCancel',
+                    ],
+                },
+            ],
+            'testing-library/prefer-user-event-setup': 'error',
         },
     },
     { ...jestDom.configs['flat/recommended'], files: ['src/**/__test__/**'] },
