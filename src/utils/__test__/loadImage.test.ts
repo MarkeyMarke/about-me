@@ -46,20 +46,13 @@ describe('loadImage', () => {
         await expect(loaded).resolves.toBe(false);
     });
 
-    test('give up after 3 seconds', async () => {
+    test('keep waiting for a slow picture', async () => {
         vi.useFakeTimers();
-        let settled = false;
-        const loaded = loadImage('https://s4.anilist.co/slow.png').then(
-            (value) => {
-                settled = true;
-                return value;
-            },
-        );
+        const loaded = loadImage('https://s4.anilist.co/slow.png');
 
-        await vi.advanceTimersByTimeAsync(2999);
-        expect(settled).toBe(false);
+        await vi.advanceTimersByTimeAsync(60_000);
+        getLastImage().dispatchEvent(new Event('load'));
 
-        await vi.advanceTimersByTimeAsync(1);
-        await expect(loaded).resolves.toBe(false);
+        await expect(loaded).resolves.toBe(true);
     });
 });
