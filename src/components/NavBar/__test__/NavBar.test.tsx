@@ -26,12 +26,13 @@ describe('NavBar', () => {
         ['wide', false],
         ['narrow', true],
     ])('pause or play the background on a %s device', async (_, isNarrow) => {
+        const user = userEvent.setup();
         vi.mocked(useIsDeviceNarrower).mockReturnValue(isNarrow);
         const { rerender } = render(<TestNavBar />);
 
         // On narrow devices the switch is in the menu, which stays open
         if (isNarrow) {
-            await userEvent.click(
+            await user.click(
                 screen.getByRole('button', { name: 'Open navigation menu' }),
             );
         }
@@ -39,7 +40,7 @@ describe('NavBar', () => {
             name: 'Moving background',
         });
         expect(toggle).toBeChecked();
-        await userEvent.click(toggle);
+        await user.click(toggle);
         expect(handleWallpaperToggle).toHaveBeenCalledOnce();
 
         rerender(<TestNavBar isWallpaperPaused />);
@@ -115,6 +116,7 @@ describe('NavBar', () => {
     });
 
     test('open side menu content', async () => {
+        const user = userEvent.setup();
         vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
 
         render(<TestNavBar />);
@@ -122,7 +124,7 @@ describe('NavBar', () => {
         const hamburgerButton = screen.getByRole('button', {
             name: 'Open navigation menu',
         });
-        await userEvent.click(hamburgerButton);
+        await user.click(hamburgerButton);
 
         const dialog = screen.getByRole('dialog', { name: 'Navigation menu' });
         expect(hamburgerButton).toHaveAttribute('aria-expanded', 'true');
@@ -169,7 +171,7 @@ describe('NavBar', () => {
         expect(experience).toHaveAttribute('aria-current', 'location');
         expect(welcome).not.toHaveAttribute('aria-current');
 
-        await userEvent.click(dnd);
+        await user.click(dnd);
         expect(hamburgerButton).toHaveAttribute('aria-expanded', 'false');
     });
 });

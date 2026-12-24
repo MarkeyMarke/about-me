@@ -43,9 +43,10 @@ describe('Tabs', () => {
     });
 
     test('select a tab by clicking it', async () => {
+        const user = userEvent.setup();
         const { two } = renderTabs();
 
-        await userEvent.click(two);
+        await user.click(two);
 
         expect(two).toHaveAttribute('aria-selected', 'true');
         expect(screen.getByRole('tabpanel')).toHaveTextContent('Second panel');
@@ -60,11 +61,12 @@ describe('Tabs', () => {
         ['Home', 'Three', 'One'],
         ['End', 'One', 'Three'],
     ])('%s from %s focuses %s without selecting it', async (key, from, to) => {
+        const user = userEvent.setup();
         renderTabs();
         const start = screen.getByRole('tab', { name: from });
-        await userEvent.click(start);
+        await user.click(start);
 
-        await userEvent.keyboard(`{${key}}`);
+        await user.keyboard(`{${key}}`);
 
         const target = screen.getByRole('tab', { name: to });
         expect(target).toHaveFocus();
@@ -73,10 +75,11 @@ describe('Tabs', () => {
     });
 
     test('arrow keys keep moving from the focused tab', async () => {
+        const user = userEvent.setup();
         const { one, three } = renderTabs();
-        await userEvent.click(one);
+        await user.click(one);
 
-        await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+        await user.keyboard('{ArrowRight}{ArrowRight}');
 
         expect(three).toHaveFocus();
         expect(one).toHaveAttribute('aria-selected', 'true');
@@ -86,11 +89,12 @@ describe('Tabs', () => {
         ['Enter', '{Enter}'],
         ['Space', ' '],
     ])('%s selects the focused tab', async (_name, keys) => {
+        const user = userEvent.setup();
         const { one, two } = renderTabs();
-        await userEvent.click(one);
-        await userEvent.keyboard('{ArrowRight}');
+        await user.click(one);
+        await user.keyboard('{ArrowRight}');
 
-        await userEvent.keyboard(keys);
+        await user.keyboard(keys);
 
         expect(two).toHaveAttribute('aria-selected', 'true');
         expect(two).toHaveFocus();
@@ -98,10 +102,11 @@ describe('Tabs', () => {
     });
 
     test('ignore other keys', async () => {
+        const user = userEvent.setup();
         const { one } = renderTabs();
-        await userEvent.click(one);
+        await user.click(one);
 
-        await userEvent.keyboard('{ArrowDown}');
+        await user.keyboard('{ArrowDown}');
 
         expect(one).toHaveAttribute('aria-selected', 'true');
         expect(one).toHaveFocus();
@@ -118,6 +123,7 @@ describe('Tabs', () => {
     });
 
     test('report a click to the parent instead of switching', async () => {
+        const user = userEvent.setup();
         const onSelect = vi.fn();
         render(
             <Tabs
@@ -128,7 +134,7 @@ describe('Tabs', () => {
             />,
         );
 
-        await userEvent.click(screen.getByRole('tab', { name: 'Two' }));
+        await user.click(screen.getByRole('tab', { name: 'Two' }));
 
         expect(onSelect).toHaveBeenCalledWith('two');
         expect(screen.getByRole('tab', { name: 'One' })).toHaveAttribute(
@@ -138,10 +144,11 @@ describe('Tabs', () => {
     });
 
     test('switch and report a click when the parent only listens', async () => {
+        const user = userEvent.setup();
         const onSelect = vi.fn();
         render(<Tabs tabData={tabData} label="Numbers" onSelect={onSelect} />);
 
-        await userEvent.click(screen.getByRole('tab', { name: 'Two' }));
+        await user.click(screen.getByRole('tab', { name: 'Two' }));
 
         expect(onSelect).toHaveBeenCalledWith('two');
         expect(screen.getByRole('tab', { name: 'Two' })).toHaveAttribute(
@@ -151,6 +158,7 @@ describe('Tabs', () => {
     });
 
     test('report Enter on a focused tab to the parent', async () => {
+        const user = userEvent.setup();
         const onSelect = vi.fn();
         render(
             <Tabs
@@ -162,7 +170,7 @@ describe('Tabs', () => {
         );
         screen.getByRole('tab', { name: 'One' }).focus();
 
-        await userEvent.keyboard('{ArrowRight}{Enter}');
+        await user.keyboard('{ArrowRight}{Enter}');
 
         expect(onSelect).toHaveBeenCalledWith('two');
     });

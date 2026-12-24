@@ -1,5 +1,12 @@
 import { StrictMode } from 'react';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+    fireEvent,
+    render,
+    screen,
+    waitFor,
+    within,
+} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { DICE_ROLL_RESPONSES } from '../constants/diceRollResponses';
 import { DiceRoller } from '../DiceRoller';
 
@@ -34,21 +41,23 @@ describe('DiceRoller', () => {
         expect(screen.getByText('Roll for initiative!')).toBeInTheDocument();
     });
 
-    test('roll a new number when the spin ends, and announce it with a reaction', () => {
-        vi.useFakeTimers();
+    test('roll a new number when the spin ends, and announce it with a reaction', async () => {
+        // Holds the next frame back, so the restart can be checked midway
+        vi.useFakeTimers({ toFake: ['requestAnimationFrame'] });
         vi.spyOn(Math, 'random').mockReturnValue(0.3);
+        const user = userEvent.setup();
         render(<DiceRoller />);
         const button = screen.getByRole('button');
         const dice = getDice();
 
-        fireEvent.click(button);
+        await user.click(button);
         // The spin restarts on the next frame. Inline values as the code sets
         // them, since tests load no CSS animations to compare against.
         expect(dice.style.getPropertyValue('animation-name')).toBe('none');
-        act(() => {
-            vi.runAllTimers();
+        vi.advanceTimersToNextFrame();
+        await waitFor(() => {
+            expect(dice.style.getPropertyValue('animation-name')).toBe('');
         });
-        expect(dice.style.getPropertyValue('animation-name')).toBe('');
 
         fireEvent.animationEnd(dice);
 

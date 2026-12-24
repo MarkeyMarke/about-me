@@ -5,6 +5,7 @@ import { ExperienceSection } from '../ExperienceSection';
 
 describe('ExperienceSection', () => {
     test('switch between skills, work and education', async () => {
+        const user = userEvent.setup();
         render(<ExperienceSection sectionRef={createRef()} />);
 
         const section = screen.getByRole('region', { name: 'Experience' });
@@ -20,14 +21,12 @@ describe('ExperienceSection', () => {
             within(section).getByRole('heading', { name: 'JavaScript' }),
         ).toBeInTheDocument();
 
-        await userEvent.click(within(tabs).getByRole('tab', { name: 'Work' }));
+        await user.click(within(tabs).getByRole('tab', { name: 'Work' }));
         expect(
             within(section).getByRole('heading', { name: 'Veeva Systems' }),
         ).toBeInTheDocument();
 
-        await userEvent.click(
-            within(tabs).getByRole('tab', { name: 'Education' }),
-        );
+        await user.click(within(tabs).getByRole('tab', { name: 'Education' }));
         expect(
             within(section).getByRole('heading', {
                 name: 'San Jose State University',

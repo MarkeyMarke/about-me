@@ -39,14 +39,15 @@ describe('GameDevSection', () => {
     });
 
     test('reach the avatar after the text on narrow screens', async () => {
+        const user = userEvent.setup();
         vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
         renderSection();
 
-        await userEvent.tab();
+        await user.tab();
         expect(screen.getByRole('link', { name: 'Unity' })).toHaveFocus();
-        await userEvent.tab();
+        await user.tab();
         expect(screen.getByRole('link', { name: 'Steam' })).toHaveFocus();
-        await userEvent.tab();
+        await user.tab();
         expect(
             screen.getByRole('link', {
                 name: "More info: Mark's Steam profile",

@@ -94,12 +94,13 @@ describe('AnimeSection', () => {
     });
 
     test('reach the avatar after the text on narrow screens', async () => {
+        const user = userEvent.setup();
         vi.mocked(useIsDeviceNarrower).mockReturnValue(true);
         await renderSection();
 
-        await userEvent.tab();
+        await user.tab();
         expect(screen.getByRole('link', { name: 'AniList' })).toHaveFocus();
-        await userEvent.tab();
+        await user.tab();
         expect(
             screen.getByRole('link', {
                 name: "More info: Mark's AniList profile",
@@ -213,11 +214,12 @@ describe('AnimeSection', () => {
     });
 
     test('show a Genre dropdown when tabs do not fit', async () => {
+        const user = userEvent.setup();
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         await renderSection();
 
         expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
-        await userEvent.selectOptions(
+        await user.selectOptions(
             screen.getByRole('combobox', { name: 'Genre' }),
             // By value: user-event compares option text as HTML, where & is &amp;
             fourthTab.id,
@@ -228,10 +230,9 @@ describe('AnimeSection', () => {
     });
 
     test('keep the chosen genre when the layout changes', async () => {
+        const user = userEvent.setup();
         const { rerender } = await renderSection();
-        await userEvent.click(
-            screen.getByRole('tab', { name: thirdTab.label }),
-        );
+        await user.click(screen.getByRole('tab', { name: thirdTab.label }));
 
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         rerender(<AnimeSection sectionRef={{ current: null }} />);
@@ -245,9 +246,10 @@ describe('AnimeSection', () => {
     });
 
     test('keep the chosen genre when the dropdown becomes tabs', async () => {
+        const user = userEvent.setup();
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         const { rerender } = await renderSection();
-        await userEvent.selectOptions(
+        await user.selectOptions(
             screen.getByRole('combobox', { name: 'Genre' }),
             fourthTab.id,
         );
@@ -261,10 +263,9 @@ describe('AnimeSection', () => {
     });
 
     test('keep the statistics showing after choosing a genre', async () => {
+        const user = userEvent.setup();
         await renderSection();
-        await userEvent.click(
-            screen.getByRole('tab', { name: thirdTab.label }),
-        );
+        await user.click(screen.getByRole('tab', { name: thirdTab.label }));
 
         expect(
             within(getStatsParagraph()).queryByText('Loading'),
@@ -275,6 +276,7 @@ describe('AnimeSection', () => {
     });
 
     test('start each genre at its first card in the dropdown', async () => {
+        const user = userEvent.setup();
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         await renderSection();
         const [, secondCard] = within(
@@ -282,7 +284,7 @@ describe('AnimeSection', () => {
         ).getAllByRole('link');
         secondCard?.focus();
 
-        await userEvent.selectOptions(
+        await user.selectOptions(
             screen.getByRole('combobox', { name: 'Genre' }),
             thirdTab.id,
         );
@@ -294,10 +296,9 @@ describe('AnimeSection', () => {
     });
 
     test('keep focus on the genre control when the tabs become a dropdown', async () => {
+        const user = userEvent.setup();
         const { rerender } = await renderSection();
-        await userEvent.click(
-            screen.getByRole('tab', { name: thirdTab.label }),
-        );
+        await user.click(screen.getByRole('tab', { name: thirdTab.label }));
 
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         rerender(<AnimeSection sectionRef={{ current: null }} />);
@@ -338,12 +339,11 @@ describe('AnimeSection', () => {
     });
 
     test('leave focus alone after the visitor clicks away from the tabs', async () => {
+        const user = userEvent.setup();
         const { rerender } = await renderSection();
-        await userEvent.click(
-            screen.getByRole('tab', { name: thirdTab.label }),
-        );
+        await user.click(screen.getByRole('tab', { name: thirdTab.label }));
         // Clicking blank page moves focus to nothing in particular
-        await userEvent.click(document.body);
+        await user.click(document.body);
 
         vi.mocked(useTabsLayout).mockReturnValue('dropdown');
         rerender(<AnimeSection sectionRef={{ current: null }} />);

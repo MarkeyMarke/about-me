@@ -87,12 +87,13 @@ describe('QuoteOfTheDay', () => {
     });
 
     test('reaches the button before the link, as it sits above the quote', async () => {
+        const user = userEvent.setup();
         render(<QuoteOfTheDay quotes={LINKED_QUOTES} />);
         const { work } = getQuoteAfter(LINKED_QUOTES);
 
-        await userEvent.tab();
+        await user.tab();
         expect(getNewQuoteButton()).toHaveFocus();
-        await userEvent.tab();
+        await user.tab();
         expect(screen.getByRole('link', { name: work })).toHaveFocus();
     });
 
